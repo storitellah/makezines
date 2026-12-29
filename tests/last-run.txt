@@ -1,0 +1,279 @@
+MakeZines v8.1.0 test run — 2026-12-29T23:39:45.897Z
+PASS  boots into a valid A4 mini-zine project — borderless by default
+PASS  the classic US Letter mini zine is still available (the dimension tests below use it)
+PASS  spread model: cover alone · 3 interior pairs · back alone
+PASS  forward/backward page navigation, no skips, covers included
+PASS  spread navigation lands on each spread in order
+PASS  arrow keys navigate when nothing is selected, nudge when selected
+PASS  nav buttons in the view bar work
+PASS  spread view shows both facing pages side by side with a fold guide
+PASS  single view shows one page
+PASS  zoom: 100% / in / out / fit stays capped (reduced preview)
+PASS  preview page numbers: interiors only, toggleable
+PASS  template g4 places four frames inside margins
+PASS  photo placed with aspect lock adopts its true proportions
+PASS  Fit and Fill act instantly; centring keeps the zoom
+PASS  reset crop restores fill, centre and zero rotation; reset frame restores the template frame
+PASS  stage a clean page: one photo, room to move, no empty placeholders
+PASS  plain drag moves the frame (grid-snapped)
+PASS  SHIFT+drag moves the photo — freely, even outside the frame
+PASS  Pan tool (toolbar) moves the photo without a modifier key
+PASS  8 resize handles plus a rotate handle on a selected photo
+PASS  corner resize grows the frame; edge resize changes one axis; nothing stretches
+PASS  resize never collapses below minimum size
+PASS  bleed OFF: elements are hard-clamped at the trim edge
+PASS  bleed ON: exactly 3 mm of controlled spill, never more
+PASS  margin-crossing warning fires on the offending sides
+PASS  dropping a placed photo onto an empty frame snaps it in
+PASS  make double-page spread: photo spans both facing pages from the left page
+PASS  spread photo renders once across the fold in spread view
+PASS  in single view each half shows correctly and is locked (aligned across the fold)
+PASS  spread prints on BOTH sequential pages, halves aligned at the gutter
+PASS  return to single page restores a one-page photo
+PASS  text editor lists every text block with page, spread, type, live-preview link
+PASS  editing in the text editor updates the element and flags save state
+PASS  "Show →" jumps to the layout view with the block selected
+PASS  zine title is editable from the text editor and add-to-cover works
+PASS  add-text control creates a block with the chosen role on the chosen page
+PASS  timeline: one item per spread, page thumbs, numbers, indicators, empty warning
+PASS  timeline click selects the page
+PASS  print page numbers obey the print toggle and skip covers
+PASS  the folded sheet prints as one sheet of 8 panels, top row turned over
+PASS  backup JSON round-trips through the validator (verified test restore)
+PASS  validator blocks corrupt backups with a reason
+PASS  v1 .bak files migrate cleanly into v2
+PASS  narrow viewport activates the mobile shell; wide deactivates it
+PASS  mobile toolbar opens the Photos and Tools drawers; backdrop closes them
+PASS  v6.1: tab bar toggles its drawer and lights the active tab
+PASS  v6.1: Export opens the export drawer on phones (was a no-op)
+PASS  v6.1: cover template text roles appear in the role picker
+PASS  v6.1: modern layer — the centre column can never force horizontal overflow
+PASS  v6.2: DEVOTTE replaces Generation 1970 and never gets a synthetic bold
+PASS  v6.2: "Made to support This is where we're from" links to thisiswherewearefrom.com
+PASS  v6.2: the MZ favicon is bold DEVOTTE outlines in the brand colours
+PASS  timeline panel collapses/expands from the toolbar
+PASS  text editor tab toggles from the view bar (one control, not two)
+PASS  tap-to-edit: selecting a block shows the Edit chip; chip opens the tools drawer
+PASS  swipe left/right on the canvas navigates pages
+PASS  swipe in spread view steps whole spreads; vertical drags are ignored
+PASS  swipe starting on an element never fires (touch drag wins)
+PASS  touch drag & resize use the same pointer pipeline (no mouse-only APIs)
+PASS  fullscreen preview: enters, shows page indicator, navigates, exits via Esc
+PASS  view switching survives on mobile: single / spread / fullscreen all reachable
+PASS  Letter imposition: exact 11×8.5 sheet, 8 panels, 4 rotated, scale 1
+PASS  A4 imposition (Fit): paper resized, sheet scaled uniformly (aspect ratios preserved), centred
+PASS  A4 imposition (Safe area): whole sheet inset by the printer margin, uniform, centred
+PASS  safe-area margin is adjustable (3 mm for ink-tank Brothers)
+PASS  fold marks: 4 dashed fold lines + 8 edge ticks at the exact fold positions
+PASS  cut mark: single ✂ line across the two middle panels only
+PASS  guides can be hidden: fold off and cut off remove every mark
+PASS  maintain-margins shrinks the sheet to keep a ¼″ border (Fit mode only)
+PASS  imposition scale modes: 100% warns of clipping, fit reports the white band, fill is borderless
+PASS  page numbers in the imposition follow the print toggle (interiors only)
+PASS  print room: opens on the folded sheet, and its settings drive the marks
+PASS  the printer always gets upright paper of the chosen size
+PASS  every paper and border keeps the whole zine on the sheet, in its own proportions
+PASS  imposition settings survive a backup round-trip and migration fills defaults
+PASS  project state carries no full-resolution photo data (memory guarantee)
+PASS  asset store round-trips blobs and serves URLs (memory fallback path)
+PASS  canvas hydrates progressively: thumb instantly, preview when the store answers
+PASS  fast-load pipeline: library and timeline render from tiny thumbs, print resolves full-res
+PASS  lightbox opens instantly and upgrades to full resolution
+PASS  .bak v3 is self-contained: embeds originals + previews, passes the verifier
+PASS  legacy v1/v2 projects ingest: inline photos move to the store, state slims down
+PASS  HEIC import path: files accepted, detection by type and extension
+PASS  feedback channel: support card emails the team with context (one entry point, no duplicate)
+PASS  deleting a photo from the library also frees its stored blobs
+PASS  M-Pesa is completely removed from the tool
+PASS  Ko-fi and Patreon are icon buttons only — no URL text
+PASS  viewport & platform meta: notch-safe, installable-friendly on Android and iOS
+PASS  layout survives iOS dynamic toolbars and hardware cutouts
+PASS  no accidental zoom or selection during editing on touch devices
+PASS  touch drags stay glued to the finger: pointer capture engaged, mouse path unaffected
+PASS  mobile view bar scrolls horizontally instead of stacking
+PASS  feedback subject carries the running version
+PASS  UI type system follows the brand guidelines: DEVOTTE display, DM Sans UI
+PASS  brand palette is applied, not approximated
+PASS  brand faces are offered for zine text too
+PASS  production shell: favicon, noscript, version badge, console banner
+PASS  uncaught errors surface gently and route users to feedback
+PASS  boot is guarded: startup failure shows a readable message, never a blank page
+PASS  accessibility: icon-only controls are labelled; reduced motion respected
+PASS  physical favicon files ship in the repo with valid signatures
+PASS  icons are cache-controlled on Cloudflare; the app itself stays always-fresh
+PASS  single-file use keeps working: inline data-URI icon retained, no file-based icon links
+PASS  plug-in .bak passes ZineIt's own verifier
+PASS  plug-in .bak carries every photo as an embedded data URL
+PASS  v6.2.1: iPad/iPhone/Android are detected so the backup picker never greys files out
+PASS  v6.2.1: the restore picker drops its file-type filter on iPad and keeps it on desktop
+PASS  v6.2.1: a .bak picked on iPad (no MIME type) restores end-to-end
+PASS  v6.2.1: picking a photo instead of a backup is refused before anything changes
+PASS  ZineIt restores the plug-in project: pages, photos, captions, title all land
+PASS  restored plug-in project renders and prints like any other ZineIt project
+PASS  thumbless importer projects still show photos everywhere
+PASS  every template supplies all eleven page types
+PASS  the brand guidelines' named templates are all present
+PASS  recipes are page-relative: they fit every format without being rewritten
+PASS  type scales with the page instead of staying stuck at one size
+PASS  applying a template to a page lays out frames and text
+PASS  replacing a template keeps the photos and the words — the whole point
+PASS  more photos than the new template has frames: none are thrown away
+PASS  text carries across by role, not by luck
+PASS  applying to the whole zine assigns covers, intro and closing automatically
+PASS  a template applied to 16 pages leaves a valid, saveable project
+PASS  saved templates: save from a page, export, import
+PASS  a junk file cannot poison the template library
+PASS  custom templates persist across sessions
+PASS  text colour is part of the model, rendered and exported
+PASS  the template gallery opens on every tab, previews and applies
+PASS  the right panel is tabbed — one pane at a time, no endless scroll
+PASS  every control the brief asks for is in the window, not buried
+PASS  the project title is compact but never truncated in the file
+PASS  panels resize, collapse and remember where you left them
+PASS  the backslash key tucks the panels away; preview hides everything, Esc brings it back
+PASS  the bleed hint tells the truth about millimetres
+PASS  the layers panel lists the page stack, front to back
+PASS  layer reordering changes what sits on top
+PASS  hiding a layer removes it from the page and the export — but not from the file
+PASS  locking a layer stops it being dragged by accident
+PASS  layer visibility and lock toggles work from the panel
+PASS  layers can be renamed without touching the photo
+PASS  undo and redo walk the project backwards and forwards
+PASS  undo never rewrites the photographs
+PASS  a new edit clears the redo branch, as it should
+PASS  undo buttons reflect what is actually possible
+PASS  hex parsing accepts what people actually type, rejects what it cannot read
+PASS  the brand palette is offered as presets
+PASS  setting a colour updates the text, the picker and the recent list
+PASS  colour can be applied by scope, to matching roles only
+PASS  the frame is a clipping mask — the photo keeps its own size and may exceed it
+PASS  Fit shows everything, Fill covers, neither ever distorts
+PASS  the original photo is never touched, so every crop is reversible
+PASS  Reset Frame restores the template frame it came from
+PASS  keyboard: F fit · ⇧F fill · C centre · R reset crop · ⇧R reset frame
+PASS  rotation is recorded and rendered, never baked into the photo
+PASS  a v3 project migrates into the v4 transform without moving the photo
+PASS  a corrupt photo transform is caught by the verifier
+PASS  16-page saddle-stitch zine: fixed page count, covers named
+PASS  saddle imposition: the page order that comes out of the printer
+PASS  a booklet is laid out in printing order: every side adds up to 17
+PASS  the booklet prints as four two-sided sheets, backs turned for a long-edge flip
+PASS  A4 zines open full-bleed by default; margins remain available
+PASS  3:2 photobook formats exist in both orientations
+PASS  file naming: exports and backups follow the house scheme, sanitised
+PASS  JPG export numbers pages in reading order and spreads separately
+PASS  the ZIP writer produces a real, readable archive
+PASS  300 DPI is the export target, and it renders from originals not previews
+PASS  crop editor opens on a photo and edits a working copy, not the original
+PASS  crop editor cancel discards all changes
+PASS  flip flags survive migration and reach every render path
+PASS  rulers and user guides live in settings and default off/empty
+PASS  a guide can be added, snapped to, and cleared — and never prints
+PASS  rulers markup and engine are present
+PASS  toolbar buttons carry text labels, not bare icons
+PASS  Export stands alone with its own button
+PASS  pan mode toggles from both the toolbar and the properties panel
+PASS  the save status is always in view, in the header
+PASS  audio notes are gone from every surface
+PASS  support and feedback route to hello@storitellah.com
+PASS  print/PDF export carries the chosen text colour (regression: was hardcoded #1b1b1b)
+PASS  screen, print and image exports share one text style
+PASS  hidden text layers are omitted from print/PDF, matching screen and JPG export
+PASS  print text gets the same inner padding as screen and canvas
+PASS  front-cover templates apply to the first page and set a real title
+PASS  back-cover templates apply to the LAST page
+PASS  applying a cover keeps existing photos, re-flowing them into the new frames
+PASS  every cover and back recipe is well-formed (fractions in range, valid parts)
+PASS  the cover library covers the designs Brian asked for
+PASS  a graphic asset is placed contained (whole graphic visible) and flagged
+PASS  graphic elements render with no white matte on screen
+PASS  graphics keep transparency into the print/PDF export (no re-encode to JPEG)
+PASS  alphaCapable recognises the alpha formats and rejects jpeg
+PASS  the transparent-graphic toggle flips an existing photo to a graphic and back
+PASS  a light backup is tiny and carries no pixel data
+PASS  the manifest fingerprints name, byte size and dimensions
+PASS  relinkScore rewards a name + byte-size match and tolerates a renamed file by size
+PASS  missingAssetIds finds photos with no pixels in the store
+PASS  a light backup still validates and restores as a project
+PASS  panel tabs carry names, not cryptic icons
+PASS  the font picker previews every font in its own typeface
+PASS  picking a font routes through the one change path and updates the button
+PASS  A3 paper exists and the imposition accepts it
+PASS  fill mode is the default for new projects — borderless out of the box
+PASS  old saves with the fit boolean still resolve to a sane mode
+PASS  the illustrated fold guide is in the app, with all six steps drawn
+PASS  the A4 mini zine panel grid tiles A4 exactly — truly nothing to trim
+PASS  each format prints on its native paper: A4 zine → A4, Letter zine → Letter
+PASS  double-clicking a text box writes on the page itself
+PASS  openTextInEditor is exposed and safe on a missing id
+PASS  convertProjectFormat re-fits every frame, text and guide from A5 to A4 portrait
+PASS  conversion cannot stretch a photo — only the width transform is stored
+PASS  the fixed-page guard blocks impossible adaptations and explains why
+PASS  an A5 backup adapts cleanly into the A4 mini zine when page counts match
+PASS  same-format conversion is a no-op and unknown formats are left untouched
+PASS  panorama detection classifies by aspect ratio and spots equirectangular 360s
+PASS  across-the-spread widens the photo by the gutter so the fold eats spare pixels
+PASS  splitting a panorama lays one continuous photo across N pages
+PASS  a split group nudges together, staying continuous
+PASS  wraparound cover runs one photo across back, spine and front
+PASS  panorama warnings are honest about resolution, ratio and the fold
+PASS  the gutter is configurable and every placement respects it
+PASS  platform detection and phone breakpoint are exposed
+PASS  the back button closes the top open layer instead of leaving the app
+PASS  layers close newest-first, so back unwinds the way it was opened
+PASS  mobile CSS covers the real viewport, sheet modals and 44px touch targets
+PASS  the header carries the ZineIt logo image
+PASS  the favicon and app icons are the supplied logo, not the old cutout
+PASS  the canvas centres its page even when it overflows (mobile fix)
+PASS  opening the timeline re-fits the canvas and reserves its space on mobile
+PASS  the right-panel tabs render full labels, not truncated icons
+PASS  the two side panels are balanced by default
+PASS  the one-click PDF builder emits a valid single-image PDF
+PASS  the imposed A4 sheet targets a true 300 DPI on A4 paper
+PASS  the simulator opens like a real book: cover alone, facing pairs, back alone
+PASS  the simulator shows one page at a time on a narrow screen, and pads odd page counts
+PASS  the simulator zooms, changes paper and never leaves half a turn behind
+PASS  make, flip and print are linked, with an address for each
+PASS  pocket printers: dots and the ESC/POS picture command
+PASS  the header names the tool and links Storitellah
+PASS  the print & colour panel is removed (simplified export)
+PASS  bleed offers a 0.125in option and the model understands it
+PASS  toggling a placed photo to graphic re-ingests to recover transparency
+PASS  graphic elements render with no background, and a checkerboard can reveal transparency
+PASS  the checkerboard toggle flips a body class, not anything that would print
+PASS  page rendering can skip the white paper fill for transparent PNG export
+PASS  transparent import auto-detects alpha and marks the asset as a graphic
+PASS  dropping photos fills the frame under the pointer, then empty frames in reading order, then adds frames
+PASS  desk + page accept files from the computer and never navigate away
+PASS  system layouts: 18 layouts, all inside the live area, all rendered as page-shaped tiles
+PASS  timeline plans a fit-all view: every spread visible, compact before it ever scrolls
+PASS  spreads have one name everywhere (timeline + page tag)
+PASS  device detection: phones, iPads (even posing as a Mac), Android tablets and desktops
+PASS  Text and Read tabs hide the page/zoom controls that only drive the layout canvas
+PASS  CSS and JS agree on when the compact (drawer) layout applies
+PASS  Spectrum layer: neutral surfaces, one accent, underline tabs, no duplicate controls
+PASS  several zines stay open at once, each with its own pages and undo
+PASS  zines live in the library: list, duplicate, rename, delete
+PASS  photos used by any zine are never swept up
+PASS  a closed zine opens again as it was
+PASS  copy in one zine, paste in another
+PASS  every theme, cover, page and back design is sound on every format
+PASS  every whole-zine template builds a complete, valid zine
+PASS  changing the theme restyles the zine and keeps the words
+PASS  booklets: any page count is padded to whole sheets, blanks before the back cover
+PASS  multi-page PDFs: right page count, trim and bleed boxes, sound cross-reference table
+PASS  the flipbook is one self-contained page and escapes the title
+PASS  QR codes are square, sized right and refuse text that is too long
+PASS  the print check finds empty frames, unwritten text and soft photos
+PASS  photo looks are the same matrix on screen and in exports
+PASS  place all: photos fill empty frames first, then new pages
+PASS  a photo that bleeds off the page is not flagged; a near miss is
+PASS  no page errors or uncaught exceptions across the whole run
+PASS  v8.1: every two-page layout puts one shared photo across the fold
+PASS  v8.1: a cover has no facing page, so a two-page layout leaves it alone
+PASS  v8.1: both halves of a shared photo print, under the facing page's own words
+PASS  v8.1: one or two pages is a choice that is remembered
+PASS  v8.1: phones get four places, a tool strip and sheets
+PASS  v8.1: installable on phones and computers, and it opens its own files
+
+276 passed · 0 failed

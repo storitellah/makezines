@@ -1,4 +1,4 @@
-# Signing the ZineIt APK
+# Signing the MakeZines APK
 
 ## The short version
 
@@ -6,7 +6,7 @@
 
 I cannot generate it, should not generate it, and would be doing you real harm if I
 tried. The signing key *is* the app's identity on Android. If it leaks, someone else can
-ship an "update" to ZineIt that your users install without a warning. If you lose it,
+ship an "update" to MakeZines that your users install without a warning. If you lose it,
 you can never update your own app on the Play Store again — not with a support ticket,
 not with a phone call. You would have to publish a new listing under a new package name
 and abandon every install.
@@ -115,9 +115,9 @@ jarsigner -verify -verbose -certs android/app/build/outputs/apk/release/app-rele
 You want to see your certificate and no warnings. If it says "jar is unsigned", the
 signing config did not load — usually a wrong path in `keystore.properties`.
 
-## Sideloading, since ZineIt may never go near the Play Store
+## Sideloading, since MakeZines may never go near the Play Store
 
-ZineIt is a tool for a small number of photographers. You may well never list it. That
+MakeZines is a tool for a small number of photographers. You may well never list it. That
 is fine — a signed APK on `storitellah.com` works, and people install it by enabling
 "install unknown apps" for their browser. Tell them plainly that this is what they are
 doing and why, and keep the SHA-256 fingerprint published next to the download so they

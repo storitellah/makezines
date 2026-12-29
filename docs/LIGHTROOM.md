@@ -1,4 +1,6 @@
-# ZineIt for Lightroom Classic
+# Lightroom Classic plug-in
+
+The plug-in still carries ZineIt, the earlier name of MakeZines, in its menus.
 
 A plug-in that turns a Lightroom selection into a ready-to-lay-out ZineIt project:
 your photos rendered with their develop settings, your captions carried across from
@@ -35,7 +37,7 @@ Requires Lightroom Classic 6 / CC 2015 or newer (SDK 6.0+).
 3. In the **ZineIt project** panel choose the format, the zine title, the margin,
    and where captions should come from. In **Project file**, pick a folder for the
    `.bak`.
-4. Export. When it finishes, ZineIt opens — choose **Restore from .bak** and pick
+4. Export. When it finishes, ZineIt opens — choose **File, Open a file** and pick
    the file that was just written.
 
 ### Notes on choices the plug-in makes
