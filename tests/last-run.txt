@@ -1,4 +1,4 @@
-MakeZines v8.0.0 test run — 2026-12-29T23:20:13.193Z
+MakeZines v8.0.0 test run — 2026-12-29T23:20:38.609Z
 PASS  boots into a valid A4 mini-zine project — borderless by default
 PASS  the classic US Letter mini zine is still available (the dimension tests below use it)
 PASS  spread model: cover alone · 3 interior pairs · back alone
@@ -50,7 +50,7 @@ PASS  v6.1: cover template text roles appear in the role picker
 PASS  v6.1: modern layer — the centre column can never force horizontal overflow
 PASS  v6.2: DEVOTTE replaces Generation 1970 and never gets a synthetic bold
 PASS  v6.2: "Made to support This is where we're from" links to thisiswherewearefrom.com
-FAIL  v6.2: the MZ favicon is bold DEVOTTE outlines in the brand colours — paper M, butter Z, tomato bar
+PASS  v6.2: the MZ favicon is bold DEVOTTE outlines in the brand colours
 PASS  timeline panel collapses/expands from the toolbar
 PASS  text editor tab toggles from the view bar (one control, not two)
 PASS  tap-to-edit: selecting a block shows the Edit chip; chip opens the tools drawer
@@ -99,7 +99,7 @@ PASS  production shell: favicon, noscript, version badge, console banner
 PASS  uncaught errors surface gently and route users to feedback
 PASS  boot is guarded: startup failure shows a readable message, never a blank page
 PASS  accessibility: icon-only controls are labelled; reduced motion respected
-FAIL  physical favicon files ship in the repo with valid signatures — sits on the ink rounded tile so it reads on any tab colour
+PASS  physical favicon files ship in the repo with valid signatures
 PASS  icons are cache-controlled on Cloudflare; the app itself stays always-fresh
 PASS  single-file use keeps working: inline data-URI icon retained, no file-based icon links
 PASS  plug-in .bak passes ZineIt's own verifier
@@ -270,4 +270,4 @@ PASS  place all: photos fill empty frames first, then new pages
 PASS  a photo that bleeds off the page is not flagged; a near miss is
 PASS  no page errors or uncaught exceptions across the whole run
 
-268 passed · 2 failed
+270 passed · 0 failed

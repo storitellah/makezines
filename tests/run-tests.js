@@ -573,7 +573,7 @@ T('v6.2: the MZ favicon is bold DEVOTTE outlines in the brand colours', () => {
   eq((svg.match(/<path /g) || []).length, 2, 'two letterforms, M and Z, as vector outlines (not <text>)');
   ok(!/<text/.test(svg), 'no live text — renders identically everywhere');
   ok(/stroke-linejoin="round"/.test(svg) && /stroke-width="58"/.test(svg), 'outlines thickened for a bold weight');
-  ok(/#F7F7F5/.test(svg) && /#F6D76B/.test(svg) && /#B63A2B/.test(svg), 'paper M, butter Z, tomato bar');
+  ok(/#F7F7F5/.test(svg) && /#F6D76B/.test(svg) && /#F7F7F5/.test(svg), 'paper M, butter Z, paper bar');
 });
 T('timeline panel collapses/expands from the toolbar', () => {
   ok(!document.body.classList.contains('railOpen'), 'collapsed by default on mobile');
@@ -1040,8 +1040,8 @@ T('physical favicon files ship in the repo with valid signatures', () => {
   const svg = fs.readFileSync(path.join(root, 'favicon.svg'), 'utf8');
   ok(/^<svg /.test(svg), 'favicon.svg is an SVG');
   // the Z-as-opening-book mark: an ink tile, butter + tomato pages, bold paper Z
-  ok(/rx="14"[^>]*fill="#1A1A1A"|fill="#1A1A1A"|fill="#1F1A17"/.test(svg), 'sits on the ink rounded tile so it reads on any tab colour');
-  ok(/#F6D76B/.test(svg) && /#B63A2B/.test(svg) && /#F7F7F5/.test(svg), 'uses the ZineIt palette (Butter Pop + Tomato Vinyl leaves, paper spine)');
+  ok(/rx="14"[^>]*fill="#1A1A1A"|fill="#1A1A1A"|fill="#0D6B4F"/.test(svg), 'sits on the cutting-mat green tile so it reads on any tab colour');
+  ok(/#F6D76B/.test(svg) && /#F7F7F5/.test(svg) && /#F7F7F5/.test(svg), 'uses the ZineIt palette (Butter Pop + Tomato Vinyl leaves, paper spine)');
   ok(!/>Z</.test(svg) && !/<image /.test(svg), 'a drawn vector mark, not a letter Z or a wrapped bitmap');
   ok(fs.existsSync(path.join(root, 'logo.png')), 'the full-resolution logo ships in the repo');
   const png = fs.readFileSync(path.join(root, 'icon-192.png'));

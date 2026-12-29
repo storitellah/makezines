@@ -5,11 +5,10 @@ MakeZines is a static site. The Cloudflare Pages project `makezines` serves it a
 | Setting | Value |
 |---|---|
 | Framework preset | None |
-| Build command | `npm run www` |
-| Output directory | `www` |
-| Environment variable | `SKIP_DEPENDENCY_INSTALL` = `1` |
+| Build command | empty |
+| Output directory | `/` |
 
-`npm run www` copies only the files the site needs. `_headers` sets the security headers and makes browsers check for a new version on each visit. Any other static host works the same way.
+`_headers` sets the security headers and makes browsers check for a new version on each visit. Any other static host works the same way.
 
 ## Releasing a version
 
