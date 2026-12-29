@@ -1,110 +1,39 @@
-# ZineIt — System Architecture
+# Architecture
 
-**Product:** local-first zine & photobook layout tool for photojournalists.
-**Design principle:** the editor must work with zero network, in the field, forever. The cloud is an *optional sync layer*, never a dependency. This is also what makes ZineIt trivially scalable: the compute-heavy work (layout, rendering) runs on the user's machine; our servers only move bytes.
+Everything is in `index.html`: styles, markup and one script. No framework, no build step.
 
----
+## Project
 
-## 1. System architecture
+A zine is one JSON object, `state`. It holds the format, settings, theme, pages and a table of photo details with small thumbnails. Pages hold elements of three types: `image`, `text` and `shape`. All positions are in inches. They become pixels only when drawn, so the screen, PDF and paper agree.
 
-```
-PHASE 1 (shipping now — scales to millions on a CDN)
-┌─────────────────────────────────────────────────────────┐
-│  Browser (the entire product)                           │
-│  ┌───────────┐ ┌────────────┐ ┌───────────────────────┐ │
-│  │ UI layer  │ │ State core │ │ Persistence           │ │
-│  │ render fns│→│ JSON model │→│ localStorage autosave │ │
-│  │ pointer   │ │ (single    │ │ .bak export/restore   │ │
-│  │ events    │ │  source of │ │ (verified round-trip) │ │
-│  └───────────┘ │  truth)    │ └───────────────────────┘ │
-│  ┌───────────┐ └────────────┘ ┌───────────────────────┐ │
-│  │ Print/PDF │◄───────────────│ Google Fonts (CDN,    │ │
-│  │ pipeline  │                │ swap; offline = fall- │ │
-│  │ (browser  │                │ back system stack)    │ │
-│  │ native)   │                └───────────────────────┘ │
-│  └───────────┘                                          │
-└─────────────────────────────────────────────────────────┘
-        ▲ static index.html served from CDN (CloudFront / Pages)
+## Storage
 
-PHASE 2 (sync & collaboration — server/ scaffold in this repo)
-Browser ──HTTPS──► API (Node/Express, stateless, N replicas behind LB)
-                    │            │
-                    ▼            ▼
-              PostgreSQL    S3-compatible object storage
-              (metadata,    (photo originals + .bak archives,
-               versions)     presigned direct upload/download)
-                    │
-                    ▼
-              Worker queue (server-side PDF render, thumbnails)
-```
+| Where | What |
+|---|---|
+| IndexedDB `makezines-library` | Every zine, with its name, size, date and cover picture |
+| IndexedDB `zineit-assets` | Original photos and screen-size previews. Zines share them |
+| localStorage `zineit_autosave` | A second copy of the zine on screen |
 
-Why this scales: static client on a CDN has effectively unlimited fan-out; the API is stateless (horizontal scale behind a load balancer); photos go browser→S3 directly via presigned URLs so the API never proxies large payloads; Postgres holds only small JSON documents and pointers.
+The `zineit` names are kept so that work from earlier versions opens. Photos no zine uses are removed after an hour. Two windows tell each other about changes over a `BroadcastChannel`.
 
-## 2. File structure
+A `.makezines` file is the project JSON plus its photos. Older `.bak` and `.zineit` files have the same structure.
 
-```
-ZineIt/
-├── index.html            # the entire Phase-1 product (zero-build, single artifact)
-├── README.md
-├── docs/
-│   └── ARCHITECTURE.md   # this document
-└── server/               # Phase-2 sync API scaffold (not required to use ZineIt)
-    ├── package.json
-    ├── .env.example
-    ├── schema.sql        # PostgreSQL schema
-    └── server.js         # Express API, endpoints below
-```
+## Designs
 
-A deliberate choice: the client stays a single file with no build step. One artifact, one hash, one CDN object — trivially cacheable, auditable, and downloadable as the offline app itself.
+Covers, page designs and back covers are recipes: functions that take a theme and return parts, with boxes as fractions of the page. `materializeAll` turns a recipe into elements for any format and shrinks text until it fits. A theme is a set of fonts, colours and preferred designs. A whole zine is a theme, a format and an ordered list of designs with starting words.
 
-## 3. Database schema (PostgreSQL — see `server/schema.sql`)
+When a new design is applied, photos move across in reading order and words by role (title, caption, quote). Prompts that were never written over are dropped.
 
-| Table | Purpose | Key columns |
-|---|---|---|
-| `users` | accounts | `id uuid pk`, `email unique`, `password_hash`, `created_at` |
-| `projects` | one row per zine/book | `id uuid pk`, `user_id fk`, `name`, `format`, `doc jsonb` (the exact client state), `updated_at` |
-| `project_versions` | append-only history = server-side "daily backup" | `id`, `project_id fk`, `doc jsonb`, `created_at` |
-| `assets` | photo metadata; bytes live in S3 | `id uuid pk`, `user_id fk`, `s3_key`, `filename`, `width`, `height`, `bytes`, `sha256` |
-| `events` | audit/analytics (backups made, exports run) | `id`, `user_id`, `type`, `meta jsonb`, `created_at` |
+## Export
 
-The client's JSON document is the schema's centre of gravity: `projects.doc` is byte-identical to a `.bak`, so restore, sync, and version history all share one tested code path.
+`renderPageCanvas` draws a page from the original photos at the chosen resolution. PDFs, images, the simulator and the flipbook file all use it. `pdfParts` writes the PDF, including trim and bleed boxes. Photo looks are colour matrices, applied as an SVG filter on screen and per pixel in exports.
 
-## 4. API endpoints (Phase 2)
+## Flip and Print
 
-| Method | Path | Purpose |
-|---|---|---|
-| `POST` | `/v1/auth/signup` · `/v1/auth/login` | email+password → JWT |
-| `GET` | `/v1/projects` | list caller's projects (metadata only) |
-| `POST` | `/v1/projects` | create from a `.bak`-shaped document |
-| `GET` | `/v1/projects/:id` | fetch full document |
-| `PUT` | `/v1/projects/:id` | save; also appends to `project_versions` |
-| `GET` | `/v1/projects/:id/versions` | version history (server-side daily backups) |
-| `POST` | `/v1/assets/presign` | returns presigned S3 PUT URL for a photo |
-| `GET` | `/v1/assets/:id` | presigned GET (originals never proxied) |
-| `GET` | `/healthz` | liveness for the load balancer |
+`go('make'|'flip'|'print')` switches rooms and sets the address. `createFlipbook` is the page-turning engine. It uses nothing outside itself, because exported flipbook files contain a copy of it.
 
-All endpoints stateless + JWT; rate-limited per user; documents validated server-side with the same rules as the client's `validateProject`.
+Everything printed is a list of sides from `sheetLayout`, `bookletLayouts` or `pageLayouts`. `placeOn` sets a side on the paper. `buildPress` draws the sides as HTML for the print window, so type stays sharp, and `renderSideCanvas` draws the same sides for the preview, PDF and sharing. `btPrint` sends pages to pocket printers.
 
-## 5. UI architecture
+## Tests
 
-Unidirectional and boring on purpose:
-
-```
-event (pointer/keyboard/drop) → mutate state (single JSON object)
-  → touch()  → debounced autosave (localStorage) + modified timestamp
-  → render*() → pure re-render of the affected region
-                (renderPage / renderRail / renderLibrary / renderInspector)
-```
-
-- **State** is one serialisable object — which is why autosave, `.bak`, restore, and future server sync are the same operation.
-- **Geometry is stored in inches**, converted to px only at render time and to physical units at print time — screen, PDF, and paper always agree.
-- **Print pipeline** builds a parallel DOM (`#printRoot`) at exact trim size; browser print engines embed images at native resolution (highest quality the source allows).
-- **Typography**: 40 Google Fonts loaded with `display=swap`; offline the UI falls back to system stacks so the field workflow never blocks.
-
-## 6. Scaling & production notes
-
-- **Delivery:** static hosting + CDN (GitHub Pages today; CloudFront/Fastly later). Immutable deploys — the file *is* the version.
-- **Backups:** client-side `.bak` with verified test-restore stays the source of truth; Phase 2 adds `project_versions` as automatic off-machine history.
-- **Perf budget:** photos stored as originals; UI thumbnails rendered small; layout math is O(elements). Multi-hundred-photo books remain smooth.
-- **Observability (Phase 2):** structured logs, `/healthz`, error tracking; `events` table for product analytics without third-party trackers.
-- **Security:** no third-party scripts in the editor; CSP-friendly; Phase 2 uses argon2 password hashing, JWT with short expiry, presigned-URL uploads scoped per user.
+`tests/run-tests.js` runs the real page in jsdom through `window.__zineit`. jsdom has no canvas and no printer, so check exports in a browser too.

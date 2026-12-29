@@ -1,150 +1,160 @@
-> **Moved.** makezines.pages.dev now redirects to [zineit.app](https://zineit.app), which runs the current MakeZines from the [zineit](https://github.com/storitellah/zineit) repository. This repository is kept for its history.
-
 <p align="center">
-  <img src="logo.png" width="120" alt="MakeZines — the MZ mark">
+  <a href="https://makezines.com"><img src="docs/assets/covers.jpg" alt="Sixteen of the front cover designs in MakeZines"></a>
 </p>
 
 <h1 align="center">MakeZines</h1>
 
 <p align="center">
-  <b>Make print-ready zines &amp; photobooks — right in your browser, all on your device.</b><br>
-  <sub>by <a href="https://instagram.com/storitellah">Storitellah</a> · one HTML file · no accounts · no uploads · works offline</sub>
+  Lay out a zine in your browser, flip through it like a real book, print it at home, fold it and hand it to someone.
 </p>
 
 <p align="center">
-  <a href="https://zineit.app"><img alt="Open the app" src="https://img.shields.io/badge/Open-the%20app-F6D76B?style=for-the-badge&labelColor=1A1A1A"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-6.2.0-1A1A1A?style=for-the-badge">
-  <img alt="Print" src="https://img.shields.io/badge/print-300%20DPI-B63A2B?style=for-the-badge&labelColor=1A1A1A">
+  <a href="https://makezines.com"><img alt="Open MakeZines" src="https://img.shields.io/badge/Open%20MakeZines-makezines.com-0D6B4F?style=for-the-badge&labelColor=17211D"></a>
 </p>
 
 <p align="center">
-  <img alt="Offline" src="https://img.shields.io/badge/offline-yes-1A1A1A">
-  <img alt="No account" src="https://img.shields.io/badge/account-not%20needed-B63A2B">
-  <img alt="Mobile" src="https://img.shields.io/badge/mobile-ready-B63A2B">
-  <img alt="Local-first" src="https://img.shields.io/badge/your%20photos-never%20leave%20your%20device-F6D76B?labelColor=1A1A1A">
+  Free. No account. Your photographs never leave your device.<br>
+  Made to support <a href="https://thisiswherewearefrom.com/"><b>This is where we're from</b></a>, a photography project about the places that shaped us.
 </p>
 
-<p align="center">
-  <img src="docs/assets/shot_editor.jpg" width="90%" alt="The MakeZines editor">
-</p>
+<br>
 
-<p align="center">
-  <sub>🧡 Made to support <a href="https://thisiswherewearefrom.com/"><b><i>This is where we're from</i></b></a> — a photography project telling the stories of the places that shaped us.</sub>
-</p>
+<img src="docs/assets/editor.jpg" alt="The editor: photos on the left, a spread in the middle, layouts on the right and every page along the bottom">
 
----
+## One sheet of paper is enough
 
-## What it is
+<img src="docs/assets/sheet.png" width="46%" align="right" alt="Eight pages arranged on one side of A4, half of them upside down, ready to fold">
 
-**MakeZines turns your photographs into something you can fold, print, and hold.** It's a layout
-tool for photographers and photojournalists that runs entirely in your browser — drop in your
-photos, arrange them, and export a folded mini-zine, a saddle-stitched booklet, or a photobook.
-Your originals never leave your device.
+The smallest zine here is eight pages on one side of A4. MakeZines turns the pages the right way up for folding. You print the sheet, fold it, make one cut, and it becomes a book.
 
-No sign-up. No cloud. No subscription. Open the page and start.
+For something longer, choose a stapled booklet from A6 pocket size to A4, or a photobook up to 12 × 8 inches. There are 20 formats, and you can change size later without starting again.
 
-<table>
-<tr>
-<td width="50%" valign="top">
+[How to print, fold and bind](docs/PRINTING.md)
 
-### 🎞️ Built for photo stories
-- Full-bleed, spreads, grids, contact sheets
-- A rich **template library** — front covers, inner pages, back covers
-- **Themes** you can apply and then edit, Canva-style
-- Transparent PNG / logo / QR support — no white box, ever
+<br clear="all">
 
-</td>
-<td width="50%" valign="top">
+## Start with a design, then change everything
 
-### 🖨️ Honest about print
-- Everything renders at **300 DPI** from your originals
-- **Foldable single-sheet mini-zines** on A3, A4, US Letter
-- Illustrated **"How to fold"** guide, one fold and one cut
-- Bleed-ready files a print shop can work from
+<img src="docs/assets/templates.jpg" alt="The template gallery, showing whole zines with the user's own photographs in them">
 
-</td>
-</tr>
-</table>
+| | |
+|---|---|
+| **28 whole zines** | Photo essay, recipes, travel diary, poetry, mixtape, field guide, interviews, comic, exhibition catalogue, workshop zine and more. Every page is laid out and has a prompt telling you what to write. |
+| **30 front covers, 16 back covers** | From a quiet centred title to seventies stripes, riso ink and photocopied punk. |
+| **81 page designs** | Single photos, grids, contact sheets, film strips, quotes, chapters, profiles, lists, timelines and comic panels. |
+| **32 quick layouts** | One click rearranges the photos already on the page. Your words stay. |
+| **29 themes** | Change the type and colour of the whole zine at once. |
+| **18 photo looks** | Black and white, photocopy, faded, warm and two-ink prints, plus light, contrast and colour. |
 
----
+The gallery previews designs with your own photos. When you make a page you like, save it as a template and use it in the next zine.
 
-## The MakeZines identity
+## Keep several zines on the go
 
-MakeZines wears a warm, printerly, unmistakably-analog identity.
+<img src="docs/assets/home.jpg" alt="The home screen with six zines in progress">
 
-**Type**
-- **DEVOTTE** — the display face. A hand-cut, all-caps typeface used for the logo, the wordmark,
-  and every heading, title and tab. It carries the whole personality.
-- **DM Sans** (with **Manrope** as an alternate) — the clean sans for body copy, UI labels and
-  captions, so the headers and the photos lead.
+Open zines sit side by side in tabs, each with its own undo history. Copy a photo or a text block from one and paste it into another. Everything saves as you work, and the zines you close are waiting on the home screen.
 
-**Colour — "Butter &amp; Tomato"**
+Save any zine to a single `.makezines` file, photos included, to move it to another computer or keep it safe. You can also save all of them to one zip.
 
-| | Name | Hex | Use |
-|---|------|-----|-----|
-| 🟡 | **Butter Pop** | `#F6D76B` | Primary accent — on dark surfaces (14.85:1 on ink) |
-| 🔴 | **Tomato Vinyl** | `#B63A2B` | Action / secondary — on light surfaces (5.79:1 on paper, AA) |
-| ⬛ | **Ink** | `#1A1A1A` | Text, dark UI, logo ground |
-| ⬜ | **Paper** | `#F7F7F5` | Page background, text on dark |
+## Flip through it first
 
-**Mark** — a bold **MZ** set in DEVOTTE on an ink tile: paper M, Butter Pop Z, and a
-Tomato Vinyl bar beneath. Built from the typeface's own letter outlines, so it stays crisp at any size.
+<img src="docs/assets/flip.jpg" alt="A zine lying open on a green cutting mat in the simulator">
 
----
+**Flip** puts the finished zine on a cutting mat. Drag a page and it bends and turns under your finger. Try it on coloured paper or in black ink only, zoom in, or let it play by itself. If something is wrong, **Edit this page** takes you back to that page. When it is right, **Print this zine** goes straight to the printer.
 
-## Foldable mini-zines, one sheet
+## Print it at home
 
-Pick a mini-zine format and MakeZines imposes your eight pages onto **one sheet** — print it,
-fold it, cut once, and you have a zine.
+<img src="docs/assets/print.jpg" alt="The print room showing eight pages laid out on one sheet of A4">
 
-- **Print the Zine** — sends the imposed sheet to your printer with fold and cut marks.
-- **Download** — one-click PDFs at 300 DPI in **A3, A4, US Letter, and A5**.
-- **How to fold** — a six-step illustrated guide, right in the export dialog.
+**Print** shows the exact sheets that will come out, on A4, Letter, A3, Tabloid, Legal, A5 or photo paper. The pages already sit inside the border every printer can reach, and booklets come out in folding order for one-sided and two-sided printers.
 
-<p align="center">
-  <img src="docs/assets/shot_flip.jpg" width="80%" alt="Flip through your zine like a real book">
-</p>
+| Your printer | How it prints |
+|---|---|
+| **Wi-Fi** | Through the print window of your computer, phone or tablet. AirPrint on iPhone and iPad |
+| **Bluetooth** | Pair it with your device and it is in the same print window, or send the pages to its own app |
+| **Pocket Bluetooth printer** (58 or 80 mm rolls) | Straight from the page in Chrome or Edge on Android, Mac, Windows and ChromeOS. Works with printers that accept ESC/POS over Bluetooth Low Energy |
+| **USB or a copy shop** | The print window, or save the PDF |
 
----
+## Save it or send it
 
-## Your first zine in four steps
+| Export | What you get |
+|---|---|
+| **Single pages** | A PDF for a print shop, with bleed and crop marks if they ask for them |
+| **Facing pages** | A PDF that reads like an open book on screen |
+| **Flipbook** | One web page file that opens on any phone or computer, with no internet needed |
+| **Images** | JPG or PNG, one per page |
 
-1. **Open MakeZines** — go to the app or open `index.html`. No sign-up.
-2. **Drop your photos** — they stay on your device, at full quality.
-3. **Lay out the pages** — pick a format, choose a template, add text, snap to the grid.
-4. **Export &amp; print** — one-click mini-zine PDF at 300 DPI, or Print the Zine and fold.
+**Save PDF** in the print room gives you the folded sheet or booklet as a file. PDFs are made from your original photos at 300 DPI. Before you print, a check lists empty frames, text you have not written yet and photos that are too small for the size you gave them.
 
----
+## On a phone or a tablet
 
-## Privacy &amp; how it works
+<img src="docs/assets/phone.jpg" alt="MakeZines on a phone: starting a zine, choosing a cover, editing a page and the tools panel">
 
-MakeZines is a **single HTML file**. Everything — layout, imposition, PDF export — happens
-locally in your browser. Photos are read into memory and written into the files you export;
-they are never uploaded. Backups (`.bak`) are yours to keep and restore on any device.
-Projects saved by the previous **ZineIt** releases open in MakeZines unchanged.
+The same app rearranges itself for iPhone, iPad, Android and desktop. Install it from the browser and it opens without a connection. Fonts are kept after the first time they load.
 
----
+## Where your work lives
 
-## Run it yourself
+MakeZines is one HTML file. There is no server behind it, no sign-up and no tracking. Photos and zines are stored in your browser, on your device.
+
+That also means nobody else has a copy. Clearing your browser's site data removes your zines, so save the ones you care about to a file. MakeZines reminds you once a week.
+
+Files from ZineIt, the earlier name of this app, still open (`.bak` and `.zineit`). Zines made on zineit.app stay in that site's storage. To bring one here, save it to a file there and open the file here.
+
+<details>
+<summary><b>Keyboard shortcuts</b></summary>
+
+<br>
+
+On a Mac, use Cmd in place of Ctrl.
+
+| Keys | Action |
+|---|---|
+| <kbd>Ctrl</kbd> <kbd>S</kbd> | Save |
+| <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd> | Save to a file |
+| <kbd>Ctrl</kbd> <kbd>Z</kbd> | Undo. Add <kbd>Shift</kbd> to redo |
+| <kbd>Ctrl</kbd> <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd> | Copy, cut and paste, also between zines |
+| <kbd>Ctrl</kbd> <kbd>D</kbd> | Duplicate |
+| Arrow keys | Nudge what is selected, or turn the page |
+| <kbd>Shift</kbd> and drag | Move a photo inside its frame |
+| <kbd>F</kbd> / <kbd>Shift</kbd> <kbd>F</kbd> | Fit or fill the frame |
+| <kbd>P</kbd> | Preview |
+| <kbd>\</kbd> | Hide or show the side panels |
+| <kbd>?</kbd> | All shortcuts |
+
+</details>
+
+## For developers
+
+There is no build step. Clone the repo and serve the folder.
 
 ```bash
-git clone https://github.com/storitellah/zineit.git
-cd zineit
-python3 -m http.server 8080   # then visit http://localhost:8080
+git clone https://github.com/storitellah/makezines.git
+cd makezines
+python3 -m http.server 8080      # http://localhost:8080
 ```
 
-Tests are plain Node + jsdom:
+Run the tests with Node. They load the real `index.html` and drive it.
 
 ```bash
-cd tests && npm install jsdom && node run-tests.js
+cd tests && npm install && node run-tests.js
 ```
 
----
+| Path | Contents |
+|---|---|
+| `index.html` | The whole app |
+| `demo/` | The pages of the zine on the home screen |
+| `sw.js`, `install.js`, `manifest.webmanifest` | Offline use and installing |
+| `tests/` | Test suite |
+| `lightroom/` | [Lightroom Classic plug-in](docs/LIGHTROOM.md): send a selection to MakeZines with captions |
+| `android/` | [Android app](docs/ANDROID-BUILD.md) wrapper |
+| `docs/` | [Architecture](docs/ARCHITECTURE.md), [deployment](docs/DEPLOY.md) and [printing](docs/PRINTING.md) |
 
-## Links
+Pushing to `main` publishes the site. Changes are listed in the [changelog](CHANGELOG.md).
 
-- 📸 **Storitellah:** [@storitellah](https://instagram.com/storitellah)
-- 🧡 **This is where we're from:** [thisiswherewearefrom.com](https://thisiswherewearefrom.com/) · [@thisiswherewearefrom](https://instagram.com/thisiswherewearefrom)
-- ✉️ **Feedback:** hello@storitellah.com
+## Support and contact
 
-<p align="center"><sub>Built by Storitellah · free &amp; open · your photos never leave your device.</sub></p>
+MakeZines is made by [Storitellah](https://storitellah.com) in Nairobi. If it is useful to you, support the work on [Ko-fi](https://ko-fi.com/kiberastories) or [Patreon](https://www.patreon.com/c/kiberastories), and follow [@thisiswherewearefrom](https://instagram.com/thisiswherewearefrom).
+
+Found a bug, or made a zine you want to show? Write to hello@storitellah.com.
+
+<sub>The pictures in these screenshots are illustrations made for this page.</sub>

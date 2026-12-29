@@ -1,5 +1,139 @@
 # Changelog — MakeZines by Storitellah
 
+## v8.0.0 — 2026-12-30
+Make, flip, print. A new look, a zine simulator and a print room, at https://makezines.com.
+
+### Added
+- **Flip.** The finished zine lies on a cutting mat and its pages bend as you turn them, by dragging, clicking, arrow keys or autoplay. Six paper colours, a black ink preview, zoom, page sound and full screen. Edit this page and Print this zine are one tap away.
+- **Print.** One screen for the folded sheet, booklets and single pages, showing the exact sheets. Nine paper sizes, a safe border for ordinary printers, borderless and exact size. Two-sided booklets for long-edge and short-edge printers, or turned by hand with the fronts and backs printed separately.
+- **Printers.** Help for Wi-Fi, AirPrint, Bluetooth and USB on each kind of device, sending pages to a printer's own app, and direct printing to pocket Bluetooth printers that use ESC/POS.
+- A guide to folding and stapling a booklet.
+- Addresses for each part: `#make`, `#flip` and `#print`. Old `?read` links open Flip.
+- Flip and Print buttons on every zine on the home screen, and a zine to flip through on the first visit.
+
+### Changed
+- White interface with cutting-mat green for the main action, and a new icon.
+- Exported flipbook files use the same page turning as the simulator.
+- Page numbers is one setting for the editor, Flip and Print.
+- The Export panel is for saving files. Folded sheets and booklets are saved from Print.
+
+### Removed
+- The Read tab, and the separate fold and booklet print windows.
+
+## v7.0.0 — 2026-12-27
+Several zines at once, a design library, new exports and a simpler interface.
+
+### Added
+- **Your zines.** A home screen with every zine you have made. Work on several at once in tabs, each with its own undo history. Duplicate, rename, delete, and copy and paste between them.
+- **Saving.** Zines save as you work to a library in the browser. Save one to a `.makezines` file, or all of them to a zip. Opening a file adds a zine and never replaces the one on screen.
+- **Design library.** 28 whole zines, 30 front covers, 81 page designs, 16 back covers and 29 themes, previewed with your own photos. Any page can be saved as a template.
+- **32 quick layouts**, up from 18.
+- **Exports.** Stapled booklets as PDF, single pages with bleed and crop marks, facing pages, and a flipbook in one web page file.
+- **A check before printing** that finds empty frames, unwritten text, small photos and text that does not fit.
+- Shapes, QR codes, page colours, 18 photo looks with light, contrast and colour, round and rounded frames, borders, opacity, alignment and exact positions in inches or millimetres.
+- Text styles, line height, letter spacing, italics and capitals.
+- Place all photos on pages in one step.
+- Six more formats: A6, 5.5 in square, A5 landscape, US Letter, comic book and 7 × 10 in magazine.
+- A list of keyboard shortcuts (press ?).
+
+### Changed
+- Double-click text to write on the page. Double-tap on touch screens.
+- The right panel, header and export options are rebuilt with one icon set and fewer controls.
+- Choosing another size refits the pages.
+- The reminder to save a file is weekly, and never appears on a new zine.
+- Full-bleed photos no longer trigger the margin warning.
+
+### Fixed
+- Double-clicking a photo or text on the page did nothing in current browsers.
+- Clicking an element without moving it added an undo step.
+- Printed booklets had sheet labels over the artwork.
+
+### Removed
+- Focus mode, the clock, the reset button, the date stamp, double-arrow page buttons, the separate cover, template and JPG windows, the graphic import button and the QR code in the reader. Their useful parts are in the gallery, the Export panel and the File menu.
+- The unused sync server, old planning documents and the out-of-date Android copy of the app.
+
+## v6.3.0 — 2026-10-20
+A redesign around Adobe's Spectrum principles, a timeline that shows the whole book, photos dropped
+straight onto pages, 18 page layouts, and layouts tuned for phones, iPads and Android tablets.
+
+### Added
+- **Drop photos straight onto pages.** Drag photos from Finder, Files or Explorer onto a frame
+  (fills it, or swaps its photo), onto a page (fills its empty frames in reading order, then adds
+  new frames at the drop point), or anywhere on the desk (goes to the current page). Spreads are
+  handled: the drop lands on the page you let go over. While you drag, the desk shows where the
+  photos will go, and a stray drop can no longer navigate away from your work.
+- **18 system page layouts**, up from 5: full bleed, single, caption, gallery, centred square,
+  bleed top + story, stacked, side by side, large + detail, hero + 2, hero left, triptych, grid of 4,
+  mosaic, grid of 6, contact sheet of 9, text page and quote. Each tile is drawn at your page's real
+  shape and margin. Applying a layout re-flows the photos already on the page into the new frames
+  and keeps your text and artwork.
+- **Device detection.** MakeZines works out whether it is on a phone, tablet or desktop (including
+  iPads that identify as a Mac) and adapts. iPads and Android tablets in portrait, and phones held
+  sideways (even wide ones), get the touch layout with drawers. Tablets in landscape get the full
+  workspace with slimmer panels and touch-sized controls; the panel sizes follow you when you rotate.
+  A phone held upright opens in single-page view so the page is big enough to work on. Feedback
+  emails now include the device type.
+
+### Changed
+- **The whole book fits on one screen on a MacBook Pro 14".** The timeline picks the largest
+  thumbnails that show every spread at once, using up to three rows and a compact strip (page
+  numbers only) when the book is long. A 24-page landscape book or a 40-page square book is fully
+  visible next to the page preview at 1512×982. It re-fits when you resize the window or the panels,
+  and only scrolls when the book can't fit at a usable size.
+- **Spectrum-inspired redesign.** Neutral grey surfaces so your photos carry the colour; flat
+  controls with clear hover, pressed and selected states; quiet toolbar buttons; underline tabs in
+  the right panel; panels divided by hairlines instead of floating cards; a single accent (Butter
+  Pop) for the main action and your current selection, and Tomato for destructive actions; a blue
+  keyboard-focus ring. DEVOTTE stays for the wordmark and headings.
+- The view bar is shorter (Layout · Text · Read) and fits at laptop widths. On narrow desks it
+  tightens itself instead of cutting off controls. In Text and Read it hides the page and zoom
+  controls, which only apply to the layout canvas.
+- Spreads have one name everywhere: the page tag and the timeline both say "cover", "spread 2/11",
+  "back".
+- The backup reminder now sits below the view bar instead of covering it.
+
+### Removed (duplicates, so every control does something unique)
+- Header zoom group (the view bar has zoom), header "Add spread" and format picker (in the Selected
+  tab and the Project panel), the second "Browse templates" button, the duplicate Pan toggle,
+  Forward/Backward in the Selected tab (they're in Layers), Duplicate/Delete in Layers (they're in
+  Selected), a second "Print / Save as PDF" button, the mobile "Text" tab, the flipbook's "Read my
+  current project" button (the reader now opens your zine automatically), and the view-bar Feedback
+  button (feedback is under "Support this work").
+
+### Fixed
+- On phones, a spread could render wider than the screen. Fit now always fits the page on compact
+  screens.
+- The Margin menu was blank for full-bleed formats; it now offers "None — full bleed".
+- Clicking a layer row no longer jumps you away from the Layers panel.
+
+### Notes
+- 255/255 tests pass (9 new: drop placement order and swapping, file-drag detection, all 18 layouts
+  staying inside the live area, timeline fit-all planning, spread naming, device detection for
+  iPhone/iPad/Android/Mac, CSS and JS agreeing on the compact layout, Text/Read hiding the
+  layout-only controls, and the Spectrum layer with the removed duplicates).
+- Checked in Chromium at MacBook Pro 14" (1512×982 and 1512×902), 1352×798, 1280×800, 1440×900 and
+  1728×1117; iPad portrait and landscape (Air, Pro 12.9", mini, 9.7"); iPhone portrait and
+  landscape (including Pro Max); Pixel; and an Android tablet in both orientations. A click audit
+  confirmed that all 124 buttons in the panels, modals, reader and editor do something.
+
+## v6.2.1 — 2026-10-19
+Restoring backups on iPad.
+
+### Fixed
+- **.bak and .zineit backups were greyed out on iPad, so they couldn't be restored.** The restore
+  picker was limited to `.bak,.zineit,.json`. iPadOS turns each extension into a system file type,
+  and `.bak` / `.zineit` aren't registered types there, so Files greyed them out (only `.json` was
+  selectable). On iPad, iPhone and Android the picker now shows every file; desktop keeps the
+  backup-only filter. Every chosen file is still parsed and validated before anything is replaced,
+  and picking a photo or video by mistake now gets a clear message instead of an attempted restore.
+- Detection covers iPadOS 13+, which reports itself as a Mac (it's told apart by touch support).
+
+### Notes
+- 246/246 tests pass (4 new: device detection, filter dropped on iPad and kept on desktop, a type-less
+  `.bak` restoring end to end, a photo being refused). Also checked in Chromium emulating iPad
+  (iPadOS 18 and older), iPhone and Android: the backup saved on one emulated iPad restored, photo
+  included, on a fresh one through Export → Restore.
+
 ## v6.2.0 — 2026-09-25
 New display typeface, a new MZ mark, and a direct link to *This is where we're from*.
 

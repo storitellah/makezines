@@ -1,4 +1,4 @@
-# Building the ZineIt Android app
+# Building the MakeZines Android app
 
 ## Read this first
 
@@ -6,7 +6,7 @@
 pretends otherwise.**
 
 Building an Android package needs the Android SDK, the Gradle distribution, and
-Google's Maven repository. The environment ZineIt was built in has Java but no Android
+Google's Maven repository. The environment MakeZines was built in has Java but no Android
 SDK, and its network allowlist does not include `dl.google.com`, `maven.google.com` or
 `services.gradle.org` — all three return HTTP 403. I ran `./gradlew assembleDebug` to
 be sure: the Gradle wrapper cannot even download Gradle itself.
@@ -31,8 +31,8 @@ The project targets **SDK 34**, compiles against **34**, and runs back to **SDK 
 ## The build
 
 ```bash
-git clone https://github.com/storitellah/zineit.git
-cd zineit
+git clone https://github.com/storitellah/makezines.git
+cd makezines
 npm install                 # Capacitor CLI + Android platform
 
 npm run android:debug       # → android/app/build/outputs/apk/debug/app-debug.apk
@@ -80,13 +80,13 @@ everywhere.
 | Setting | Value |
 |---|---|
 | Package name | `com.storitellah.zineit` |
-| App name | ZineIt |
+| App name | MakeZines |
 | Icon | Yellow Z on Ink Black; adaptive icon (ink background, yellow foreground) at every density |
 | Splash | Ink Black `#1A1A1A` |
 | Scheme | `https` (`allowMixedContent: false`) |
 | Web assets | `www/`, synced from the repo root |
 
-## Permissions — and what ZineIt deliberately does not ask for
+## Permissions — and what MakeZines deliberately does not ask for
 
 The manifest requests exactly one permission:
 
@@ -94,7 +94,7 @@ The manifest requests exactly one permission:
 <uses-permission android:name="android.permission.INTERNET" />
 ```
 
-That is all. It is there because Capacitor's WebView bridge needs it. **ZineIt does not
+That is all. It is there because Capacitor's WebView bridge needs it. **MakeZines does not
 ask for photo library access**, because it does not need it: photos come in through the
 system file picker, which hands the app one file at a time with the user's explicit tap.
 The app never enumerates your gallery.

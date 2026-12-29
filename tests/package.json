@@ -1,0 +1,1 @@
+{"name":"makezines-tests","private":true,"description":"Automated DOM test-suite for MakeZines (jsdom)","scripts":{"test":"node run-tests.js"},"dependencies":{"jsdom":"^29.1.1"}}
