@@ -1,6 +1,6 @@
 /* MakeZines service worker: keeps the app working offline. Your photographs live in IndexedDB and are never touched by this worker. */
-const CACHE = 'makezines-8.0.0';
-const ASSETS = ['./', './index.html', './manifest.webmanifest',
+const CACHE = 'makezines-8.1.0';
+const ASSETS = ['./', './manifest.webmanifest',
   './favicon.ico', './favicon.svg', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './install.js',
   ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => `./demo/${n}.jpg`)];
 // Fonts and the HEIC decoder come from these hosts; they are stored the first time they load.
@@ -25,10 +25,17 @@ self.addEventListener('fetch', e => {
     })));
     return;
   }
-  // Network first, so a deployed update is picked up; cache is the offline fallback.
-  e.respondWith(
-    fetch(e.request)
-      .then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; })
-      .catch(() => caches.match(e.request).then(m => m || caches.match('./index.html')))
-  );
+  // Network first, so a deployed update is picked up; the stored copy answers when there is no network, or a very slow one.
+  // Redirected answers are never stored: a browser refuses to open a page from one.
+  const page = e.request.mode === 'navigate', key = page ? './' : e.request;
+  const net = fetch(e.request).then(r => { if (r.ok && !r.redirected && r.type === 'basic') { const copy = r.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put(key, copy))); } return r; });
+  const stored = () => caches.match(key);
+  const slow = new Promise(res => setTimeout(() => stored().then(m => m && res(m)), 4000));
+  e.respondWith(Promise.race([net, slow]).catch(() => stored().then(m => m || Response.error())));
+});
+// The page sends the fonts it loaded before this worker was in charge, so the first offline visit looks right.
+self.addEventListener('message', e => {
+  const keep = e.data && Array.isArray(e.data.keep) ? e.data.keep : [];
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(keep.filter(u => RUNTIME_HOSTS.includes(new URL(u).hostname))
+    .map(async u => { if (!await c.match(u)) { const r = await fetch(u, { mode: 'no-cors' }); await c.put(u, r); } }).map(p => p.catch(() => {})))));
 });

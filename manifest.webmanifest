@@ -2,20 +2,102 @@
   "name": "MakeZines by Storitellah",
   "short_name": "MakeZines",
   "description": "Lay out a zine, flip through it like a real book, then print and fold it. Your photos stay on your device.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
-  "categories": ["photo", "productivity", "graphics"],
+  "categories": [
+    "photo",
+    "productivity",
+    "graphics"
+  ],
   "shortcuts": [
-    { "name": "Flip through your zine", "short_name": "Flip", "url": "./#flip" },
-    { "name": "Print your zine", "short_name": "Print", "url": "./#print" }
+    {
+      "name": "Flip through your zine",
+      "short_name": "Flip",
+      "url": "./#flip"
+    },
+    {
+      "name": "Print your zine",
+      "short_name": "Print",
+      "url": "./#print"
+    }
   ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/",
+  "launch_handler": {
+    "client_mode": [
+      "focus-existing",
+      "auto"
+    ]
+  },
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/x-makezines": [
+          ".makezines",
+          ".zineit"
+        ]
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screens/wide-flip.jpg",
+      "sizes": "1440x900",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Flip through your zine"
+    },
+    {
+      "src": "screens/wide-make.jpg",
+      "sizes": "1440x900",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Lay out your pages"
+    },
+    {
+      "src": "screens/phone-make.jpg",
+      "sizes": "780x1560",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Make a zine on your phone"
+    },
+    {
+      "src": "screens/phone-flip.jpg",
+      "sizes": "780x1560",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Turn the pages"
+    },
+    {
+      "src": "screens/phone-print.jpg",
+      "sizes": "780x1560",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Print and fold it"
+    }
   ]
 }

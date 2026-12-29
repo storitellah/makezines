@@ -1,5 +1,23 @@
 # Changelog — MakeZines by Storitellah
 
+## v8.1.0 — 2026-12-30
+Made for the hand, two pages at a time, and an app you can install.
+
+### Added
+- **A phone layout of its own.** Zines, Make, Flip and Print are tabs under your thumb. The tools above them change with what you tap, and everything else slides up as a sheet with the page still in view. On its side, a phone puts the tools at the edges and two pages in the middle.
+- **Double pages.** Four layouts that run a photo across the fold: edge to edge, with a border, over words, and beside a column.
+- **One page or two**, in Make, in Flip and in the flipbook you send. Your choice is remembered, and on a phone it is kept separately for upright and sideways.
+- Pinch to zoom in Flip and in sent flipbooks.
+- **Install.** An entry in the File menu on computers and phones, with directions for browsers that have no install button. The installed app opens `.makezines` files from the computer.
+
+### Changed
+- On a slow connection the stored copy opens after four seconds instead of waiting.
+- Words on a page always sit on top of a photo shared with the facing page, on screen and in print.
+- On a touch screen, the first tap on an item selects it and the next drag moves it, so a swipe over a photo turns the page.
+
+### Fixed
+- Photos across two pages lost half of themselves in printed booklets and single pages, and printed photos had a faint shadow.
+
 ## v8.0.0 — 2026-12-30
 Make, flip, print. A new look, a zine simulator and a print room, at https://makezines.com.
 

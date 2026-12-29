@@ -2516,7 +2516,7 @@ T('system layouts: 18 layouts, all inside the live area, all rendered as page-sh
   const keys = Z.LAYOUTS.map(L => L.k);
   eq(new Set(keys).size, keys.length, 'unique keys');
   Z.renderLayoutTiles();
-  const tiles = document.querySelectorAll('#layoutTiles .lyt');
+  const tiles = document.querySelectorAll('#layoutTiles .lyt:not(.both)');
   eq(tiles.length, Z.LAYOUTS.length, 'one tile per layout');
   const names = [...tiles].map(b => b.querySelector('.lytName').textContent);
   eq(new Set(names).size, names.length, 'every tile has a distinct short name');
@@ -2713,6 +2713,50 @@ T('a photo that bleeds off the page is not flagged; a near miss is', () => {
 T('no page errors or uncaught exceptions across the whole run', () => {
   eq(pageErrors.length, 0, 'errors: ' + pageErrors.slice(0, 3).join(' | '));
 });
+
+/* ============ 21 · v8.1: double pages, the phone layout, installing ============ */
+T('v8.1: every two-page layout puts one shared photo across the fold', () => {
+  Z.newProject('mini-zine-a4'); const f = Z.fmt();
+  Z.BOTH.forEach(L => { Z.goPage(1); const e = Z.applyBoth(L.k);
+    ok(e && e.spread, L.k + ' makes a shared photo'); ok(e.x < f.w && e.x + e.w > f.w, L.k + ' crosses the fold');
+    eq(Z.state.pages[1].elements.filter(x => x.spread).length, 1, L.k + ' replaces the last one'); eq(Z.view.mode, 'spread', 'shows both pages'); });
+  Z.applyBoth('b-full'); const e = Z.state.pages[1].elements.find(x => x.spread);
+  ok(e.x <= 0 && e.x + e.w >= 2 * f.w && e.y <= 0 && e.y + e.h >= f.h, 'edge to edge reaches every edge');
+});
+T('v8.1: a cover has no facing page, so a two-page layout leaves it alone', () => {
+  Z.goPage(0); const n = Z.state.pages[0].elements.length; ok(!Z.applyBoth('b-full'), 'nothing made'); eq(Z.state.pages[0].elements.length, n, 'cover unchanged');
+});
+T('v8.1: both halves of a shared photo print, under the facing page\'s own words', () => {
+  Z.goPage(1); Z.applyBoth('b-top'); const f = Z.fmt(), L = Z.pagePrintElements(1), R = Z.pagePrintElements(2);
+  ok(L.some(i => i.e.spread && i.dx === 0), 'left half'); ok(R[0].e.spread && Math.abs(R[0].dx + f.w) < 1e-9, 'right half, at the back');
+  ok(R.slice(1).some(i => i.e.type === 'text'), 'words on top');
+  const st = [...document.querySelectorAll('style')].map(x => x.textContent).join('\n');
+  ok(!/(^|[\s,}])\.pimg\{[^}]*(max-width|box-shadow)/.test(st), 'nothing caps or shades a printed photo');
+});
+T('v8.1: one or two pages is a choice that is remembered', () => {
+  Z.setViewMode('single'); eq(Z.view.mode, 'single'); ok(/single/.test(window.localStorage.getItem('mz_view')), 'saved');
+  ok($('viewSingle').classList.contains('on'), 'button lit'); Z.setViewMode('spread'); eq(Z.view.mode, 'spread');
+  ok($('simOne') && $('simTwo'), 'the simulator has the same choice'); ok(/id="v"/.test(SRC2), 'and so does the flipbook you send');
+});
+T('v8.1: phones get four places, a tool strip and sheets', () => {
+  const mm = window.matchMedia; window.matchMedia = undefined; setViewport(390);
+  eq([...$('stations').querySelectorAll('button')].map(b => b.textContent.trim()).join(), 'Zines,Make,Flip,Print', 'the tabs');
+  Z.select(null, null); ok(!document.body.classList.contains('hasSel'), 'general tools');
+  const t = Z.addTextEl('hello', 12, 'body', 1); Z.select(1, t.id);
+  ok(document.body.classList.contains('hasSel') && /Words/.test($('mtbCtx').textContent) && !/Crop/.test($('mtbCtx').textContent), 'text tools for text');
+  Z.openSheet('style'); ok(document.body.classList.contains('sheet'), 'sheet open'); ok($('txtContent').classList.contains('offSheet') && !$('txtSize').closest('.row').classList.contains('offSheet'), 'only what it is about');
+  Z.select(1, null); Z.syncPhone(); ok(!document.body.classList.contains('sheet'), 'deselecting puts it away');
+  setViewport(1280); window.matchMedia = mm; ok(!document.querySelector('.offSheet'), 'desktop panels are whole again');
+});
+T('v8.1: installable on phones and computers, and it opens its own files', () => {
+  const root = path.join(__dirname, '..'), m = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
+  eq(m.id, '/', 'a fixed identity'); ok(m.screenshots.some(s => s.form_factor === 'wide') && m.screenshots.some(s => s.form_factor === 'narrow'), 'shots for both');
+  [...m.screenshots, ...m.icons].forEach(s => ok(fs.existsSync(path.join(root, s.src)), s.src + ' exists'));
+  ok(m.file_handlers[0].accept['application/x-makezines'].includes('.makezines'), 'opens .makezines'); ok(/launchQueue\.setConsumer/.test(SRC2), 'and the page takes the file');
+  const v = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
+  ok(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes("'makezines-" + v + "'"), 'offline copy is renewed with each version');
+});
+
 
 /* ============ report ============ */
 chain.then(() => {

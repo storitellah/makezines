@@ -88,9 +88,20 @@ Save any zine to a single `.makezines` file, photos included, to move it to anot
 
 ## On a phone or a tablet
 
-<img src="docs/assets/phone.jpg" alt="MakeZines on a phone: starting a zine, choosing a cover, editing a page and the tools panel">
+<img src="docs/assets/phone.jpg" alt="MakeZines on a phone: the first screen, editing a cover, a double page in the simulator and the print sheet">
 
-The same app rearranges itself for iPhone, iPad, Android and desktop. Install it from the browser and it opens without a connection. Fonts are kept after the first time they load.
+Phones have their own layout. Zines, Make, Flip and Print are tabs under your thumb, the tools above them change with what you tap, and settings slide up from the bottom. Turn the phone on its side to work on two pages at once. Pinch to zoom in Flip.
+
+## Install it
+
+| Where | How |
+| --- | --- |
+| **Windows, Mac, Linux, Chromebook** | In Chrome or Edge, File > Install MakeZines, or the install button in the address bar |
+| **Mac, Safari** | File > Add to Dock |
+| **Android** | The page menu > Install MakeZines |
+| **iPhone, iPad** | In Safari, Share > Add to Home Screen |
+
+It then opens in its own window and works without a connection.
 
 ## Where your work lives
 
@@ -144,6 +155,7 @@ cd tests && npm install && node run-tests.js
 | `index.html` | The whole app |
 | `demo/` | The pages of the zine on the home screen |
 | `sw.js`, `install.js`, `manifest.webmanifest` | Offline use and installing |
+| `screens/` | Pictures shown by the browser's install window |
 | `tests/` | Test suite |
 | `lightroom/` | [Lightroom Classic plug-in](docs/LIGHTROOM.md): send a selection to MakeZines with captions |
 | `android/` | [Android app](docs/ANDROID-BUILD.md) wrapper |

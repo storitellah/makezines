@@ -62,8 +62,12 @@
       return;
     }
     if (iOS) help('Tap the Share button, then choose Add to Home Screen. The app then opens from your home screen and works offline.');
+    else if (/Android/.test(ua)) help('Open your browser menu and choose Install app or Add to Home screen.');
     else if (macSafari) help('In Safari, choose File, then Add to Dock. The app then opens from your Dock and works offline.');
+    else if (/Edg|Chrome/.test(ua)) help('Use the install button at the right of the address bar, or choose Install in the browser menu. If you do not see either, MakeZines may be installed already.');
+    else help('This browser cannot install web apps. Open makezines.com in Chrome or Edge to install it.');
   }
+  window.mzInstall = install;
 
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-install-app] button, button[data-install-app], a[data-install-app]');
