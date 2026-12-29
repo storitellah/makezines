@@ -1,5 +1,12 @@
 # Changelog — MakeZines by Storitellah
 
+## v8.2.0 — 2026-12-30
+### Changed
+- The left panel is simpler. The zine's size is drawn as the sheet you will hold, with its folds, its cut and the cover filled in, or as the open zine at its true shape.
+- Fonts and colours shows the ones in use.
+- Photo options appear once there are photos.
+- The support links and the bug report sit together at the foot of the panel.
+
 ## v8.1.0 — 2026-12-30
 Made for the hand, two pages at a time, and an app you can install.
 

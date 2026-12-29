@@ -921,7 +921,7 @@ T('M-Pesa is completely removed from the tool', () => {
 });
 T('Ko-fi and Patreon are icon buttons only — no URL text', () => {
   const btns = document.querySelectorAll('#left .supBtn');
-  eq(btns.length, 2);
+  eq(btns.length, 3, 'Ko-fi, Patreon and Instagram');
   const [kofi, pat] = btns;
   eq(kofi.href.replace(/\/$/,''), 'https://ko-fi.com/kiberastories');
   eq(pat.href, 'https://www.patreon.com/c/kiberastories');
@@ -2755,6 +2755,14 @@ T('v8.1: installable on phones and computers, and it opens its own files', () =>
   ok(m.file_handlers[0].accept['application/x-makezines'].includes('.makezines'), 'opens .makezines'); ok(/launchQueue\.setConsumer/.test(SRC2), 'and the page takes the file');
   const v = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
   ok(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes("'makezines-" + v + "'"), 'offline copy is renewed with each version');
+});
+
+T('v8.2: the left panel draws the size it names, and only offers what applies', () => {
+  const keep = Z.state.format; Object.keys(Z.FORMATS).forEach(k => { Z.newProject(k); Z.renderAll();
+    ok($('fmtName').textContent && !/—/.test($('fmtName').textContent), k + ' has a short name'); ok($('fmtFig').querySelector('svg') && !/NaN/.test($('fmtFig').innerHTML), k + ' has a drawing'); });
+  Z.newProject('mini-zine-a4'); Z.renderAll(); eq($('fmtMore').textContent, 'One sheet of A4', 'says what to print on'); eq($('fmtPages').textContent, '8 pages');
+  Z.state.assets = {}; Z.renderLibrary(); ok(!$('dropzone').closest('.sec').classList.contains('hasPhotos') && $('placeAll').hidden, 'no photo options without photos');
+  ok($('fmtSel').getAttribute('aria-label'), 'the size menu is named'); ok(!/✉/.test($('left').textContent), 'no emoji icons'); Z.newProject(keep); Z.renderAll();
 });
 
 

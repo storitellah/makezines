@@ -1,4 +1,4 @@
-MakeZines v8.1.0 test run — 2026-12-29T23:39:45.897Z
+MakeZines v8.2.0 test run — 2026-12-29T23:59:00.112Z
 PASS  boots into a valid A4 mini-zine project — borderless by default
 PASS  the classic US Letter mini zine is still available (the dimension tests below use it)
 PASS  spread model: cover alone · 3 interior pairs · back alone
@@ -275,5 +275,6 @@ PASS  v8.1: both halves of a shared photo print, under the facing page's own wor
 PASS  v8.1: one or two pages is a choice that is remembered
 PASS  v8.1: phones get four places, a tool strip and sheets
 PASS  v8.1: installable on phones and computers, and it opens its own files
+PASS  v8.2: the left panel draws the size it names, and only offers what applies
 
-276 passed · 0 failed
+277 passed · 0 failed
