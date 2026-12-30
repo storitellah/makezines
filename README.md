@@ -14,7 +14,7 @@
 
 <p align="center">
   Free. No account. Your photographs never leave your device.<br>
-  Made to support <a href="https://thisiswherewearefrom.com/"><b>This is where we're from</b></a>, a photography project about the places that shaped us.
+  Made to support <a href="https://thisiswherewearefrom.com/"><b>This is where we're from</b></a>, weekly photography workshops for young people in Kibera.
 </p>
 
 <br>
@@ -32,6 +32,10 @@ For something longer, choose a stapled booklet from A6 pocket size to A4, or a p
 [How to print, fold and bind](docs/PRINTING.md)
 
 <br clear="all">
+
+## The desk is a cutting mat
+
+Your page lies on a green mat drawn to scale. Its squares are centimetres (or inches), counted from the corner of the page, so you can see how big the zine will be before you print it.
 
 ## Start with a design, then change everything
 
@@ -52,15 +56,19 @@ The gallery previews designs with your own photos. When you make a page you like
 
 <img src="docs/assets/home.jpg" alt="The home screen with six zines in progress">
 
-Open zines sit side by side in tabs, each with its own undo history. Copy a photo or a text block from one and paste it into another. Everything saves as you work, and the zines you close are waiting on the home screen.
+Open as many zines as you like. They sit side by side in tabs, each with its own undo history. Copy a photo or a text block from one and paste it into another. Everything saves as you work, and the zines you close are waiting on the home screen.
 
-Save any zine to a single `.makezines` file, photos included, to move it to another computer or keep it safe. You can also save all of them to one zip.
+## Back up and restore
+
+**File > Back up this zine** saves one `.bak` file with the layout, the words and the original photos. **Back up all your zines** puts every zine in one `.bak`.
+
+To bring them back, on this computer or another one, choose **File > Restore a backup** or drop the file on the page. If a zine is already there, MakeZines asks whether to keep both or replace it.
 
 ## Flip through it first
 
 <img src="docs/assets/flip.jpg" alt="A zine lying open on a green cutting mat in the simulator">
 
-**Flip** puts the finished zine on a cutting mat. Drag a page and it bends and turns under your finger. Try it on coloured paper or in black ink only, zoom in, or let it play by itself. If something is wrong, **Edit this page** takes you back to that page. When it is right, **Print this zine** goes straight to the printer.
+**Flip** opens the finished zine on the cutting mat. Drag a page and it bends and turns under your finger. Try it on coloured paper or in black ink only, zoom in, or let it play by itself. If something is wrong, **Edit this page** takes you back to that page. When it is right, **Print this zine** goes straight to the printer.
 
 ## Print it at home
 
@@ -107,9 +115,9 @@ It then opens in its own window and works without a connection.
 
 MakeZines is one HTML file. There is no server behind it, no sign-up and no tracking. Photos and zines are stored in your browser, on your device.
 
-That also means nobody else has a copy. Clearing your browser's site data removes your zines, so save the ones you care about to a file. MakeZines reminds you once a week.
+That also means nobody else has a copy. Clearing your browser's site data removes your zines, so back up the ones you care about. MakeZines reminds you once a week.
 
-Files from ZineIt, the earlier name of this app, still open (`.bak` and `.zineit`). Zines made on zineit.app stay in that site's storage. To bring one here, save it to a file there and open the file here.
+Backups from ZineIt, the earlier name of this app, still open, and so do `.makezines` files from earlier versions. Zines made on zineit.app stay in that site's storage. To bring one here, back it up there and restore the file here.
 
 <details>
 <summary><b>Keyboard shortcuts</b></summary>
@@ -121,7 +129,7 @@ On a Mac, use Cmd in place of Ctrl.
 | Keys | Action |
 |---|---|
 | <kbd>Ctrl</kbd> <kbd>S</kbd> | Save |
-| <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd> | Save to a file |
+| <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd> | Back up this zine |
 | <kbd>Ctrl</kbd> <kbd>Z</kbd> | Undo. Add <kbd>Shift</kbd> to redo |
 | <kbd>Ctrl</kbd> <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd> | Copy, cut and paste, also between zines |
 | <kbd>Ctrl</kbd> <kbd>D</kbd> | Duplicate |
@@ -167,6 +175,6 @@ Pushing to `main` publishes the site. Changes are listed in the [changelog](CHAN
 
 MakeZines is made by [Storitellah](https://storitellah.com) in Nairobi. If it is useful to you, support the work on [Ko-fi](https://ko-fi.com/kiberastories) or [Patreon](https://www.patreon.com/c/kiberastories), and follow [@thisiswherewearefrom](https://instagram.com/thisiswherewearefrom).
 
-Found a bug, or made a zine you want to show? Write to hello@storitellah.com.
+Found a bug, or made a zine you want to show? Write to hello@makezines.com.
 
 <sub>The pictures in these screenshots are illustrations made for this page.</sub>

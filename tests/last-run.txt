@@ -1,4 +1,4 @@
-MakeZines v8.2.0 test run — 2026-12-29T23:59:00.112Z
+MakeZines v8.3.0 test run — 2026-12-30T00:22:09.391Z
 PASS  boots into a valid A4 mini-zine project — borderless by default
 PASS  the classic US Letter mini zine is still available (the dimension tests below use it)
 PASS  spread model: cover alone · 3 interior pairs · back alone
@@ -49,8 +49,8 @@ PASS  v6.1: Export opens the export drawer on phones (was a no-op)
 PASS  v6.1: cover template text roles appear in the role picker
 PASS  v6.1: modern layer — the centre column can never force horizontal overflow
 PASS  v6.2: DEVOTTE replaces Generation 1970 and never gets a synthetic bold
-PASS  v6.2: "Made to support This is where we're from" links to thisiswherewearefrom.com
-PASS  v6.2: the MZ favicon is bold DEVOTTE outlines in the brand colours
+PASS  v8.3: About holds the maker, the project and the bug address, and the workspace holds none of it
+PASS  v8.3: the icon is a zine lying on a cutting mat
 PASS  timeline panel collapses/expands from the toolbar
 PASS  text editor tab toggles from the view bar (one control, not two)
 PASS  tap-to-edit: selecting a block shows the Edit chip; chip opens the tools drawer
@@ -85,7 +85,7 @@ PASS  HEIC import path: files accepted, detection by type and extension
 PASS  feedback channel: support card emails the team with context (one entry point, no duplicate)
 PASS  deleting a photo from the library also frees its stored blobs
 PASS  M-Pesa is completely removed from the tool
-PASS  Ko-fi and Patreon are icon buttons only — no URL text
+PASS  Ko-fi and Patreon are named buttons with icons, no URL text
 PASS  viewport & platform meta: notch-safe, installable-friendly on Android and iOS
 PASS  layout survives iOS dynamic toolbars and hardware cutouts
 PASS  no accidental zoom or selection during editing on touch devices
@@ -175,7 +175,7 @@ PASS  Export stands alone with its own button
 PASS  pan mode toggles from both the toolbar and the properties panel
 PASS  the save status is always in view, in the header
 PASS  audio notes are gone from every surface
-PASS  support and feedback route to hello@storitellah.com
+PASS  support and feedback route to hello@makezines.com
 PASS  print/PDF export carries the chosen text colour (regression: was hardcoded #1b1b1b)
 PASS  screen, print and image exports share one text style
 PASS  hidden text layers are omitted from print/PDF, matching screen and JPG export
@@ -276,5 +276,9 @@ PASS  v8.1: one or two pages is a choice that is remembered
 PASS  v8.1: phones get four places, a tool strip and sheets
 PASS  v8.1: installable on phones and computers, and it opens its own files
 PASS  v8.2: the left panel draws the size it names, and only offers what applies
+PASS  v8.3: one zine goes out as .bak and comes back, photos and all
+PASS  v8.3: every zine goes into one .bak and all of them come back
+PASS  v8.3: a third zine and more: tabs are always there, and each can be opened or started from them
+PASS  v8.3: messages carry no em dashes or emoji ticks
 
-277 passed · 0 failed
+281 passed · 0 failed

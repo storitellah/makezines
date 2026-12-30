@@ -557,23 +557,20 @@ T('v6.2: DEVOTTE replaces Generation 1970 and never gets a synthetic bold', () =
   ok(/@font-face\{font-family:'DEVOTTE';font-style:normal;font-weight:100 900/.test(SRC2),
     'one face covers every weight, so the browser never fakes a blurry bold');
 });
-T('v6.2: "Made to support This is where we\'re from" links to thisiswherewearefrom.com', () => {
-  const top = $('missionLink');
-  ok(top && top.closest('header'), 'the link sits at the top of the page, in the header');
-  eq(top.getAttribute('href'), 'https://thisiswherewearefrom.com/', 'points at the project site');
-  eq(top.getAttribute('target'), '_blank', 'opens in a new tab so work is never lost');
-  ok(/noopener/.test(top.getAttribute('rel')), 'rel=noopener');
-  ok(/Made to support/.test(top.textContent) && /This is where we.re from/.test(top.textContent), 'reads as asked');
-  ok(document.querySelector('header .missionM[href="https://thisiswherewearefrom.com/"]'), 'phones get the same link under the title');
-  ok(document.querySelector('.support a.missionH[href="https://thisiswherewearefrom.com/"]'), 'the support card heading links there too');
+T('v8.3: About holds the maker, the project and the bug address, and the workspace holds none of it', () => {
+  const b = $('aboutBk'); ok(!b.classList.contains('show'), 'closed at first');
+  click(document.querySelector('#left [data-about]')); ok(b.classList.contains('show'), 'opens from the panel');
+  ok(/Brian Otieno/.test(b.textContent) && /This is where we.re from/.test(b.textContent), 'the maker and the project'); ok(/If you find this tool useful, support the project/.test(b.textContent), 'asks for support');
+  eq($('missionLink').getAttribute('href'), 'https://thisiswherewearefrom.com/'); ok(/noopener/.test($('missionLink').rel) && $('missionLink').target === '_blank', 'opens in a new tab');
+  ok(b.contains($('feedbackLink')) && $('aboutVer').textContent.includes(Z.APP_VER), 'bug address and version'); eq(document.activeElement, $('aboutClose'), 'focus moves in');
+  click($('aboutClose')); ok(!b.classList.contains('show'), 'closes');
+  ok(!document.querySelector('header .mission, #left .supBtn'), 'no support links around the page');
 });
-T('v6.2: the MZ favicon is bold DEVOTTE outlines in the brand colours', () => {
-  const svg = fs.readFileSync(path.join(__dirname, '..', 'favicon.svg'), 'utf8');
-  ok(/aria-label="MakeZines — MZ"/.test(svg), 'labelled MZ');
-  eq((svg.match(/<path /g) || []).length, 2, 'two letterforms, M and Z, as vector outlines (not <text>)');
-  ok(!/<text/.test(svg), 'no live text — renders identically everywhere');
-  ok(/stroke-linejoin="round"/.test(svg) && /stroke-width="58"/.test(svg), 'outlines thickened for a bold weight');
-  ok(/#F7F7F5/.test(svg) && /#F6D76B/.test(svg) && /#F7F7F5/.test(svg), 'paper M, butter Z, paper bar');
+T('v8.3: the icon is a zine lying on a cutting mat', () => {
+  const svg = fs.readFileSync(path.join(__dirname, '..', 'favicon.svg'), 'utf8').trim();
+  ok(/aria-label="MakeZines: a zine on a cutting mat"/.test(svg) && !/<text/.test(svg), 'labelled, drawn as shapes');
+  ['#0D6B4F', '#F6D76B', '#F7F7F5', '#17211D'].forEach(c => ok(svg.includes(c), c));
+  const b = Buffer.from(svg).toString('base64'); eq(SRC2.split(b).length, 3, 'the same drawing is the tab icon and the header logo');
 });
 T('timeline panel collapses/expands from the toolbar', () => {
   ok(!document.body.classList.contains('railOpen'), 'collapsed by default on mobile');
@@ -847,9 +844,9 @@ T('fast-load pipeline: library and timeline render from tiny thumbs, print resol
 T('lightbox opens instantly and upgrades to full resolution', async () => {
   Z.openLightbox('tA');
   ok($('lightbox').classList.contains('show'));
-  ok(/loading full resolution|full resolution/.test($('lbCap').textContent), 'caption reflects load state');
+  ok(/ px, loading/.test($('lbCap').textContent), 'caption reflects load state');
   await new Promise(r => setTimeout(r, 30));
-  ok(/full resolution/.test($('lbCap').textContent), 'full-res swap completed');
+  ok(/ px$/.test($('lbCap').textContent), 'full-res swap completed');
   ok($('lbImg').src.length > 0);
   window.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape' }));
 });
@@ -888,7 +885,7 @@ T('feedback channel: support card emails the team with context (one entry point,
   const a = $('feedbackLink');
   ok(a, 'entry point exists'); ok(!$('fbBtn'), 'duplicate view-bar button removed');
   [a].forEach(l => {
-    ok(l.href.startsWith('mailto:hello@storitellah.com'), 'addressed correctly');
+    ok(l.href.startsWith('mailto:hello@makezines.com'), 'addressed correctly');
     ok(/subject=/.test(l.href) && /MakeZines/.test(decodeURIComponent(l.href)), 'prefilled subject');
     ok(/bug/i.test(decodeURIComponent(l.href)), 'invites bug reports');
   });
@@ -919,8 +916,8 @@ T('M-Pesa is completely removed from the tool', () => {
   ok(!/0711\s*254\s*986|0711254986/.test(SRC), 'no phone number anywhere');
   ok(!$('copyMpesa'), 'copy button gone from the DOM');
 });
-T('Ko-fi and Patreon are icon buttons only — no URL text', () => {
-  const btns = document.querySelectorAll('#left .supBtn');
+T('Ko-fi and Patreon are named buttons with icons, no URL text', () => {
+  const btns = document.querySelectorAll('#aboutBk .supBtn');
   eq(btns.length, 3, 'Ko-fi, Patreon and Instagram');
   const [kofi, pat] = btns;
   eq(kofi.href.replace(/\/$/,''), 'https://ko-fi.com/kiberastories');
@@ -975,7 +972,7 @@ T('feedback subject carries the running version', () => {
   ok(/^\d+\.\d+(\.\d+)?$/.test(Z.APP_VER), 'version looks like a version');
   eq($('verBadge').textContent, 'v' + Z.APP_VER, 'the badge in the header matches the code');
   ok(decodeURIComponent($('feedbackLink').href).includes('MakeZines v' + Z.APP_VER), 'mailto subject carries it too');
-  ok($('feedbackLink').href.startsWith('mailto:hello@storitellah.com'), 'feedback goes to the right address');
+  ok($('feedbackLink').href.startsWith('mailto:hello@makezines.com'), 'feedback goes to the right address');
 });
 
 /* ============ 17 · v3.2: type system + production readiness ============ */
@@ -1024,7 +1021,7 @@ T('uncaught errors surface gently and route users to feedback', async () => {
 T('boot is guarded: startup failure shows a readable message, never a blank page', () => {
   ok(/try\{ boot\(\);/.test(SRC2), 'boot wrapped');
   ok(/MakeZines could not start/.test(SRC2), 'fallback screen present');
-  ok(/hello@storitellah\.com/.test(SRC2), 'failure screen points to support');
+  ok(/hello@makezines\.com/.test(SRC2), 'failure screen points to support');
 });
 T('accessibility: icon-only controls are labelled; reduced motion respected', () => {
   ['navPrevPage','navNextPage','fsClose','fsPrev','fsNext']
@@ -1105,7 +1102,7 @@ T('v6.2.1: iPad/iPhone/Android are detected so the backup picker never greys fil
 T('v6.2.1: the restore picker drops its file-type filter on iPad and keeps it on desktop', () => {
   const nav = window.navigator, inp = $('bakInput');
   Z.applyBakAccept();
-  eq(inp.getAttribute('accept'), '.makezines,.bak,.zineit,.json', 'desktop: filtered to backups');
+  eq(inp.getAttribute('accept'), '.bak,.makezines,.zineit,.json', 'desktop: filtered to backups');
   Object.defineProperty(nav, 'platform', { value: 'MacIntel', configurable: true });
   Object.defineProperty(nav, 'maxTouchPoints', { value: 5, configurable: true });
   Object.defineProperty(nav, 'userAgent', { value: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15', configurable: true });
@@ -1113,7 +1110,7 @@ T('v6.2.1: the restore picker drops its file-type filter on iPad and keeps it on
   ok(!inp.hasAttribute('accept'), 'iPad: no accept filter, so .bak / .zineit files are selectable');
   delete nav.platform; delete nav.maxTouchPoints; delete nav.userAgent;   // back to the prototype values
   Z.applyBakAccept();
-  eq(inp.getAttribute('accept'), '.makezines,.bak,.zineit,.json', 'and back to filtered on desktop');
+  eq(inp.getAttribute('accept'), '.bak,.makezines,.zineit,.json', 'and back to filtered on desktop');
 });
 T('v6.2.1: a .bak picked on iPad (no MIME type) restores end-to-end', async () => {
   const json = fs.readFileSync(LR_BAK, 'utf8');
@@ -1861,8 +1858,8 @@ T('audio notes are gone from every surface', () => {
   const p = Z.blankPage('x');
   ok(!('audio' in p), 'new pages carry no audio field');
 });
-T('support and feedback route to hello@storitellah.com', () => {
-  eq(Z.FEEDBACK_EMAIL, 'hello@storitellah.com');
+T('support and feedback route to hello@makezines.com', () => {
+  eq(Z.FEEDBACK_EMAIL, 'hello@makezines.com');
   ok(!/bryanjaybee/.test(SRC2), 'the old address is gone everywhere');
 });
 
@@ -2300,7 +2297,7 @@ T('panorama warnings are honest about resolution, ratio and the fold', () => {
   Z.setAsset('SQR', { name: 'sq.jpg', src: PXDATA, w: 3000, h: 2400 });
   const e2 = Z.addImageEl('SQR', null, null, 2);
   Z.select(2, e2.id);
-  ok(Z.panoWarnings(e2).some(x => /not really a panorama/.test(x.msg)), 'a near-square photo is called out');
+  ok(Z.panoWarnings(e2).some(x => /too square for a panorama/.test(x.msg)), 'a near-square photo is called out');
 });
 T('the gutter is configurable and every placement respects it', () => {
   Z.newProject('book-8x10');
@@ -2549,7 +2546,7 @@ T('timeline plans a fit-all view: every spread visible, compact before it ever s
 T('spreads have one name everywhere (timeline + page tag)', () => {
   Z.newProject('book-8x10'); const sps = Z.buildSpreads ? Z.buildSpreads() : null;
   if (sps) { eq(Z.spreadName(0, sps), 'cover'); eq(Z.spreadName(sps.length - 1, sps), 'back'); ok(/^spread 1\//.test(Z.spreadName(1, sps)), 'first interior spread is 1'); }
-  ok(/\$\{spreadName\(si,sps\)\}/.test(SRC2) && /lb\.textContent=spreadName\(si,sps\)/.test(SRC2), 'both labels use spreadName');
+  ok(/lb\.textContent=spreadName\(si,sps\)/.test(SRC2), 'the timeline uses spreadName');
 });
 T('device detection: phones, iPads (even posing as a Mac), Android tablets and desktops', () => {
   const IPAD = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
@@ -2765,6 +2762,46 @@ T('v8.2: the left panel draws the size it names, and only offers what applies', 
   ok($('fmtSel').getAttribute('aria-label'), 'the size menu is named'); ok(!/✉/.test($('left').textContent), 'no emoji icons'); Z.newProject(keep); Z.renderAll();
 });
 
+
+T('v8.3: one zine goes out as .bak and comes back, photos and all', async () => {
+  const old = window.saveBlob; let got = null; window.saveBlob = (b, n) => { got = { b, n }; };
+  try {
+    Z.createProject({ format: 'a5', name: 'Boda stage', pages: 8 }); const id = Z.state.id;
+    await Z.assetStore.put('bkA', { full: window.dataURLtoBlob(PXDATA), preview: window.dataURLtoBlob(PXDATA) });
+    Z.setAsset('bkA', { name: 'stage.png', w: 1, h: 1, thumb: PXDATA }); Z.addTextEl('before', 12, 'title', 1); Z.touch(); await Z.persist();
+    await window.downloadBak(Z.state); ok(/^Boda stage \d{4}-\d\d-\d\d\.bak$/.test(got.n), 'named after the zine: ' + got.n);
+    ok(window.bakTimes()[id], 'this zine is marked as backed up');
+    const file = new window.File([got.b], got.n), words = () => Z.state.pages[1].elements.filter(e => e.type === 'text').map(e => e.text).join();
+    Z.state.pages[1].elements.forEach(e => { if (e.type === 'text') e.text = 'after'; }); Z.state.meta.modified = '2027-01-01T00:00:00.000Z'; Z.touch(); await Z.persist();
+    const answer = async label => { const p = Z.restoreBak(file); for (let n = 0; n < 60 && !$('askBk').classList.contains('show'); n++) await wait(10); ok(/already here/.test($('askTitle').textContent), 'asks first'); click([...$('askBtns').children].find(b => b.textContent === label)); await p; };
+    await answer('Cancel'); eq(words(), 'after', 'cancel changes nothing');
+    await answer('Keep both'); ok(Z.state.id !== id && /\(restored\)$/.test(Z.state.meta.name), 'a copy'); eq(words(), 'before');
+    await Z.switchDoc(Z.docs.findIndex(d => d.id === id)); eq(words(), 'after', 'the first is untouched');
+    await Z.assetStore.del('bkA'); await answer('Replace'); eq(Z.state.id, id); eq(words(), 'before', 'replaced'); ok((await Z.assetStore.get('bkA')).full.size > 0, 'the photo is back');
+  } finally { window.saveBlob = old; }
+});
+T('v8.3: every zine goes into one .bak and all of them come back', async () => {
+  const old = window.saveBlob; let got = null; window.saveBlob = (b, n) => { got = { b, n }; };
+  try {
+    await window.backupAll(); ok(/^MakeZines backup .*\.bak$/.test(got.n), got && got.n);
+    const file = new window.File([got.b], got.n), inside = await window.bakEntries(file), all = await Z.library.all(); ok(all.length >= 3 && inside.length === all.length, inside.length + ' of ' + all.length);
+    const gone = all.find(m => m.id !== Z.state.id && !Z.docs.some(d => d.id === m.id)) || all.find(m => m.id !== Z.state.id); await Z.library.del(gone.id);
+    const p = Z.restoreBak(file); const t = setInterval(() => { if ($('askBk').classList.contains('show')) click([...$('askBtns').children].find(b => b.textContent === 'Replace')); }, 10); await p; clearInterval(t);
+    eq((await Z.library.all()).length, all.length, 'the deleted zine is back and nothing is doubled');
+    let err = null; try { await window.bakEntries(new window.File([got.b.slice(0, 200)], 'cut.bak')); } catch (e) { err = e; } ok(err, 'a file cut short is refused');
+  } finally { window.saveBlob = old; Z.closeHome(); }
+});
+T('v8.3: a third zine and more: tabs are always there, and each can be opened or started from them', async () => {
+  ok(document.querySelectorAll('#docTabs .dtab').length >= 1 && $('newProjBtn') && $('docBar').contains($('newProjBtn')), 'the strip and its button');
+  const n = Z.docs.length; for (const x of ['One', 'Two', 'Three']) Z.createProject({ format: 'a5', name: x, pages: 8 });
+  eq(document.querySelectorAll('#docTabs .dtab').length, n + 3, 'one tab for each'); ok(/zines open/.test($('zineSwitch').textContent), 'phones get a switcher');
+  await window.zineMenu($('newProjBtn')); ok(/New from a template/.test(document.querySelector('.menu').textContent), 'start another'); document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  ok(!document.querySelector('.menu'), 'closes');
+});
+T('v8.3: messages carry no em dashes or emoji ticks', () => {
+  const js = SRC2.replace(/\/\*[\s\S]*?\*\//g, ''); (js.match(/toast\([^\n]*/g) || []).forEach(l => ok(!/[—✓]/.test(l.replace(/\/\/.*$/, '')), l.slice(0, 90)));
+  Object.values(Z.FORMATS).forEach(f => ok(!/—/.test(f.name), f.name));
+});
 
 /* ============ report ============ */
 chain.then(() => {

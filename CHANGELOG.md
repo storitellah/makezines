@@ -1,4 +1,24 @@
-# Changelog — MakeZines by Storitellah
+# Changelog
+
+## v8.3.0 (2026-12-30)
+### Added
+- `.bak` backups. **File > Back up this zine** saves one file with the photos inside. **Back up all your zines** saves every zine in one `.bak`.
+- **File > Restore a backup** opens either kind. If the zine is already here, it asks whether to keep both or replace it. You can also drop a backup on the page.
+- The workspace is a cutting mat drawn to the scale of the zine, with centimetres or inches counted from the corner of the page.
+- **New zine** next to the tabs starts or opens another zine beside the ones you have open. Tabs show the covers. On phones, tap **Switch zine** under the title.
+- About, with who made this, the project it supports and where to report a bug.
+- New icon: a zine on a cutting mat.
+
+### Changed
+- Bug reports go to hello@makezines.com.
+- Support links moved from the workspace to About.
+- The weekly reminder keeps a date for each zine.
+- Measurements start in millimetres outside the US.
+- Clearer messages across the app.
+
+### Fixed
+- Zines made or copied in quick succession had blank covers on the home screen.
+- Rulers start at the corner of the page and follow the unit you use.
 
 ## v8.2.0 — 2026-12-30
 ### Changed
