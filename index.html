@@ -1180,7 +1180,7 @@ input[type=color]{border-radius:var(--s-r);border-color:var(--s-border);backgrou
 #rail{background:var(--s-bg-1);background-image:none;border-top:1px solid var(--s-divider);gap:12px;padding:10px 16px}
 #rail{align-items:center}
 #rail.tlWrap{flex-wrap:wrap;align-content:center;row-gap:6px;overflow-y:auto;overflow-x:hidden}
-#rail.tlScroll{justify-content:flex-start}
+#rail.tlScroll{justify-content:center}
 .spreadItem{border-radius:var(--s-r);padding:6px 8px;gap:4px;border:1px solid transparent}
 .spreadItem.cur{background:rgba(255,255,255,.045);border-color:transparent}
 .tlPage{border-radius:2px;border:none;outline:2px solid transparent;outline-offset:1px;box-shadow:0 1px 4px rgba(0,0,0,.5);transition:outline-color .13s}
@@ -1847,7 +1847,7 @@ body.inRoom .tbar,body.inRoom #tbExport{visibility:hidden}
 body.fs #docBar,#app.previewOnly #docBar{display:none}
 @media (min-width:901px){#toast{bottom:14px}}
 .menu .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.menu.plain span.ic{display:none}
-@media (min-width:901px){.menu{max-width:340px}}#left .sideFoot{padding-bottom:14px}.hFoot{padding:28px 0 8px}
+@media (min-width:901px){.menu{max-width:340px}}#left .sideFoot{padding-bottom:14px}.hFoot{padding:28px 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}.hFoot a,.abLinks a{display:inline-flex;align-items:center;min-height:40px}.hFoot a{color:inherit;font-size:13px;text-underline-offset:3px}.abZine .abLinks{display:flex;gap:0 18px;margin:-10px 0 -12px}
 .brand .brandText{justify-content:center}
 /* about */
 .modal.aboutM{position:relative;width:min(860px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:44px 48px;border:0;border-radius:10px;overflow:auto;background-color:var(--mat)}
@@ -1864,6 +1864,52 @@ body.fs #docBar,#app.previewOnly #docBar{display:none}
   .modal.aboutM{width:100%;max-height:92dvh;padding:48px 16px calc(20px + var(--safeB));border-radius:14px 14px 0 0}.abZine{grid-template-columns:1fr}.abZine section{min-height:0;padding:26px 22px 24px}.abR{order:-1}.abZine{font-size:16px}.abR h2{font-size:40px}.abL{background:linear-gradient(rgba(20,40,32,.1),transparent 18px) #fff}.abR{background:#f6d76b}.abGo{margin-top:6px}.abZine .supBtn{min-height:44px}#aboutClose{width:44px;height:44px}
 }
 </style>
+<style id="mz-fit">
+/* The Make room fits its window. Side panels run the full height, long panels are split into tabs, and long lists turn pages. */
+.offp,.offs{display:none!important}.subt{display:none}
+.pgr{display:flex;align-items:center;justify-content:center;gap:4px;flex:0 0 32px;font-size:12.5px;color:var(--s-text-2);font-variant-numeric:tabular-nums}.pgr span{min-width:92px;text-align:center}
+.pgr button{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:6px;background:none;color:var(--s-text);cursor:pointer}.pgr button:hover:not(:disabled){background:var(--s-quiet-h)}.pgr button:disabled{opacity:.3;cursor:default}
+#aboutTop{padding:0 10px;white-space:nowrap;flex:0 0 auto}
+@media (max-width:1640px){html.lay-full .tbar .tb.lbl .t{display:none!important}}
+@media (max-width:1440px){html.lay-full #tbAddPage,html.lay-full .tbar .sep{display:none}html.lay-full .tbar{gap:0}}
+@media (max-width:1240px){#aboutTop{font-size:0}#aboutTop::after{content:"About";font-size:12.5px}}
+html.lay-compact #aboutTop{display:none!important}
+html.lay-full #left .sideFoot{display:none}
+html.lay-full body:not(.fs) #app{grid-template-areas:"hdr hdr hdr" "left canvas right" "left rail right";grid-template-rows:44px minmax(0,1fr) var(--railH,190px)}
+html.lay-full #left{overflow-x:hidden}
+html.lay-full .subt{display:flex;gap:2px;padding:3px;border-radius:8px;background:var(--s-fill)}
+.subt button{flex:1 1 0;min-width:0;min-height:30px;padding:0 6px;border:0;border-radius:6px;background:none;color:var(--s-text-2);font:600 12.5px var(--sans);white-space:nowrap;cursor:pointer}.subt button:hover{color:var(--s-text)}.subt button.on{background:#fff;color:var(--s-text);box-shadow:0 1px 2px rgba(20,40,32,.18)}
+html.lay-full.touch .subt button,html.lay-full.touch .pgr button{min-height:40px;min-width:40px}
+html.lay-full #left .sidePhotos{flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding-bottom:12px}html.lay-full #left .sidePhotos>*{flex:0 0 auto}
+html.lay-full #library{flex:1 1 0!important;min-height:0;max-height:none;overflow:hidden;align-content:start}html.lay-full #left .sidePhotos:not(.hasPhotos) #library{display:none}
+html.lay-full #library .thumb{height:auto;min-height:0;aspect-ratio:1}html.lay-full #library .thumb img{width:100%;height:100%;object-fit:cover}
+html.lay-full #rbody>.sec.show{flex:0 0 auto;padding-block:14px}
+html.lay-full #rbody>.sec[data-in=layouts].show,html.lay-full #rbody>.sec[data-x=check].show,html.lay-full #rbody>.sec[data-p=layers].show{flex:1 1 0;min-height:0}
+html.lay-full #layoutTiles{flex:1 1 0;min-height:0;overflow:hidden;align-content:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}html.lay-full .lytSub{display:none}html.lay-full .dsgn .btn{padding:0 4px;min-width:0;flex:1 1 auto}
+html.lay-full #layers,html.lay-full #preflight{flex:1 1 0;min-height:0;max-height:none;overflow:hidden}html.lay-full #layers>*,html.lay-full #preflight>*{flex:0 0 auto}
+html.lay-full #looks{max-height:none;grid-template-columns:repeat(5,1fr);overflow:visible}
+html.lay-full #expTabsSec.show{border-bottom:0;padding-bottom:0}
+html.lay-full #textEditor{overflow:hidden}html.lay-full .teWrap{height:100%;display:flex;flex-direction:column}html.lay-full .teWrap>*{flex:0 0 auto}html.lay-full #teList{flex:1 1 0;min-height:0;overflow:hidden}
+html.lay-full #docTabs{overflow:hidden}html.lay-full .dtab{min-width:38px}
+.tlTurn{align-self:center;flex:0 0 auto;display:grid;place-items:center;width:36px;height:48px;border:0;border-radius:8px;background:var(--s-fill);color:var(--s-text);cursor:pointer}.tlTurn:hover:not(:disabled){background:var(--s-fill-h)}.tlTurn:disabled{opacity:.3;cursor:default}
+/* zoomed far in, or a very short window: panels may scroll so nothing is out of reach */
+@media (max-height:559px){html.lay-full #rbody>.sec.show{flex:0 0 auto!important}html.lay-full #layoutTiles,html.lay-full #layers,html.lay-full #preflight{flex:0 0 200px!important}html.lay-full #library{flex:0 0 150px!important}html.lay-full #left .sidePhotos{flex:0 0 auto}}
+/* fonts and colours of the whole zine: opens beside the page, so changes show as they are made */
+#styleBk{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}.modal.styleM{gap:14px;padding:18px 20px 20px}
+html.lay-full .modal.styleM{position:fixed;left:calc(var(--styL,300px) + 12px);top:56px;width:372px;max-height:calc(100dvh - 68px);margin:0;border:0;border-radius:10px;box-shadow:var(--s-shadow-pop)}
+.styH{display:flex;align-items:center;justify-content:space-between}.styH h2{margin:0;font-size:17px}.styF{display:flex;flex-direction:column;gap:6px}
+.styF button{display:grid;grid-template-columns:76px 1fr 18px;align-items:center;min-height:42px;padding:0 12px;border:0;border-radius:8px;background:var(--s-fill);color:var(--s-text);text-align:left;cursor:pointer}.styF button:hover{background:var(--s-fill-h)}
+.styF button>span:first-child{font:500 12.5px var(--sans);color:var(--s-text-2)}.styF b{font-size:17px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}.styF svg{color:var(--s-text-3)}
+.styC{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.styC label{display:flex;flex-direction:column;gap:6px;font:500 12.5px var(--sans);color:var(--s-text-2);text-align:center;cursor:pointer}
+.styC i{position:relative;display:block;height:40px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(20,40,32,.2)}.styC input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.styC label:focus-within i{outline:2px solid var(--s-accent);outline-offset:2px}
+.styS{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--s-text-2)}.styS b{color:var(--s-text);font-weight:600}
+.styT{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.styT button{position:relative;height:42px;border:0;border-radius:6px;overflow:hidden;cursor:pointer;font-size:18px;line-height:1;padding:0 0 5px;box-shadow:inset 0 0 0 1px rgba(20,40,32,.18)}.styT button.on{outline:2px solid var(--s-accent);outline-offset:2px}
+.styT button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--a) 65%,var(--b) 0)}
+@media (max-height:700px){html.lay-full .xk>span>span,html.lay-full .sec[data-in=layouts]>h3,html.lay-full .sec[data-in=page]>.fldl{display:none}html.lay-full #rbody>.sec.show{padding-block:10px;gap:8px}html.lay-full .adds .add{min-height:0;height:50px;padding:6px;gap:3px}
+  html.lay-full #looks{grid-template-columns:repeat(6,1fr)}html.lay-full .lk span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.styT button{height:37px}.modal.styleM{gap:11px;padding-block:12px 16px}}
+@media (max-width:1440px){html.lay-full #saveStateTxt{display:none}}
+@media (max-height:780px){html.lay-full.touch .sec[data-in=layouts]>h3{display:none}html.lay-full.touch #rbody>.sec.show{padding-block:9px;gap:8px}html.lay-full .lyt:not(.both) .lytPage{height:48px!important;width:auto!important}html.lay-full .lyt{padding:3px 2px}}
+</style>
 </head>
 <body>
 <noscript><div style="position:fixed;inset:0;background:#141619;color:#dde1e7;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:sans-serif;line-height:1.7;z-index:9999">MakeZines needs JavaScript to run.<br>Turn it on and reload this page. Your zines stay on your device.</div></noscript>
@@ -1876,7 +1922,7 @@ body.fs #docBar,#app.previewOnly #docBar{display:none}
         <div class="brandRow">
           <span class="mark">Make<span>Zines</span></span>
           <a class="byline" href="https://storitellah.com" target="_blank" rel="noopener">by Storitellah</a>
-          <span class="ver" id="verBadge">v8.4.0</span>
+          <span class="ver" id="verBadge">v8.5.0</span>
         </div>
       </div>
     </div>
@@ -1905,6 +1951,7 @@ body.fs #docBar,#app.previewOnly #docBar{display:none}
       <button class="tb lbl" id="tbPreview" title="Preview without panels, grid or guides (Esc to exit)" data-ic="eye"><span class="t">Preview</span></button>
     </div>
     <div class="hdr-spacer"></div>
+    <button type="button" class="tb" id="aboutTop" data-about title="Who made MakeZines, how to support it and where to report a bug">About and support</button>
     <div id="saveState" title="Your work saves by itself in this browser" role="status"><span class="dot"></span><span id="saveStateTxt">Saves as you work</span></div>
     <button class="exportBtn" id="tbExport" title="Save PDFs, images or a flipbook file" aria-label="Export" data-ic="export">Export</button>
   </header>
@@ -1928,7 +1975,7 @@ body.fs #docBar,#app.previewOnly #docBar{display:none}
       <div id="dropzone" tabindex="0" role="button" aria-label="Import photos">
         <span data-ic="plus"></span><b>Add photos</b></div>
       <input type="file" id="fileInput" accept="image/*,.heic,.heif,.HEIC,.HEIF,.svg" multiple hidden>
-      <div id="library"></div>
+      <div id="library"></div><div class="pgr" id="libraryPg" hidden></div>
       <button class="btn wide" id="placeAll" title="Fill the empty frames with photos that are not on a page yet, adding pages if needed">Place all on pages</button>
       <label class="toggle"><input type="checkbox" id="aspectChk" checked>Keep each photo’s own shape</label>
       <div class="hint" id="libHint"></div>
@@ -1979,7 +2026,7 @@ body.fs #docBar,#app.previewOnly #docBar{display:none}
           <input type="text" id="teTitle" spellcheck="false">
           <button class="btn" id="teTitleToCover" title="Place the title as a text block on the front cover">Add to cover</button>
         </div>
-        <div id="teList"></div>
+        <div id="teList"></div><div class="pgr" id="teListPg" hidden></div>
         <div class="teAdd">
           <select id="teAddPage"></select>
           <select id="teAddRole"></select>
@@ -2025,9 +2072,10 @@ body.fs #docBar,#app.previewOnly #docBar{display:none}
 
     <div class="sec" data-p="page">
       <h3>Layouts</h3>
-      <div class="lyts" id="layoutTiles" role="group" aria-label="Page layouts"></div>
-      <button class="btn wide" id="moreDesigns" title="Designed pages with text and colour">More page designs</button>
-      <div class="row">
+      <div class="subt" id="lytTabs" role="group" aria-label="Kind of layout"><button type="button" class="g" data-g="one">One page</button><button type="button" class="g" data-g="both">Two pages</button></div>
+      <div class="lyts" id="layoutTiles" role="group" aria-label="Page layouts"></div><div class="pgr" id="layoutTilesPg" hidden></div>
+      <div class="row dsgn">
+        <button class="btn" id="moreDesigns" title="Designed pages with text and colour">Page designs</button>
         <button class="btn" id="coverFrontBtn">Front covers</button>
         <button class="btn" id="coverBackBtn">Back covers</button>
       </div>
@@ -2078,12 +2126,13 @@ body.fs #docBar,#app.previewOnly #docBar{display:none}
         <button class="btn" id="lyBack" title="Move backward" aria-label="Move backward" data-ic="down"></button>
         <button class="btn" id="lyBottom" title="Send to back" aria-label="Send to back" data-ic="back"></button>
       </div>
-      <div id="layers"></div>
+      <div id="layers"></div><div class="pgr" id="layersPg" hidden></div>
       <div class="hint">Top of the list is the front of the page. Drag to reorder, double-click a name to rename.</div>
     </div>
     <div id="rempty" style="display:none">Nothing selected.<br>Click a photo, some text or a shape on the page.</div>
     <div class="sec" id="inspector" data-p="props" style="display:none">
       <h3 id="selTitle">Photo</h3>
+      <div class="subt" id="insTabs" role="group" aria-label="Settings"></div>
       <div id="inspImg" class="stack" style="display:none">
         <button class="btn primary wide" id="cropOpenBtn" title="Crop, zoom, straighten and flip (or double-click the photo)" data-ic="crop">Crop and straighten</button>
         <div class="row">
@@ -2187,17 +2236,18 @@ body.fs #docBar,#app.previewOnly #docBar{display:none}
       </div>
     </div>
 
-    <div class="sec" data-p="export">
+    <div class="sec" data-p="export" id="expTabsSec"><div class="subt" id="expTabs" role="group" aria-label="Save or check"><button type="button" class="g" data-g="save">Save a file</button><button type="button" class="g" data-g="check">Check first</button></div></div>
+    <div class="sec" data-p="export" data-x="save">
       <h3>Save a file</h3>
       <div id="expKinds" role="radiogroup" aria-label="What to make"></div>
       <div id="expOpts" class="stack"></div>
       <button class="btn primary wide" id="expGo" data-ic="download"><span class="t">Save PDF</span></button>
       <button class="btn wide" type="button" data-go="print" data-ic="print">Print it instead</button>
     </div>
-    <div class="sec" data-p="export">
+    <div class="sec" data-p="export" data-x="check">
       <h3>Check before printing</h3>
       <div class="hint" id="pfCount"></div>
-      <div id="preflight"></div>
+      <div id="preflight"></div><div class="pgr" id="preflightPg" hidden></div>
       <div class="kv"><span>Last saved to a file</span><span id="lastBak">never</span></div>
     </div>
     </div>
@@ -2343,7 +2393,7 @@ body.fs #docBar,#app.previewOnly #docBar{display:none}
       <div class="hHead"><h2>Start from a template</h2><button type="button" class="btn" id="homeMore">See all templates</button></div>
       <div id="homeStart"></div>
     </section>
-    <footer class="hFoot"><button type="button" class="lnkBtn" data-about>About and support</button></footer>
+    <footer class="hFoot"><button type="button" class="lnkBtn" data-about>About and support</button><a href="faq.html" target="_blank" rel="noopener">FAQ</a><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Terms</a></footer>
   </div>
 </div>
 
@@ -2363,6 +2413,13 @@ body.fs #docBar,#app.previewOnly #docBar{display:none}
 <div class="modalBk" id="askBk"><div class="modal askM" role="alertdialog" aria-labelledby="askTitle" aria-describedby="askBody"><h2 id="askTitle"></h2><p id="askBody"></p><input type="text" id="askInput" spellcheck="false"><div class="btns" id="askBtns"></div></div></div>
 
 <!-- ABOUT: an open zine on the mat -->
+<div class="modalBk" id="styleBk"><div class="modal styleM" role="dialog" aria-label="Fonts and colours">
+  <div class="styH"><h2>Fonts and colours</h2><button type="button" class="btn ico ghost" id="styleClose" data-ic="x" aria-label="Close" title="Close"></button></div>
+  <div class="styF" id="styFonts"></div>
+  <div class="styC" id="styCols"></div>
+  <div class="styS"><b>Ready-made sets</b><span id="styName"></span></div>
+  <div class="styT" id="stySets" role="group" aria-label="Ready-made sets"></div>
+</div></div>
 <div class="modalBk" id="aboutBk"><div class="modal aboutM mat" role="dialog" aria-modal="true" aria-label="About MakeZines">
   <div class="abZine">
     <section class="abL">
@@ -2370,6 +2427,7 @@ body.fs #docBar,#app.previewOnly #docBar{display:none}
       <p><a href="https://www.storitellah.com/about" target="_blank" rel="noopener">Brian</a> is a documentary photographer and photojournalist in Nairobi. Brian grew up in Kibera and has photographed daily life there since 2013 for <a href="https://kiberastories.com/" target="_blank" rel="noopener">KiberaStories</a>.</p>
       <p>MakeZines is free and has no accounts. Your photos and zines stay on your device.</p>
       <p class="abBug">Found a bug? Email <a id="feedbackLink" href="mailto:hello@makezines.com">hello@makezines.com</a></p>
+      <p class="abLinks"><a href="faq.html" target="_blank" rel="noopener">FAQ</a><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Terms</a></p>
       <span class="abNo" id="aboutVer"></span>
     </section>
     <section class="abR">
@@ -2535,7 +2593,7 @@ const FORMATS = {
   'book-3x2'   :{group:'Photobooks', name:'Photobook, 3:2 landscape (12 × 8 in)', w:12, h:8},
   'book-2x3'   :{group:'Photobooks', name:'Photobook, 2:3 portrait (8 × 12 in)',  w:8, h:12},
 };
-const APP_VER='8.4.0', FEEDBACK_EMAIL='hello@makezines.com';
+const APP_VER='8.5.0', FEEDBACK_EMAIL='hello@makezines.com';
 const GRID=0.125, MM=1/25.4;
 const FONTS = ['Inter','Manrope','Roboto','Open Sans','Lato','Montserrat','Poppins','Raleway','Work Sans','DM Sans','Nunito',
   'Rubik','Karla','Source Sans 3','Space Grotesk','Archivo','Archivo Black','IBM Plex Sans','Oswald','Bebas Neue','Anton',
@@ -2627,7 +2685,7 @@ async function addFontFiles(files){
       const buf=await f.arrayBuffer(), i=await fontInfo(buf,f.name); let fam=cleanFont(i.family)||'My font'; if(CORE_FONTS.has(fam)||GFONTS.has(fam))fam+=' (yours)';
       const r=fontRec(fam,i.weight,i.italic,f.name,new Blob([buf],{type:'application/octet-stream'})); await registerFont(r,buf); if(!await keepFont(r))kept=false; if(!fams.includes(fam))fams.push(fam); }
     catch(e){ bad.push(f.name); } }
-  if(fams.length){ const e=el(); if(e&&e.type==='text'&&fams.length===1)pickFont(fams[0]); else if(state)renderCanvas(); if($('fontMenuBk')&&$('fontMenuBk').classList.contains('show'))renderFontList($('fmSearch').value); }
+  if(fams.length){ const e=el(); if(fams.length===1&&(fmFor||e&&e.type==='text'))pickFont(fams[0]); else if(state)renderCanvas(); if($('fontMenuBk')&&$('fontMenuBk').classList.contains('show'))renderFontList($('fmSearch').value); }
   const names=fams.map(escapeHtml).join(', ');
   toast((fams.length?`Added ${names}.`:'')+(bad.length?` ${escapeHtml(bad.join(', '))} could not be opened as a font. Use a TTF, OTF, WOFF or WOFF2 file.`:'')+(fams.length&&!kept?' This browser did not store it, so it will be gone when you close the page.':''),bad.length||!kept?'err':'ok');
   return fams; }
@@ -3486,6 +3544,7 @@ function renderLayoutTiles(){
     b.addEventListener('click',()=>applyTemplate(L.k));
     host.appendChild(b);
   });
+  if(ws.tab==='page')fitLayouts();
 }
 
 
@@ -3995,6 +4054,38 @@ function restyle(key){
   state.tpl=key; delete state.style; selId=null; renderAll(); touch();
   toast(escapeHtml(TEMPLATES[key].name)+' colours and fonts applied to every page.','ok');
 }
+
+/* ---------- fonts and colours of the whole zine ---------- */
+const STY_F=[['display','Titles'],['body','Text'],['caption','Captions']], STY_C=[['ink','Text'],['paper','Paper'],['accent','Colour'],['accent2','Second']];
+const isHeadText=(e,s)=>e.font===s.display||/title/.test(e.role||''), isCapText=(e,s)=>!isHeadText(e,s)&&(e.role==='caption'||e.font===s.caption&&s.caption!==s.body);
+function setZineFont(k,f){
+  const s=themeStyle(), to=Object.assign({},s,{[k]:f});
+  state.pages.forEach(p=>p.elements.forEach(e=>{ if(e.type!=='text')return; const g=isHeadText(e,s)?'display':isCapText(e,s)?'caption':'body'; if(g!==k)return;
+    e.font=f; e.weight=nearestWeight(f,e.weight||'400'); fitText(e); }));
+  state.style=to; wantFont(f); renderAll(); touch(); }
+function setZineColour(k,c){
+  const s=themeStyle(), up=x=>x?String(x).toUpperCase():null, old=up(s[k]), ink=up(s.ink); c=up(c); if(k==='paper'&&c==='#FFFFFF')c=null;
+  const shapes=k!=='paper'&&!(k==='ink'&&(old===up(s.accent)||old===up(s.accent2))), words=k==='ink'||k!=='paper'&&old!==ink;
+  state.pages.forEach(p=>{ const was=up(p.bg);
+    if(k==='paper'?(!was||was===old):(shapes&&was&&was===old)){ if(c)p.bg=c; else delete p.bg; }
+    p.elements.forEach(e=>{
+      if(shapes&&e.type!=='text'){ if(up(e.fill)===old)e.fill=c; if(up(e.stroke)===old)e.stroke=c; }
+      if(e.type==='text'){ if(words&&up(e.color)===old)e.color=c;
+        if(up(p.bg)!==was&&Math.abs(lum(p.bg||'#FFFFFF')-lum(e.color))<.12)e.color=inkOn(p.bg||'#FFFFFF',s.ink); } }); });
+  state.style=Object.assign({},s,{[k]:c}); renderAll(); touch(); }
+function openStyle(){ const r=$('left').getBoundingClientRect(); $('styleBk').style.setProperty('--styL',Math.round(r.right)+'px'); if(isMobile())closeDrawers(); $('styleBk').classList.add('show'); renderStyle(); $('styleClose').focus({preventScroll:true}); }
+function renderStyle(){ if(!$('styleBk')||!$('styleBk').classList.contains('show'))return; const s=themeStyle(), used=state.style?null:state.tpl;
+  $('styFonts').innerHTML=STY_F.map(([k,n])=>`<button type="button" data-k="${k}" aria-label="${n}: ${escapeHtml(s[k])}. Change font"><span>${n}</span><b style="font-family:${escapeHtml(fontStack(s[k]))}">${escapeHtml(s[k])}</b>${icon('chev')}</button>`).join('');
+  $('styCols').innerHTML=STY_C.map(([k,n])=>{ const c=normHex(s[k])||'#FFFFFF'; return `<label><i style="background:${c}"><input type="color" data-k="${k}" value="${c.toLowerCase()}" aria-label="${n} colour"></i>${n}</label>`; }).join('');
+  $('styName').textContent=used&&used!=='blank'&&TEMPLATES[used]?TEMPLATES[used].name:'';
+  $('stySets').innerHTML=Object.keys(TEMPLATES).filter(k=>k!=='blank'&&TEMPLATES[k].pick).map(k=>{ const t=TEMPLATES[k], x=t.style; return `<button type="button" data-k="${k}" class="${k===used?'on':''}" aria-pressed="${k===used}" title="${escapeHtml(t.name)}" aria-label="${escapeHtml(t.name)}" style="background-color:${x.paper||'#fff'};color:${x.ink};font-family:${escapeHtml(fontStack(x.display))};font-weight:${x.hw||700};--a:${x.accent};--b:${x.accent2}">Aa</button>`; }).join(''); }
+function initStyle(){
+  $('styleClose').addEventListener('click',()=>{ $('styleBk').classList.remove('show'); $('themeBtn').focus({preventScroll:true}); });
+  $('styleBk').addEventListener('pointerdown',ev=>{ if(ev.target===$('styleBk'))$('styleBk').classList.remove('show'); });
+  $('styFonts').addEventListener('click',ev=>{ const b=ev.target.closest('[data-k]'); if(!b)return; const k=b.dataset.k; openFontMenu({anchor:b,cur:themeStyle()[k],pick:f=>setZineFont(k,f)}); });
+  $('styCols').addEventListener('change',ev=>{ const k=ev.target.dataset.k; if(k)setZineColour(k,ev.target.value); });
+  $('stySets').addEventListener('click',ev=>{ const b=ev.target.closest('[data-k]'); if(b)restyle(b.dataset.k); });
+  $('stySets').addEventListener('pointerover',ev=>{ const b=ev.target.closest('[data-k]'); if(b)$('styName').textContent=b.title; }); }
 
 /* ---------- your own templates: save, export, import ---------- */
 const TPL_LS='zineit_templates';
@@ -4585,7 +4676,7 @@ function buildFontMenu(){
   bk.addEventListener('pointerdown',ev=>{ if(ev.target===bk)closeFontMenu(); });
   if(!IS_IOS&&!IS_ANDROID)$('fontInput').accept='.ttf,.otf,.woff,.woff2';        // phones grey out font files when a type is asked for
   $('fmAdd').addEventListener('click',()=>$('fontInput').click());
-  $('fontInput').addEventListener('change',ev=>{ const l=[...ev.target.files]; ev.target.value=''; if(l.length)addFontFiles(l).then(f=>{ if(f.length===1&&el()&&el().type==='text')closeFontMenu(); }); });
+  $('fontInput').addEventListener('change',ev=>{ const l=[...ev.target.files]; ev.target.value=''; if(l.length)addFontFiles(l).then(f=>{ if(fmFor&&f.length===1){ closeFontMenu(); return; } if(f.length===1&&el()&&el().type==='text')closeFontMenu(); }); });
   $('fmSearch').addEventListener('input',()=>renderFontList($('fmSearch').value));
   $('fmKinds').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b)return; fmKind=b.dataset.k; renderFontList($('fmSearch').value); });
   $('fmList').addEventListener('click',ev=>{ const x=ev.target.closest('.fmDel'); if(x){ removeMyFont(x.dataset.f).then(ok=>{ if(ok)renderFontList($('fmSearch').value); }); return; }
@@ -4609,7 +4700,7 @@ function watchPreviews(list){
   fmEye=new IntersectionObserver(es=>{ es.forEach(x=>{ if(!x.isIntersecting){ fmQueue.delete(x.target.dataset.f); return; } if(!fmSeen.has(x.target.dataset.f))fmQueue.add(x.target.dataset.f); }); clearTimeout(fmT); fmT=setTimeout(fetchPreviews,120); },{root:list,rootMargin:'160px 0px'});
   list.querySelectorAll('.fmItem[data-far]').forEach(b=>fmEye.observe(b)); }
 function renderFontList(filter){
-  const list=$('fmList'), cur=($('txtFont')&&$('txtFont').value)||'Inter', q=(filter||'').trim().toLowerCase(), used=state?fontsIn(state):new Set(), all=allFonts().filter(f=>(!q||f.toLowerCase().includes(q))&&(!fmKind||fontKind(f)===fmKind));
+  const list=$('fmList'), cur=fmFor?fmFor.cur:($('txtFont')&&$('txtFont').value)||'Inter', q=(filter||'').trim().toLowerCase(), used=state?fontsIn(state):new Set(), all=allFonts().filter(f=>(!q||f.toLowerCase().includes(q))&&(!fmKind||fontKind(f)===fmKind));
   $('fmKinds').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===fmKind));
   const row=f=>{ const far=GFONTS.has(f)&&!CORE_FONTS.has(f)&&!myFonts.has(f), mine=myFonts.has(f), odd=/Barcode|Redacted|^Flow /.test(f), face=odd?'var(--sans)':far&&!fmSeen.has(f)?'var(--sans)':far?pvFace(f)+',var(--sans)':fontStack(f), b=`<button type="button" class="fmItem${f===cur?' on':''}" data-f="${escapeHtml(f)}"${far&&!odd?' data-far':''}><span class="nm" style="font-family:${face}">${escapeHtml(f)}</span><span class="sm">${KIND_NAME[fontKind(f)]}</span></button>`;
     return mine?`<div class="fmRow">${b}<button type="button" class="fmDel" data-f="${escapeHtml(f)}" title="Remove this font" aria-label="Remove ${escapeHtml(f)}">${icon('x')}</button></div>`:b; };
@@ -4619,12 +4710,13 @@ function renderFontList(filter){
     ||`<div class="hint fmNone">${fmKind==='yours'&&!q?'Fonts you add appear here. They stay in this browser and travel inside your backups.':'No fonts match.'}</div>`;
   watchPreviews(list);
 }
-function openFontMenu(){
-  buildFontMenu();
+let fmFor=null;      // set when the picker is choosing for the whole zine, not for the selected text
+function openFontMenu(o){
+  buildFontMenu(); fmFor=o&&o.pick?o:null;
   const bk=$('fontMenuBk'); bk.classList.add('show');
   $('fmSearch').value=''; fmKind=''; renderFontList('');
   // position beside the button, clamped to the viewport (mobile: roughly centred)
-  const m=$('fontMenu'), r=$('fontPickBtn').getBoundingClientRect();
+  const m=$('fontMenu'), r=(fmFor?fmFor.anchor:$('fontPickBtn')).getBoundingClientRect();
   const mw=Math.min(404,window.innerWidth*0.94), mh=Math.min(620,window.innerHeight*0.78);
   let x=Math.min(Math.max(8,r.left-mw+r.width), window.innerWidth-mw-8);
   let y=r.bottom+6; if(y+mh>window.innerHeight-8)y=Math.max(8,r.top-mh-6);
@@ -4632,8 +4724,9 @@ function openFontMenu(){
   const on=m.querySelector('.fmItem.on'); if(on)on.scrollIntoView({block:'center'});
   if(!isMobile())setTimeout(()=>{ try{$('fmSearch').focus({preventScroll:true})}catch(e){} },30);     // on a phone the keyboard would cover the list
 }
-function closeFontMenu(){ const bk=$('fontMenuBk'); if(bk)bk.classList.remove('show'); }
+function closeFontMenu(){ fmFor=null; const bk=$('fontMenuBk'); if(bk)bk.classList.remove('show'); }
 function pickFont(f){
+  if(fmFor){ fmFor.pick(f); return; }
   const sel=setFontSel(f);
   sel.dispatchEvent(new Event('change',{bubbles:true}));   // one change path for select + picker
   syncFontBtn();
@@ -5275,13 +5368,14 @@ const WS_LS='zineit_ws';
 const WS_DEF={leftW:300, rightW:344, railH:190, noLeft:false, noRight:false, noRail:false, tab:'page'};
 const WS_OLD_DEF={leftW:268, rightW:312, railH:150};   // pre-v5.6 sizes
 let ws=Object.assign({},WS_DEF);
+const railH=()=>ws.railH===WS_DEF.railH?Math.round(Math.max(124,Math.min(190,(window.innerHeight||900)*.19))):ws.railH;   // shorter windows get a shorter page strip
 function applyWs(){
   const a=$('app'), s=a.style;
   // a touch tablet in landscape gets slimmer default panels so the page keeps the room (user sizes are respected)
   const tab=(()=>{ try{ const d=detectDevice(); return d.kind==='tablet'&&d.layout==='full'; }catch(e){ return false; } })();
   s.setProperty('--leftW', (tab&&ws.leftW===WS_DEF.leftW?252:ws.leftW)+'px');
   s.setProperty('--rightW', (tab&&ws.rightW===WS_DEF.rightW?296:ws.rightW)+'px');
-  s.setProperty('--railH', ws.railH+'px');
+  s.setProperty('--railH', railH()+'px');
   a.classList.toggle('noLeft', !!ws.noLeft);
   a.classList.toggle('noRight', !!ws.noRight);
   a.classList.toggle('noRail', !!ws.noRail);
@@ -5314,6 +5408,7 @@ function setPane(p,quiet){
   } else $('rempty').style.display='none';
   if(p==='layers') renderLayers();
   if(state&&p==='export') renderExport();
+  fitPanels();
   if(!quiet) saveWs();
 }
 function panelDrag(handle, get, set, axis, invert){
@@ -5336,10 +5431,10 @@ function initWorkspace(){
   loadWs();
   panelDrag('leftRsz', ()=>Math.round($('left').getBoundingClientRect().width)||ws.leftW, v=>ws.leftW=Math.max(0,Math.min(v,520)), 'x', false);
   panelDrag('rightRsz',()=>Math.round($('right').getBoundingClientRect().width)||ws.rightW,v=>ws.rightW=Math.max(0,Math.min(v,560)),'x', true);
-  panelDrag('railRsz', ()=>ws.railH, v=>ws.railH=Math.max(0,Math.min(v,400)), 'y', true);
+  panelDrag('railRsz', ()=>railH(), v=>ws.railH=Math.max(0,Math.min(v,400)), 'y', true);
   [...$('rtabs').querySelectorAll('button')].forEach(b=>b.addEventListener('click',()=>setPane(b.dataset.p)));
   $('tbPreview').addEventListener('click',()=>togglePreviewOnly());
-  window.addEventListener('resize',()=>{ renderCanvas(); });
+  initFit(); window.addEventListener('resize',()=>{ $('app').style.setProperty('--railH',railH()+'px'); renderCanvas(); });
 }
 function togglePanels(){ const on=!(ws.noLeft&&ws.noRight); ws.noLeft=on; ws.noRight=on; applyWs(); saveWs(); if(on)toast('Panels hidden. Press \\ or Esc to bring them back.'); }
 function togglePreviewOnly(force){
@@ -5491,8 +5586,18 @@ function renderTimeline(){
   for(let i=0;i<8 && th>TL_MIN && (R.scrollHeight>R.clientHeight+2 || (!plan.scroll && R.scrollWidth>R.clientWidth+2));i++){
     th=Math.max(TL_MIN,Math.floor(th*0.92)); buildTimeline(th,plan.wrap); }
   R.dataset.th=th;
-  if(plan.scroll){ const cur=R.querySelector('.spreadItem.cur'); if(cur&&cur.scrollIntoView) cur.scrollIntoView({inline:'nearest',block:'nearest'}); }
+  if(plan.scroll)railTurn(R);
 }
+/* too many pages for one strip: show the stretch around the current page, with arrows at both ends */
+let railAt=0, railCur=-1;
+function railTurn(R){
+  const it=[...R.querySelectorAll('.spreadItem')], add=$('railAdd'); if(!it.length||!R.clientWidth)return;
+  const w=it.map(x=>x.offsetWidth+12), W=R.clientWidth-32-96-(add?add.offsetWidth+12:0), runs=[[]]; let u=0;
+  it.forEach((x,i)=>{ if(u&&u+w[i]>W){ runs.push([]); u=0; } runs[runs.length-1].push(i); u+=w[i]; });
+  const cur=it.findIndex(x=>x.classList.contains('cur')); if(cur!==railCur){ railCur=cur; railAt=Math.max(0,runs.findIndex(g=>g.includes(cur))); } railAt=Math.min(railAt,runs.length-1);
+  const btn=(ic,t,d,off)=>{ const b=document.createElement('button'); b.type='button'; b.className='tlTurn'; b.title=b.ariaLabel=t; b.innerHTML=icon(ic); b.disabled=off; b.onclick=()=>{ railAt+=d; show(); }; return b; };
+  const a=btn('left','Earlier pages',-1), z=btn('right','Later pages',1); R.insertBefore(a,it[0]); it[it.length-1].after(z);
+  const show=()=>{ it.forEach((x,i)=>x.classList.toggle('offp',!runs[railAt].includes(i))); a.disabled=railAt<1; z.disabled=railAt>runs.length-2; if(add)add.classList.toggle('offp',railAt<runs.length-1); }; show(); }
 function buildTimeline(th,wrap){
   const R=$('rail'); R.innerHTML='';
   R.appendChild(railRszEl);        // the handle is ours; innerHTML must not eat it
@@ -5559,6 +5664,60 @@ function movePage(i,dir){ const j=i+dir; if(j<=0||j>=state.pages.length-1)return
 function relabel(){ state.pages.forEach((p,i)=>{
   if(i===0)p.label='Front cover'; else if(i===state.pages.length-1)p.label='Back cover'; else p.label='Page '+(i+1); }); }
 
+
+/* ================= FIT THE WINDOW =================
+   On computers and tablets on their side nothing in Make scrolls. Photos shrink to fill their panel, and any
+   list that is still too long turns pages: arrows under it, or the wheel. Phones keep their own sheets. */
+const pgAt={}, pgSeen={};
+const fitOn=()=>document.documentElement.classList.contains('lay-full');
+function pager(id,groups,see){                      // groups: arrays of elements, one array per page
+  const bar=$(id+'Pg'), n=groups.length; let c=Math.max(0,Math.min(pgAt[id]||0,n-1));
+  if(see!=null){ const k=groups.findIndex(g=>g.includes(see)); if(k>=0)c=k; }
+  pgAt[id]=c; groups.forEach((g,i)=>g.forEach(x=>x.classList.toggle('offp',i!==c)));
+  bar.hidden=n<2; if(n<2){ bar.innerHTML=''; return; }
+  const a=groups.slice(0,c).reduce((s,g)=>s+g.length,0), all=groups.reduce((s,g)=>s+g.length,0);
+  if(!bar.firstChild){ bar.innerHTML=`<button type="button" aria-label="Previous" title="Previous">${icon('left')}</button><span aria-live="polite"></span><button type="button" aria-label="Next" title="Next">${icon('right')}</button>`;
+    bar.firstChild.addEventListener('click',()=>turnList(id,-1)); bar.lastChild.addEventListener('click',()=>turnList(id,1)); }
+  bar.children[1].textContent=(groups[c].length>1?`${a+1}\u2013${a+groups[c].length}`:a+1)+` of ${all}`;
+  bar.firstChild.disabled=c<1; bar.lastChild.disabled=c>n-2; }
+function turnList(id,d){ pgAt[id]=Math.max(0,(pgAt[id]||0)+d); fitList(id); }
+const chunk=(a,n)=>{ const o=[]; for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n)); return o.length?o:[[]]; };
+function fitList(id,see){
+  const h=$(id), bar=$(id+'Pg'); if(!h||!bar)return; const kids=[...h.children];
+  if(!fitOn()){ kids.forEach(k=>k.classList.remove('offp')); bar.hidden=true; if(id==='library')h.style.gridTemplateColumns=''; return; }
+  kids.forEach(k=>k.classList.remove('offp')); bar.hidden=true; if(!h.clientHeight||!kids.length)return;
+  if(id==='library'){ const W=h.clientWidth, H=h.clientHeight, G=6, n=kids.length, most=Math.max(3,Math.floor((W+G)/50));
+    const rows=(c,H)=>Math.max(1,Math.floor((H+G)/((W-(c-1)*G)/c+G))); let c=3; while(c<most&&c*rows(c,H)<n)c++;
+    if(c*rows(c,H)>=n){ h.style.gridTemplateColumns=`repeat(${c},1fr)`; pager(id,[kids]); return; }
+    c=Math.min(most,5); h.style.gridTemplateColumns=`repeat(${c},1fr)`; pager(id,chunk(kids,c*rows(c,H-36)),see); return; }
+  if(id==='layoutTiles'){ const g=lytG, on=kids.filter(k=>k.classList.contains('lyt')&&k.classList.contains('both')===(g==='both')); kids.forEach(k=>k.classList.toggle('offp',!on.includes(k))); if(!on.length)return;
+    const th=Math.max(...on.map(k=>k.offsetHeight))+4, per=g==='both'?2:4, cap=H=>per*Math.max(1,Math.floor((H+4)/th)); pager(id,on.length<=cap(h.clientHeight)?[on]:chunk(on,cap(h.clientHeight-32)),see); return; }
+  const top=kids[0].offsetTop, hs=kids.map((k,i)=>(i+1<kids.length?kids[i+1].offsetTop:k.offsetTop+k.offsetHeight)-k.offsetTop), sum=kids[kids.length-1].offsetTop+kids[kids.length-1].offsetHeight-top;
+  if(sum<=h.clientHeight+1){ pager(id,[kids]); return; }
+  const H=h.clientHeight-42, out=[[]]; let u=0; kids.forEach((k,i)=>{ if(u&&u+hs[i]>H){ out.push([]); u=0; } out[out.length-1].push(k); u+=hs[i]; }); pager(id,out,see); }
+let lytG='one', insG={image:'Photo',text:'Text',shape:'Colour'}, expG='save';
+const markTabs=(h,g)=>[...h.children].forEach(b=>{ const on=b.dataset.g===g; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+function fitLayouts(){ const both=!!document.querySelector('#layoutTiles .both'); if(!both)lytG='one'; $('lytTabs').children[1].disabled=!both; $('lytTabs').style.display=both?'':'none'; markTabs($('lytTabs'),lytG); fitList('layoutTiles'); }
+function fitInspector(){ const e=el(), h=$('insTabs'); if(!e)return; const sec=$('inspector'), all=[...sec.querySelectorAll('[data-sub]')];
+  if(!fitOn()){ all.forEach(n=>n.classList.remove('offs')); return; }
+  const names={image:['Photo','Look','Position'],text:['Text','Colour','Position'],shape:['Colour','Position']}[e.type].slice(); if(e.type==='image'&&!e.asset)names.splice(1,1); if(e.type==='image'&&$('panoBox').style.display!=='none')names.push('Panorama');
+  if(!names.includes(insG[e.type]))insG[e.type]=names[0]; const g=insG[e.type];
+  if(h.dataset.k!==names.join()){ h.dataset.k=names.join(); h.innerHTML=names.map(n=>`<button type="button" class="g" data-g="${n}">${n}</button>`).join(''); }
+  markTabs(h,g); all.forEach(n=>n.classList.toggle('offs',n.dataset.sub!==g)); if(g==='Panorama')$('panoBox').open=true; }
+function fitExport(){ markTabs($('expTabs'),expG); document.querySelectorAll('#rbody>[data-x]').forEach(s=>s.classList.toggle('offs',fitOn()&&s.dataset.x!==expG)); }
+function fitPanels(){ if(!state||!$('insTabs'))return; fitList('library'); if(ws.tab==='page')fitLayouts(); if(ws.tab==='props')fitInspector(); if(ws.tab==='export'){ fitExport(); fitList('preflight'); } if(ws.tab==='layers')fitList('layers',document.querySelector('#layers .on')); if(view.tab==='text')fitList('teList'); }
+function initFit(){
+  const sub=(q,n)=>document.querySelectorAll(q).forEach(x=>x.dataset.sub=n), row=id=>$(id).closest('.row');
+  sub('#inspImg>*','Photo'); [$('looks'),$('looks').previousElementSibling,...['adjL','adjC','adjS'].map(i=>$(i).closest('label'))].forEach(n=>n.dataset.sub='Look'); $('panoBox').dataset.sub='Panorama';
+  sub('#inspTxt>*','Text'); [$('swatches'),$('swatches').previousElementSibling,row('txtColor'),$('recentSw'),row('colScope')].forEach(n=>n.dataset.sub='Colour');
+  sub('#inspShp','Colour'); sub('#inspector>.arr','Position');
+  $('insTabs').addEventListener('click',ev=>{ const b=ev.target.closest('[data-g]'), e=el(); if(!b||!e)return; insG[e.type]=b.dataset.g; fitInspector(); });
+  $('lytTabs').addEventListener('click',ev=>{ const b=ev.target.closest('[data-g]'); if(!b)return; lytG=b.dataset.g; pgAt.layoutTiles=0; fitLayouts(); });
+  $('expTabs').addEventListener('click',ev=>{ const b=ev.target.closest('[data-g]'); if(!b)return; expG=b.dataset.g; fitExport(); fitList('preflight'); });
+  let last=0; ['library','layoutTiles','layers','preflight','teList'].forEach(id=>$(id).addEventListener('wheel',ev=>{ if(!fitOn()||$(id+'Pg').hidden||ev.ctrlKey)return; ev.preventDefault(); const now=Date.now(); if(Math.abs(ev.deltaY)<4||now-last<260)return; last=now; turnList(id,ev.deltaY>0?1:-1); },{passive:false}));
+  if(window.ResizeObserver){ let t=0; const o=new ResizeObserver(()=>{ cancelAnimationFrame(t); t=requestAnimationFrame(fitPanels); }); ['left','rbody','textEditor'].forEach(i=>o.observe($(i))); }
+  markTabs($('lytTabs'),lytG); fitPanels(); }
+
 /* ---------- library ---------- */
 function renderLibrary(){
   const L=$('library'); L.innerHTML='';
@@ -5580,6 +5739,7 @@ function renderLibrary(){
     t.addEventListener('dblclick',()=>{ if(!isMobile())addImageEl(id); }); t.addEventListener('click',()=>{ if(isMobile())tapPhoto(id); });
     L.appendChild(t);
   });
+  const k='library', was=pgSeen[k]; pgSeen[k]={z:state.id,n:ids.length}; fitList(k,was&&was.z===state.id&&ids.length>was.n?L.lastElementChild:null);
 }
 
 /* ---------- inspector ---------- */
@@ -5612,6 +5772,7 @@ function renderInspector(){
     if(document.activeElement!==$('txtLh'))$('txtLh').value=e.lh||TEXT_LH; if(document.activeElement!==$('txtLs'))$('txtLs').value=e.ls||0; $('txtItalic').classList.toggle('on',!!e.italic); $('txtCaps').classList.toggle('on',!!e.caps);
     if(document.activeElement!==$('txtSize'))$('txtSize').value=e.size; $('txtAlign').value=e.align;
     $('txtWeight').value=nearestWeight(e.font,e.weight); setFontSel(e.font||'Inter'); $('txtRole').value=e.role||'custom'; syncFontBtn(); }
+  fitInspector();
 }
 
 /* ---------- text editor tab ---------- */
@@ -6343,7 +6504,7 @@ function renderFormatInfo(){
   $('fmtSel').value=state.format;
   const [,name,more]=/^(.*?)(?:, (.*))?$/.exec(f.name), size=f.imposition?(f.paper==='a4'?'One sheet of A4':'One sheet of US Letter'):f.saddle?'Folded and stapled':/\d\s*\u00d7|in\b|mm/.test(more||'')?'':(more||'').replace(/^./,c=>c.toUpperCase());
   $('fmtName').textContent=name; $('fmtMore').textContent=size; $('fmtMore').hidden=!size; $('fmtFig').innerHTML=sizeFigure(f);
-  const th=themeStyle(); $('themeAa').style.fontFamily=fontStack(th.display); $('themeAa').style.fontWeight=th.hw||600; $('themeSw').innerHTML=[th.paper||'#ffffff',th.ink,th.accent].filter(Boolean).map(c=>`<i style="background:${c}"></i>`).join('');
+  const th=themeStyle(); $('themeAa').style.fontFamily=fontStack(th.display); $('themeAa').style.fontWeight=th.hw||600; $('themeSw').innerHTML=[th.paper||'#ffffff',th.ink,th.accent].filter(Boolean).map(c=>`<i style="background:${c}"></i>`).join(''); renderStyle();
 }
 /* the sheet as it comes out of the printer, or the zine lying open */
 function sizeFigure(f){
@@ -6459,7 +6620,7 @@ function tapPhoto(id){
   if(!viewPages().some(({pi})=>pageAt(pi).elements.some(x=>x.type==='image'&&!x.asset&&!x.locked&&!x.hidden)))closeDrawers(); }
 function phoneMenu(a){ popMenu(a,[ ['Shape',()=>$('addShapeBtn').click(),{icon:'rect'}],['QR code',()=>$('addQrBtn').click(),{icon:'qr'}],'-',
   ['Page colour',()=>openSheet('page'),{icon:'drop'}],['Layers',()=>openSheet('layers'),{icon:'front'}],['Guides and bleed',()=>openSheet('guides'),{icon:'sliders'}],['Page numbers',()=>$('pnPreviewChk').click(),{icon:'text',on:$('pnPreviewChk').checked}],'-',
-  ['All the words in one list',()=>setTab('text'),{icon:'file'}],['Templates',()=>openGallery('pages'),{icon:'layout'}],['Fonts and colours of the whole zine',()=>openGallery('themes'),{icon:'font'}],['Full screen',()=>toggleFS(true),{icon:'full'}] ]); }
+  ['All the words in one list',()=>setTab('text'),{icon:'file'}],['Templates',()=>openGallery('pages'),{icon:'layout'}],['Fonts and colours of the whole zine',openStyle,{icon:'font'}],['Full screen',()=>toggleFS(true),{icon:'full'}] ]); }
 function newMenu(a){ popMenu(a,[ ['From a template',()=>{ closeHome(); openGallery('zines'); },{icon:'layout'}],['Blank zine',newMenuBlank,{icon:'page1'}],'-',['Restore a backup',()=>$('homeOpen').click(),{icon:'file'}],['Back up all your zines',()=>$('homeBackup').click(),{icon:'download'}] ]); }
 let railHeadEl=null;
 function railHead(){                                          // the pages sheet: every action works on the current page
@@ -7389,7 +7550,7 @@ function initStudio(){
   $('tplFile').addEventListener('change',ev=>{ const f=ev.target.files&&ev.target.files[0]; ev.target.value=''; if(!f)return; const r=new FileReader();
     r.onload=()=>{ try{ gal.pick=importTemplate(JSON.parse(r.result)); renderGallery(); toast('Template imported.','ok'); }catch(e){ toast('Could not import: '+escapeHtml(String(e.message||e)),'err'); } }; r.readAsText(f); });
   $('pgAdd').addEventListener('click',addPageAfterCurrent); $('pgDup').addEventListener('click',duplicatePage); $('pgDel').addEventListener('click',deletePage); $('pgClear').addEventListener('click',clearPage);
-  $('moreDesigns').addEventListener('click',()=>openGallery('pages')); $('themeBtn').addEventListener('click',()=>openGallery('themes'));
+  $('moreDesigns').addEventListener('click',()=>openGallery('pages')); $('themeBtn').addEventListener('click',openStyle); initStyle();
   $('placeAll').addEventListener('click',placeAllPhotos);
   $('addShapeBtn').addEventListener('click',ev=>popMenu(ev.currentTarget,[['Rectangle',()=>addShapeEl('rect'),{icon:'rect'}],['Circle',()=>addShapeEl('circle'),{icon:'circle'}],['Line',()=>addShapeEl('line'),{icon:'line'}]]));
   $('addTextBtn').addEventListener('click',ev=>popMenu(ev.currentTarget,TEXT_STYLES.map(([n],i)=>[n,()=>addStyledText(i),{}])));
@@ -7430,12 +7591,14 @@ function boot(){
   const fb='mailto:'+FEEDBACK_EMAIL
     +'?subject='+encodeURIComponent('MakeZines v'+APP_VER+' bug or idea')
     +'&body='+encodeURIComponent('Hi Brian,\n\nWhat happened (or what I wish MakeZines did):\n\n\nHow to make it happen again (for a bug):\n1.\n2.\n\nMakeZines v'+APP_VER+', size: '+state.format+', device: '+(()=>{ const d=detectDevice(); return d.kind+'/'+d.os+'/'+d.layout; })()+', '+(navigator.userAgent||''));
+  if(location.protocol==='file:')document.querySelectorAll('.hFoot a,.abLinks a').forEach(a=>{ a.href='https://makezines.com/'+a.getAttribute('href').replace('.html',''); });   // a saved single file has no pages beside it
   $('feedbackLink').href=fb; $('feedbackLink').textContent=FEEDBACK_EMAIL; $('aboutVer').textContent='MakeZines '+APP_VER; $('aboutClose').addEventListener('click',closeAbout); document.querySelectorAll('[data-about]').forEach(b=>b.addEventListener('click',openAbout));
   initToolbar(); initLayerBtns(); initWorkspace(); initPWA(); initRulers(); initCropEditor(); initMobile(); initCanvasPinch();
   docs=[{id:state.id,state}]; docIx=0; initStudio(); initRooms(); initPhone();
   renderAll(); applyMobile(); dailyCheck(); setSaveState('saved',fromLS?'Saved':'Saves as you work');
   undoReset();
   // #flip and #print (and the older ?read links) open straight into that room
+  try{ const k=(/^#start=([\w-]+)$/.exec(location.hash)||[])[1]; if(k&&STARTERS[k]){ history.replaceState(history.state,'',location.pathname+location.search); openGallery('zines',k); } }catch(e){}   // a zine picked on GitHub or in a message
   try{ const at=STATIONS[location.hash.slice(1)]||(/(^|[?&])read(=|&|$)/.test(location.search)?'flip':'make'); if(at!=='make')go(at,{quiet:true}); }catch(e){}
   window.__zineitReady=(async()=>{      // storage warm-up continues in the background
     await Promise.all([assetStore.open(),library.open(),fontStore.open()]); await loadMyFonts();
@@ -7531,7 +7694,7 @@ $('txtSize').addEventListener('input',e=>{ const t=el(); if(t){t.size=Math.max(4
 $('txtAlign').addEventListener('change',e=>{ const t=el(); if(t){t.align=e.target.value;renderCanvas();touch();} });
 $('txtWeight').addEventListener('change',e=>{ const t=el(); if(t){t.weight=e.target.value;renderCanvas();touch();} });
 $('txtFont').addEventListener('change',e=>{ const t=el(); if(t){t.font=e.target.value;renderCanvas();touch();} syncFontBtn(); });
-$('fontPickBtn').addEventListener('click',openFontMenu);
+$('fontPickBtn').addEventListener('click',()=>openFontMenu());
 $('txtRole').addEventListener('change',e=>{ const t=el(); if(t){t.role=e.target.value;touch();} });
 
 /* view bar */
