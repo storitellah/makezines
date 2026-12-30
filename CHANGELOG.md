@@ -1,5 +1,9 @@
 # Changelog
 
+## v8.7.2
+
+- Report on a shared zine works for people who had opened a shared zine before 8.7.1. Their browser was still using the old script.
+
 ## v8.7.1
 
 - Report on a shared zine shows the email address and the link, each with a Copy button. It used to open the device's email program straight away.

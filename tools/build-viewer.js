@@ -28,4 +28,9 @@ const boot = `(function () {
 })();
 `;
 const out = '/* Written by tools/build-viewer.js. Change that file, or createFlipbook in index.html, and run it again. */\n' + html.slice(a, b) + boot;
-if (require.main === module) fs.writeFileSync(path.join(root, 'viewer.js'), out); module.exports = out;
+
+/* Browsers may keep viewer.js and viewer.css for hours, so viewer.html asks for them by content: a changed file has a new address. */
+const crypto = require('crypto'), tag = t => crypto.createHash('sha256').update(t).digest('hex').slice(0, 10);
+const page = fs.readFileSync(path.join(root, 'viewer.html'), 'utf8').replace(/\/viewer\.js(\?v=\w+)?/, '/viewer.js?v=' + tag(out)).replace(/\/viewer\.css(\?v=\w+)?/, '/viewer.css?v=' + tag(fs.readFileSync(path.join(root, 'viewer.css'), 'utf8')));
+if (require.main === module) { fs.writeFileSync(path.join(root, 'viewer.js'), out); fs.writeFileSync(path.join(root, 'viewer.html'), page); }
+module.exports = { out, page };

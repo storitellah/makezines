@@ -156,7 +156,7 @@ Backups from ZineIt, the earlier name of this app, still open, and so do `.makez
 - `DB`: a D1 database set up with [`share.sql`](share.sql). It holds the list of links.
 - `ZINES`: an R2 bucket for the page pictures and the editable copies. Keep the bucket private.
 
-`viewer.js` is generated from `createFlipbook` in `index.html`. Run `npm run viewer` after changing it.
+`viewer.js` is generated from `createFlipbook` in `index.html`. Run `npm run viewer` after changing it, or after changing `viewer.css`.
 
 Links have no end date. To remove a shared zine someone has reported, open the database in the Cloudflare dashboard, go to **Console** and run this with the last part of the link:
 

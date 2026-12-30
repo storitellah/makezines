@@ -39,7 +39,8 @@ const ptr = (target, type, opts) => target.dispatchEvent(new window.MouseEvent(t
 const PXDATA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
 
 T('v8.6: viewer.js is up to date with the flipbook in index.html', () => {
-  eq(fs.readFileSync(path.join(__dirname, '..', 'viewer.js'), 'utf8') === require('../tools/build-viewer.js'), true, 'run npm run viewer');
+  const v = require('../tools/build-viewer.js'), rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+  eq(rd('viewer.js') === v.out && rd('viewer.html') === v.page && /viewer\.js\?v=\w{10}/.test(v.page) && /viewer\.css\?v=\w{10}/.test(v.page), true, 'run npm run viewer');
 });
 T('v8.6: a copy opened from a link cannot carry code or replace anything', () => {
   const x = '"><img src=x onerror=1>';
