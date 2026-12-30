@@ -22,14 +22,14 @@
 <p>The browser’s own storage holds your zines, the original photos in them, fonts you add, and settings such as panel sizes and the colours you used last. A copy of the app is kept there too, so that it opens offline.</p>
 <p>It stays until you delete a zine or clear the site data in your browser. Someone else who uses the same browser profile can open your zines.</p>
 <h2>When you make a share link</h2>
-<p>A link is made only when you choose <b>Share</b>, then <b>Get a link</b>. This is what is uploaded and kept in a database at Cloudflare:</p>
+<p>A link is made only when you choose <b>Share</b>, then <b>Get a link</b>. This is what is uploaded and stored at Cloudflare:</p>
 <ul>
 <li>A picture of each page, the name of the zine, its shape and number of pages, and the date.</li>
 <li>If you tick <b>Let people open a copy and edit it</b>: the layout, the text, and the photos on the pages. The photos are drawn again at a smaller size, which removes camera details such as the place they were taken. Their file names, photos you have not placed on a page, and fonts you added are left out.</li>
-<li>A code made from your IP address, used to limit how many links one connection can make in a day. It is mixed with a random value that is deleted the next time someone makes a link on a later day. The code is deleted with the link.</li>
+<li>A code made from your IP address, used to limit how many links one connection can make in a day. It is mixed with a random value. Both are deleted on a later day, the next time someone makes or opens a link.</li>
 </ul>
 <p>Anyone who has the link can open the zine, and can pass the link on or save what they see. The person who runs MakeZines can also open what is stored. Shared zines are not listed anywhere and search engines are asked not to index them.</p>
-<p>A link stops working after 90 days, or as soon as you delete it in the <b>Share</b> window. The upload is then deleted. Cloudflare keeps recovery copies of the database for up to 30 more days. Only the browser that made a link can delete it, so if you clear your site data, email us the link and we will remove it.</p>
+<p>What you upload is kept until you delete the link in the <b>Share</b> window, or we remove it. The link stops working at once and the pictures and the copy are deleted. Cloudflare keeps recovery copies of the database, which holds the name of the zine but no pictures, for up to 30 more days. Only the browser that made a link can delete it, so if you clear your site data, email us the link and we will remove it.</p>
 <h2>What other companies receive</h2>
 <p>To load a web page or a font, your browser has to contact a server. That server sees your IP address, the time, and the kind of browser and device you use. These are the ones MakeZines contacts:</p>
 <table><thead><tr><th>Company</th><th>What for</th></tr></thead><tbody>
