@@ -1,5 +1,9 @@
 # Changelog
 
+## v8.7.1
+
+- Report on a shared zine shows the email address and the link, each with a Copy button. It used to open the device's email program straight away.
+
 ## v8.7.0
 
 - Share links have no end date. They work until you delete them.
