@@ -1,5 +1,11 @@
 # Changelog
 
+## v8.7.0
+
+- Share links have no end date. They work until you delete them.
+- Shared zines are stored as files in Cloudflare R2, so there is room for many more.
+- The code made from an IP address, used for the daily limit, is no longer kept as long as the link.
+
 ## v8.6.0
 
 - Share a zine as a link. In Flip, Share uploads pictures of the pages and gives you an address like makezines.com/z/abc123 that opens the flipbook on any device.

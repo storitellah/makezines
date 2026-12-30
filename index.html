@@ -1931,7 +1931,7 @@ html.lay-full .modal.styleM{position:fixed;left:calc(var(--styL,300px) + 12px);t
         <div class="brandRow">
           <span class="mark">Make<span>Zines</span></span>
           <a class="byline" href="https://storitellah.com" target="_blank" rel="noopener">by Storitellah</a>
-          <span class="ver" id="verBadge">v8.6.0</span>
+          <span class="ver" id="verBadge">v8.7.0</span>
         </div>
       </div>
     </div>
@@ -2439,7 +2439,7 @@ html.lay-full .modal.styleM{position:fixed;left:calc(var(--styL,300px) + 12px);t
   <div id="shBusy" role="status" hidden><span></span><progress max="1" value="0"></progress></div>
   <div class="btns"><button type="button" class="btn" id="shFile" title="One web page file that opens in any browser, without internet">Send as a file</button><button type="button" class="btn primary" id="shGo">Get a link</button></div>
   <div id="shList" aria-live="polite"></div>
-  <p class="shNote" id="shFoot">A link works for 90 days, or until you delete it here.<br><a href="terms.html" target="_blank" rel="noopener">Terms</a> <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+  <p class="shNote" id="shFoot">A link works until you delete it. Only this browser can delete it.<br><a href="terms.html" target="_blank" rel="noopener">Terms</a> <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
 </div></div>
 <div class="modalBk" id="aboutBk"><div class="modal aboutM mat" role="dialog" aria-modal="true" aria-label="About MakeZines">
   <div class="abZine">
@@ -2614,7 +2614,7 @@ const FORMATS = {
   'book-3x2'   :{group:'Photobooks', name:'Photobook, 3:2 landscape (12 × 8 in)', w:12, h:8},
   'book-2x3'   :{group:'Photobooks', name:'Photobook, 2:3 portrait (8 × 12 in)',  w:8, h:12},
 };
-const APP_VER='8.6.0', FEEDBACK_EMAIL='hello@makezines.com';
+const APP_VER='8.7.0', FEEDBACK_EMAIL='hello@makezines.com';
 const GRID=0.125, MM=1/25.4;
 const FONTS = ['Inter','Manrope','Roboto','Open Sans','Lato','Montserrat','Poppins','Raleway','Work Sans','DM Sans','Nunito',
   'Rubik','Karla','Source Sans 3','Space Grotesk','Archivo','Archivo Black','IBM Plex Sans','Oswald','Bebas Neue','Anton',
@@ -7476,7 +7476,7 @@ $("v").onclick=function(){one=!one;k.set("single",one)};$("p").onclick=k.prev;$(
    re-drawn photos, so no camera details or unused photos go with it. */
 const LINKS=/^https?:$/.test(location.protocol)&&!window.Capacitor, LINK_COPY=1000;
 let shJob=null, shFrom=null;
-const myLinks=()=>{ try{ const a=JSON.parse(store.get('mz_links')||'[]'); return Array.isArray(a)?a.filter(l=>l&&/^\w{8,20}$/.test(l.id)&&l.until>Date.now()):[]; }catch(e){ return []; } };
+const myLinks=()=>{ try{ const a=JSON.parse(store.get('mz_links')||'[]'); return Array.isArray(a)?a.filter(l=>l&&/^\w{8,20}$/.test(l.id)&&!(l.until<Date.now())):[]; }catch(e){ return []; } };
 const linkUrl=id=>location.origin+'/z/'+id;
 const SH_ERR={big:'This zine is too large for a link. Send it as a file.',busy:'No more links can be made from this connection today. Try again tomorrow, or send it as a file.',full:'There is no room for new links right now. Send it as a file.'};
 async function shApi(path,opt,tries){
@@ -7484,7 +7484,6 @@ async function shApi(path,opt,tries){
     if(r&&r.ok)return r;
     if(r){ const c=(await r.json().catch(()=>({}))).error; e=new Error(SH_ERR[c]||'Links are not working right now. Try again later, or send it as a file.'); e.code=c; }
     if(!(tries-->0)||e.code&&e.code!=='off')throw e; await new Promise(k=>setTimeout(k,900)); } }
-const b64=async b=>(await blobToDataURL(b)).replace(/^[^,]*,/,'');
 /* what goes into an editable copy */
 async function buildCopy(st,tick){
   const p=JSON.parse(JSON.stringify(st)), used=new Set(p.pages.flatMap(g=>g.elements.map(e=>e.asset).filter(Boolean))), data={}; let i=0;
@@ -7494,20 +7493,20 @@ async function buildCopy(st,tick){
     p.assets[id]={name:'Photo '+(++i),w:c.width,h:c.height,graphic:!!a.graphic}; data[id]={full:await blobToDataURL(b),preview:null}; c.width=c.height=1; tick(i/used.size); }
   delete p.reference; delete p.manifest;
   const z=new Blob([JSON.stringify(Object.assign(p,{ver:4,assetData:data}))]).stream().pipeThrough(new CompressionStream('gzip'));
-  return b64(await new Response(z).blob()); }
+  return new Response(z).blob(); }
 async function makeLink(withCopy){
   const st=state, f=fmt(), n=st.pages.length, job=shJob=new AbortController(), sig=job.signal, parts=[]; let made=null;
   const say=(t,v)=>{ if(sig.aborted||state!==st)throw Object.assign(new Error('stopped'),{name:'AbortError'}); $('shBusy').firstElementChild.textContent=t; $('shBusy').lastElementChild.value=v; };
   try{ say('Drawing the pages\u2026',0); await ensureFonts(); const dpi=(n>40?1000:1250)/Math.max(f.w,f.h);
-    for(let i=0;i<n;i++){ const c=await renderPageCanvas(i,{bleed:false,dpi}); parts.push([i,await b64(await canvasToJpeg(c,.8))]); c.width=c.height=1; say('Drawing the pages\u2026',(i+1)/n*.4); }
-    let copy=0; if(withCopy){ const s=await buildCopy(st,v=>say('Packing the photos\u2026',.4+v*.1)); for(let at=0;at<s.length;at+=9e5)parts.push([LINK_COPY+copy++,s.slice(at,at+9e5)]); }
-    const bytes=parts.reduce((a,p)=>a+p[1].length,0); if(bytes>16e6||n>120||copy>24)throw new Error(copy?'This zine is too large to share with a copy. Turn the copy off, or send it as a file.':SH_ERR.big);
+    for(let i=0;i<n;i++){ const c=await renderPageCanvas(i,{bleed:false,dpi}); parts.push([i,await canvasToJpeg(c,.8)]); c.width=c.height=1; say('Drawing the pages\u2026',(i+1)/n*.4); }
+    let copy=0; if(withCopy){ const s=await buildCopy(st,v=>say('Packing the photos\u2026',.4+v*.1)); for(let at=0;at<s.size;at+=1e6)parts.push([LINK_COPY+copy++,s.slice(at,at+1e6)]); }
+    const bytes=parts.reduce((a,p)=>a+p[1].size,0); if(bytes>12e6||n>120||copy>24)throw new Error(copy?'This zine is too large to share with a copy. Turn the copy off, or send it as a file.':SH_ERR.big);
     say('Uploading\u2026',.5);
     made=await (await shApi('',{method:'POST',signal:sig,body:JSON.stringify({title:st.meta.name||'Untitled project',pages:n,ar:f.w/f.h,staple:!f.imposition&&f.group==='Zines',copy,bytes})})).json();
-    let next=0, sent=0; const lane=async()=>{ while(next<parts.length){ const [k,body]=parts[next++]; await shApi(`/${made.id}/${k}`,{method:'PUT',signal:sig,headers:{'X-Key':made.key},body},3); say('Uploading\u2026',.5+(sent+=body.length)/bytes*.5); } };
+    let next=0, sent=0; const lane=async()=>{ while(next<parts.length){ const [k,body]=parts[next++]; await shApi(`/${made.id}/${k}`,{method:'PUT',signal:sig,headers:{'X-Key':made.key},body},3); say('Uploading\u2026',.5+(sent+=body.size)/bytes*.5); } };
     await Promise.all([lane(),lane(),lane()]);
     await shApi(`/${made.id}/done`,{method:'POST',signal:sig,headers:{'X-Key':made.key}},3);
-    const l={id:made.id,key:made.key,until:made.until,zine:st.id,name:st.meta.name||'Untitled project',copy:!!copy};
+    const l={id:made.id,key:made.key,made:Date.now(),zine:st.id,name:st.meta.name||'Untitled project',copy:!!copy};
     if(!store.set('mz_links',JSON.stringify([l,...myLinks()])))throw new Error('This browser could not remember the link, so it was not made.');
     return l;
   }catch(e){ job.abort(); if(made)fetch('/api/share/'+made.id,{method:'DELETE',headers:{'X-Key':made.key}}).catch(()=>{}); throw e; }
@@ -7517,7 +7516,7 @@ function renderShare(fresh){
   const box=$('shList'), all=busy?[]:myLinks().sort((a,b)=>(b.zine===state.id)-(a.zine===state.id)); box.textContent='';
   all.forEach(l=>{ const d=document.createElement('div'), url=linkUrl(l.id); d.className='shL'+(l===all[0]&&fresh?' new':''); d.dataset.id=l.id;
     d.innerHTML=`<div><b></b><span></span></div><input type="text" readonly aria-label="Link"><button type="button" class="btn g" data-a="copy">Copy</button><button type="button" class="btn g" data-a="send">Send</button><a class="btn g" target="_blank" rel="noopener">Open</a><button type="button" class="btn g ghost" data-a="del">Delete</button>`;
-    d.querySelector('b').textContent=l.name; d.querySelector('span').textContent='until '+new Date(l.until).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'})+(l.copy?', with a copy':''); d.querySelector('input').value=url; d.querySelector('a').href=url;
+    d.querySelector('b').textContent=l.name; d.querySelector('span').textContent=(l.until?'until ':'made ')+new Date(l.until||l.made).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'})+(l.copy?', with a copy':''); d.querySelector('input').value=url; d.querySelector('a').href=url;
     d.querySelector('input').onfocus=e=>e.target.select(); if(!navigator.share)d.querySelector('[data-a=send]').hidden=true;
     d.onclick=ev=>{ const a=ev.target.dataset&&ev.target.dataset.a; if(a==='copy')copyLink(d); else if(a==='send')navigator.share({title:l.name,url}).catch(()=>{}); else if(a==='del')dropLink(l); }; box.appendChild(d); }); }
 async function copyLink(d){ const i=d.querySelector('input'); let ok=false; try{ await navigator.clipboard.writeText(i.value); ok=true; }catch(e){ i.focus(); i.select(); try{ ok=document.execCommand('copy'); }catch(x){} } toast(ok?'Link copied.':'Press and hold the link to copy it.',ok?'ok':''); }
@@ -7558,8 +7557,8 @@ function cleanShared(p){
 async function openCopy(id){
   try{ const z=await (await shApi('/'+id,{},2)).json(); if(!z.copy)throw new Error('The maker of this zine did not share a copy.');
     if(!await ask({title:`Open a copy of \u201C${z.title}\u201D?`,body:'It is added to your zines as a new one. Changes you make are not sent to the person who shared it.',buttons:[['Cancel',null],['Open a copy','ok','primary']]}))return;
-    toast('Opening the copy\u2026'); let s=''; for(let i=0;i<z.copy;i++)s+=await (await shApi(`/${id}/${LINK_COPY+i}`,{},2)).text();
-    const rd=dataURLtoBlob('data:application/gzip;base64,'+s).stream().pipeThrough(new DecompressionStream('gzip')).getReader(), got=[]; let size=0;
+    toast('Opening the copy\u2026'); const s=[]; for(let i=0;i<z.copy;i++)s.push(await (await shApi(`/${id}/${LINK_COPY+i}`,{},2)).blob());
+    const rd=new Blob(s).stream().pipeThrough(new DecompressionStream('gzip')).getReader(), got=[]; let size=0;
     for(;;){ const {done,value}=await rd.read(); if(done)break; if((size+=value.length)>80e6)throw new Error('The copy is too large.'); got.push(value); }
     const p=cleanShared(JSON.parse(await new Blob(got).text())); if(!p)throw new Error('The copy could not be read.');
     await restoreFiles([new File([JSON.stringify(p)],'copy.bak')]);
