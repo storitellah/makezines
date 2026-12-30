@@ -38,6 +38,20 @@ const click = elm => elm.dispatchEvent(new window.MouseEvent('click', { bubbles:
 const ptr = (target, type, opts) => target.dispatchEvent(new window.MouseEvent(type, Object.assign({ bubbles: true, cancelable: true }, opts)));
 const PXDATA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
 
+T('v8.6: viewer.js is up to date with the flipbook in index.html', () => {
+  eq(fs.readFileSync(path.join(__dirname, '..', 'viewer.js'), 'utf8') === require('../tools/build-viewer.js'), true, 'run npm run viewer');
+});
+T('v8.6: a copy opened from a link cannot carry code or replace anything', () => {
+  const x = '"><img src=x onerror=1>';
+  const p = window.eval('cleanShared')({ app: 'MakeZines', format: 'a5', id: 'mine', meta: { name: "Mum's" }, settings: { a: x }, style: { ink: x, paper: '#ffffff' }, cover: x, fonts: [1],
+    pages: [{ bg: x, elements: [{ id: x, type: 'text', text: "it's <b>", color: x, font: 'DM Sans', x: 0, y: 0, w: 1, h: 1 }, { type: 'image', asset: 'a1', x: 0, y: 0, w: 1, h: 1 }] }, { elements: [] }],
+    assets: { a1: { name: 'n', thumb: x, w: 1, h: 1 }, a2: { name: 'n' } }, assetData: { a1: { full: PXDATA }, a2: { full: 'data:text/html;base64,PGI+' } } });
+  const [e, i] = p.pages[0].elements;
+  eq(e.text, "it's <b>"); eq(e.font, 'DM Sans'); eq(p.style.paper, '#ffffff'); eq(p.meta.name, "Mum's");
+  ok(e.color === undefined && p.style.ink === undefined && p.cover === undefined && p.fonts === undefined && p.settings.a === undefined && p.pages[0].bg === undefined, 'unsafe values go');
+  ok(p.id !== 'mine' && i.asset !== 'a1' && Object.keys(p.assets).length === 1 && p.assets[i.asset].thumb === undefined, 'new ids, pictures only');
+});
+
 /* ============ 1 · boot & model ============ */
 T('boots into a valid A4 mini-zine project — borderless by default', () => {
   ok(Z && Z.state, 'test API present');
