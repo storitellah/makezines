@@ -1,5 +1,5 @@
 /* MakeZines service worker: keeps the app working offline. Your photographs live in IndexedDB and are never touched by this worker. */
-const CACHE = 'makezines-8.7.2';
+const CACHE = 'makezines-8.8.0';
 const ASSETS = ['./', './manifest.webmanifest',
   './favicon.ico', './favicon.svg', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './install.js',
   ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => `./demo/${n}.jpg`)];

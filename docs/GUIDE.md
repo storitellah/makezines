@@ -158,6 +158,14 @@ Backups from ZineIt, the earlier name of this app, still open, and so do `.makez
 
 `viewer.js` is generated from `createFlipbook` in `index.html`. Run `npm run viewer` after changing it, or after changing `viewer.css`.
 
+### Reports
+
+**Report** on a shared zine posts to `/api/report`, which emails hello@makezines.com through [Resend](https://resend.com). It needs a `RESEND_KEY` secret on the Pages project: a Resend key with sending access to makezines.com. Without it, the form asks people to write an email.
+
+Each report is stored in the `reports` table until its email is sent. If sending fails it is tried again, at most every ten minutes, when somebody opens a shared zine. The limits are 5 a day from one connection and 60 a day in all. `MAIL_URL` points the function at a stand-in for Resend when testing.
+
+### Removing a shared zine
+
 Links have no end date. To remove a shared zine someone has reported, open the database in the Cloudflare dashboard, go to **Console** and run this with the last part of the link:
 
 ```sql

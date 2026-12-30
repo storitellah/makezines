@@ -9,20 +9,20 @@
 export const COPY = 1000;
 const MAX = { share: 12e6, part: 1.2e6, pages: 120, copy: 24, tries: 6, ipCount: 10, ipBytes: 36e6, dayCount: 100, dayBytes: 3e8, total: 9e9 };   // R2 is free up to 10 GB
 
-const json = (o, status = 200) => Response.json(o, { status, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff' } });
-const no = (error, status) => json({ error }, status);
+export const json = (o, status = 200) => Response.json(o, { status, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff' } });
+export const no = (error, status) => json({ error }, status);
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 const hash = async s => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
 const ABC = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';        // no 0 O 1 l I
 function code(n) { let s = ''; while (s.length < n) for (const b of crypto.getRandomValues(new Uint8Array(n))) if (b < 224 && s.length < n) s += ABC[b % 56]; return s; }
 
 /* The address is only used to count links per day. It is stored mixed with a random value that is deleted the next day. */
-async function visitor(db, request, day) {
+export async function visitor(db, request, day) {
   let ip = request.headers.get('CF-Connecting-IP') || 'local'; if (ip.includes(':')) ip = ip.split(':').slice(0, 4).join(':');
   await db.batch([db.prepare('DELETE FROM salts WHERE day<>?').bind(day), db.prepare('INSERT OR IGNORE INTO salts VALUES(?,?)').bind(day, code(24))]);
   return (await hash(await db.prepare('SELECT v FROM salts WHERE day=?').bind(day).first('v') + ip)).slice(0, 24);
 }
-const today = now => new Date(now).toISOString().slice(0, 10);
+export const today = now => new Date(now).toISOString().slice(0, 10);
 /* Files go first and the row last, so a failure half way is picked up by the next purge. */
 async function wipe(env, id) {
   const { results } = await env.DB.prepare('SELECT n FROM parts WHERE id=?').bind(id).all();

@@ -7,19 +7,22 @@
 <meta name="robots" content="noindex">
 <title>MakeZines</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/viewer.css?v=5336f2846b">
+<link rel="stylesheet" href="/viewer.css?v=7634b9c53b">
 </head>
 <body>
 <header><b id="t"></b><a id="copy" hidden>Open a copy</a><a class="mk" href="/">Make your own</a></header>
 <main id="m"><p id="s" role="status">Opening the zine…</p></main>
 <footer><button id="p" type="button" disabled>Back</button><span id="n" aria-live="polite"></span><button id="x" type="button" disabled>Next</button><button id="v" type="button" hidden></button><button id="r" type="button" hidden>Report</button></footer>
 <dialog id="rd" aria-labelledby="rt">
+<form id="rf" novalidate>
 <h1 id="rt">Report this zine</h1>
-<p>Send this link to the email address below and say what is wrong with the zine.</p>
-<label for="re">Email</label><div><input id="re" type="text" readonly value="hello@makezines.com"><button type="button">Copy</button></div>
-<label for="rl">Link</label><div><input id="rl" type="text" readonly><button type="button">Copy</button></div>
-<p class="end"><a id="ra">Open email app</a><button id="rc" type="button">Close</button></p>
+<label for="rx">What is wrong with it?</label><textarea id="rx" rows="5" maxlength="2000" aria-describedby="rm"></textarea>
+<label for="re">Your email, if you want an answer</label><input id="re" type="email" maxlength="200" autocomplete="email" inputmode="email" aria-describedby="rm">
+<p id="rm" role="status"></p>
+<p class="end"><button id="rc" type="button">Cancel</button><button id="rs" type="submit">Send report</button></p>
+</form>
+<div id="rk" hidden><h1 tabindex="-1">Report sent</h1><p>Thank you. We will look at this zine.</p><p class="end"><button id="ro" type="button">Close</button></p></div>
 </dialog>
-<script src="/viewer.js?v=d1ee2cf94e"></script>
+<script src="/viewer.js?v=b13448d246"></script>
 </body>
 </html>
