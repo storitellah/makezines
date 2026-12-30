@@ -1,5 +1,17 @@
 # Changelog
 
+## v8.5.0 (2026-12-30)
+### Added
+- **Fonts and colours** opens its own panel. Pick the fonts for titles, text and captions, change four colours, or choose one of 29 ready-made sets. It used to open the template gallery.
+- [Questions and answers](https://makezines.com/faq), [privacy](https://makezines.com/privacy) and [terms](https://makezines.com/terms) pages, linked from About and support and from the Zines screen. They open offline too.
+- About and support is in the top bar.
+- Links such as `makezines.com/#start=mixtape` open a ready-made zine in the template gallery.
+
+### Changed
+- The Make page fits its window on laptops, desktop screens and tablets on their side. The side panels run the full height, photos shrink to fit, and long lists have arrows to turn to the next part.
+- Settings for a photo, text or shape are split into tabs, such as Photo, Look and Position. Layouts are split into One page and Two pages, and Export into Save a file and Check first.
+- The README is mostly pictures now, with zines that turn their pages. The longer text moved to the [guide](docs/GUIDE.md).
+
 ## v8.4.0 (2026-12-30)
 ### Added
 - 1,888 Google Fonts. The font list shows each name in its own typeface and can be searched or narrowed to sans, serif, display, handwriting or mono.
