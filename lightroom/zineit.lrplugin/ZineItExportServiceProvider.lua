@@ -117,7 +117,7 @@ function exportServiceProvider.sectionsForTopOfDialog(f, propertyTable)
         f:checkbox { value = bind 'openAfter', title = 'Open ZineIt when the project is ready' },
       },
       f:static_text {
-        title = 'In ZineIt choose “Restore from .bak” and pick the file this creates.\nYour photos travel inside it — nothing is uploaded anywhere.',
+        title = 'In MakeZines choose File > Restore a backup and pick the file this creates.\nYour photos are inside it.',
         text_color = import 'LrColor'(0.5, 0.5, 0.5), height_in_lines = 2,
       },
     },
@@ -270,7 +270,7 @@ function exportServiceProvider.processRenderedPhotos(functionContext, exportCont
 
   if props.openAfter then
     local action = LrDialogs.confirm('Your ZineIt project is ready',
-      summary .. '\n\nZineIt will open in your browser. Choose “Restore from .bak” and pick:\n' ..
+      summary .. '\n\nMakeZines will open in your browser. Choose File > Restore a backup and pick:\n' ..
       LrPathUtils.leafName(bakPath),
       'Open ZineIt', 'Just show the file')
     if action == 'ok' then

@@ -57,6 +57,7 @@
       "action": "./",
       "accept": {
         "application/x-makezines": [
+          ".bak",
           ".makezines",
           ".zineit"
         ]
