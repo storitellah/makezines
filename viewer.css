@@ -17,12 +17,13 @@ dialog{margin:auto;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 
 dialog::backdrop{background:rgba(6,30,22,.6)}
 dialog h1{font-size:20px;line-height:1.25;font-weight:600;margin-bottom:8px}
 dialog label{display:block;font-size:13px;margin:16px 0 4px}
-dialog div{display:flex;gap:8px}
-dialog input{flex:1;min-width:0;font:inherit;font-size:16px;color:inherit;background:#fff;border:1px solid #8a9a93;border-radius:6px;min-height:44px;padding:0 12px}
+dialog input,dialog textarea{display:block;width:100%;font:inherit;font-size:16px;color:inherit;background:#fff;border:1px solid #8a9a93;border-radius:6px;min-height:44px;padding:0 12px}
+dialog textarea{padding:10px 12px;resize:vertical;line-height:1.4}
 dialog button{background:#0f6b4f;color:#fff}
-dialog div button{background:#e9eeec;color:#14211c;min-width:92px}
-dialog a{color:#0f6b4f}
-dialog .end{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+#rc{background:#e9eeec;color:#14211c}
+#rm{color:#a3271c;font-size:14px;margin-top:12px}#rm:empty{display:none}
+#rk h1{outline:none}
+dialog .end{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 dialog :focus-visible{outline-color:#1f5fd6}
 @media(max-width:520px){header{gap:12px;font-size:14px}footer{gap:6px;padding-inline:8px}button{min-width:62px;padding:0 9px}#n{min-width:66px;font-size:13px}}
 @media(max-width:380px){footer{gap:2px;padding-inline:4px}button{min-width:48px;padding:0 7px}#n{min-width:52px;font-size:12px}#r{padding:0 4px}}

@@ -1,5 +1,9 @@
 # Changelog
 
+## v8.8.0
+
+- Report on a shared zine is a form. It sends the message and the link to hello@makezines.com, with no email program involved.
+
 ## v8.7.2
 
 - Report on a shared zine works for people who had opened a shared zine before 8.7.1. Their browser was still using the old script.
