@@ -1,4 +1,4 @@
-MakeZines v8.7.1 test run — 2026-12-30T11:07:01.726Z
+MakeZines v8.7.2 test run — 2026-12-30T11:44:38.751Z
 PASS  v8.6: viewer.js is up to date with the flipbook in index.html
 PASS  v8.6: a copy opened from a link cannot carry code or replace anything
 PASS  boots into a valid A4 mini-zine project — borderless by default
