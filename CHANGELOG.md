@@ -1,5 +1,12 @@
 # Changelog
 
+## v8.6.0
+
+- Share a zine as a link. In Flip, Share uploads pictures of the pages and gives you an address like makezines.com/z/abc123 that opens the flipbook on any device.
+- Links can carry an editable copy. The photos in it are drawn again smaller, without camera details, file names or unused photos.
+- Links stop after 90 days and can be deleted from the Share window. A preview of the cover shows in messages.
+- Privacy, terms and FAQ explain what is uploaded.
+
 ## v8.5.0 (2026-12-30)
 ### Added
 - **Fonts and colours** opens its own panel. Pick the fonts for titles, text and captions, change four colours, or choose one of 29 ready-made sets. It used to open the template gallery.

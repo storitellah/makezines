@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>MakeZines by Storitellah</title>
-<meta name="description" content="Lay out a zine in your browser, flip through it like a real book, then print and fold it at home. Free, with no account. Your photos stay on your device.">
+<meta name="description" content="Lay out a zine in your browser, flip through it like a real book, then print and fold it at home. Free, with no account. Your photos stay on your device unless you share a link.">
 <link rel="canonical" href="https://makezines.com/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://makezines.com/"><meta property="og:title" content="MakeZines by Storitellah">
 <meta property="og:description" content="Lay out a zine, flip through it like a real book, then print and fold it at home.">
@@ -1910,6 +1910,15 @@ html.lay-full .modal.styleM{position:fixed;left:calc(var(--styL,300px) + 12px);t
 @media (max-width:1440px){html.lay-full #saveStateTxt{display:none}}
 @media (max-height:780px){html.lay-full.touch .sec[data-in=layouts]>h3{display:none}html.lay-full.touch #rbody>.sec.show{padding-block:9px;gap:8px}html.lay-full .lyt:not(.both) .lytPage{height:48px!important;width:auto!important}html.lay-full .lyt{padding:3px 2px}}
 </style>
+<style id="mz-share">
+.shareM{width:min(520px,94vw);gap:16px}.shareM p{font-size:14px;line-height:1.55}.shareM .styH{padding:0}
+#shNew{display:flex;flex-direction:column;gap:10px}.shareM .toggle{font-size:14px;min-height:32px}.shareM p.shNote{font-size:12.5px;color:var(--muted)}.shareM .shNote a{margin-right:8px;color:inherit}
+#shBusy{display:flex;flex-direction:column;gap:8px;font-size:14px}#shBusy progress{width:100%;accent-color:var(--accent)}#shNew[hidden],#shBusy[hidden],.shareM [hidden]{display:none!important}
+#shList:empty{display:none}#shList{display:flex;flex-direction:column;gap:18px;max-height:38vh;overflow-y:auto}
+.shL{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.shL>div{flex:1 0 100%;display:flex;gap:8px;align-items:baseline;min-width:0;font-size:13px}.shL b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shL span{color:var(--muted);white-space:nowrap;font-size:12.5px}
+.shL input{flex:1 1 180px;min-width:0;font-size:13px}.shL a.btn{text-decoration:none}
+@media(max-width:760px){.shL input{flex:1 0 100%;font-size:16px;min-height:44px}.shL .btn{flex:1;min-height:44px}}
+</style>
 </head>
 <body>
 <noscript><div style="position:fixed;inset:0;background:#141619;color:#dde1e7;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:sans-serif;line-height:1.7;z-index:9999">MakeZines needs JavaScript to run.<br>Turn it on and reload this page. Your zines stay on your device.</div></noscript>
@@ -1922,7 +1931,7 @@ html.lay-full .modal.styleM{position:fixed;left:calc(var(--styL,300px) + 12px);t
         <div class="brandRow">
           <span class="mark">Make<span>Zines</span></span>
           <a class="byline" href="https://storitellah.com" target="_blank" rel="noopener">by Storitellah</a>
-          <span class="ver" id="verBadge">v8.5.0</span>
+          <span class="ver" id="verBadge">v8.6.0</span>
         </div>
       </div>
     </div>
@@ -2284,7 +2293,7 @@ html.lay-full .modal.styleM{position:fixed;left:calc(var(--styL,300px) + 12px);t
         <span id="simName" hidden></span>
         <button type="button" class="btn phOnly" id="simLookBtn" data-ic="drop">Paper</button>
         <button type="button" class="btn ghost" id="simEdit" data-ic="layout"><span class="lg">Edit this page</span><span class="sm" hidden>Edit</span></button>
-        <button type="button" class="btn" id="simShare" title="One web page file that opens on any phone or computer" data-ic="export"><span class="lg">Send flipbook</span><span class="sm" hidden>Send</span></button>
+        <button type="button" class="btn" id="simShare" title="Send this zine as a link or a file" data-ic="export"><span class="lg">Share</span><span class="sm" hidden>Share</span></button>
         <button type="button" class="btn primary" data-go="print" data-ic="print"><span class="lg">Print this zine</span><span class="sm" hidden>Print</span></button>
       </div>
     </div>
@@ -2373,7 +2382,7 @@ html.lay-full .modal.styleM{position:fixed;left:calc(var(--styL,300px) + 12px);t
       <span class="mark">Make<span>Zines</span></span>
       <div class="hActs"><button type="button" class="btn install-app" data-install-app data-ic="download">Install app</button><button type="button" class="btn primary phOnly" id="homeNewBtn" data-ic="plus">New zine</button><button type="button" class="btn" id="homeOpen">Restore a backup</button><button type="button" class="btn" id="homeBackup">Back up all</button><button type="button" class="btn ico" id="homeClose" aria-label="Back to the editor" title="Back to the editor" data-ic="x"></button></div>
     </div>
-    <div id="homeWelcome" class="mat"><div><h1><span>Eight pages,</span> <span>one sheet,</span> <span>one cut</span></h1><p>Lay out your photos and words, flip through the finished zine, then print and fold it. Everything stays on your device.</p><div class="hGo"><button type="button" class="btn" id="heroStart">Start a zine</button><button type="button" class="btn line" id="heroTpl">See templates</button></div></div><div id="heroBook"></div></div>
+    <div id="homeWelcome" class="mat"><div><h1><span>Eight pages,</span> <span>one sheet,</span> <span>one cut</span></h1><p>Lay out your photos and words, flip through the finished zine, then print and fold it. Your zines stay on your device unless you share a link.</p><div class="hGo"><button type="button" class="btn" id="heroStart">Start a zine</button><button type="button" class="btn line" id="heroTpl">See templates</button></div></div><div id="heroBook"></div></div>
     <section id="homeMine">
       <div class="hHead"><h2>Your zines</h2><input type="search" id="homeFind" placeholder="Find a zine" aria-label="Find a zine"></div>
       <div id="homeGrid"></div>
@@ -2420,12 +2429,24 @@ html.lay-full .modal.styleM{position:fixed;left:calc(var(--styL,300px) + 12px);t
   <div class="styS"><b>Ready-made sets</b><span id="styName"></span></div>
   <div class="styT" id="stySets" role="group" aria-label="Ready-made sets"></div>
 </div></div>
+<div class="modalBk" id="shareBk"><div class="modal shareM" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="styH"><h2 id="shT">Share this zine</h2><button type="button" class="btn ico ghost" id="shClose" data-ic="x" aria-label="Close" title="Close"></button></div>
+  <div id="shNew">
+    <p>A link opens the flipbook on any phone or computer. To make one, pictures of your pages are uploaded to makezines.com. Anyone who has the link can see them.</p>
+    <label class="toggle"><input type="checkbox" id="shCopy">Let people open a copy and edit it</label>
+    <p class="shNote" id="shCopyNote" hidden>This also uploads the text and the photos on your pages, made smaller. Fonts you added yourself are left out.</p>
+  </div>
+  <div id="shBusy" role="status" hidden><span></span><progress max="1" value="0"></progress></div>
+  <div class="btns"><button type="button" class="btn" id="shFile" title="One web page file that opens in any browser, without internet">Send as a file</button><button type="button" class="btn primary" id="shGo">Get a link</button></div>
+  <div id="shList" aria-live="polite"></div>
+  <p class="shNote" id="shFoot">A link works for 90 days, or until you delete it here.<br><a href="terms.html" target="_blank" rel="noopener">Terms</a> <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+</div></div>
 <div class="modalBk" id="aboutBk"><div class="modal aboutM mat" role="dialog" aria-modal="true" aria-label="About MakeZines">
   <div class="abZine">
     <section class="abL">
       <h2>Made by Brian Otieno</h2>
       <p><a href="https://www.storitellah.com/about" target="_blank" rel="noopener">Brian</a> is a documentary photographer and photojournalist in Nairobi. Brian grew up in Kibera and has photographed daily life there since 2013 for <a href="https://kiberastories.com/" target="_blank" rel="noopener">KiberaStories</a>.</p>
-      <p>MakeZines is free and has no accounts. Your photos and zines stay on your device.</p>
+      <p>MakeZines is free and has no accounts. Your photos and zines stay on your device unless you share a link.</p>
       <p class="abBug">Found a bug? Email <a id="feedbackLink" href="mailto:hello@makezines.com">hello@makezines.com</a></p>
       <p class="abLinks"><a href="faq.html" target="_blank" rel="noopener">FAQ</a><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Terms</a></p>
       <span class="abNo" id="aboutVer"></span>
@@ -2593,7 +2614,7 @@ const FORMATS = {
   'book-3x2'   :{group:'Photobooks', name:'Photobook, 3:2 landscape (12 × 8 in)', w:12, h:8},
   'book-2x3'   :{group:'Photobooks', name:'Photobook, 2:3 portrait (8 × 12 in)',  w:8, h:12},
 };
-const APP_VER='8.5.0', FEEDBACK_EMAIL='hello@makezines.com';
+const APP_VER='8.6.0', FEEDBACK_EMAIL='hello@makezines.com';
 const GRID=0.125, MM=1/25.4;
 const FONTS = ['Inter','Manrope','Roboto','Open Sans','Lato','Montserrat','Poppins','Raleway','Work Sans','DM Sans','Nunito',
   'Rubik','Karla','Source Sans 3','Space Grotesk','Archivo','Archivo Black','IBM Plex Sans','Oswald','Bebas Neue','Anton',
@@ -6077,7 +6098,7 @@ function initSimulator(){
   $('simMono').checked=sim.prefs.mono; $('simMono').addEventListener('change',ev=>{ sim.prefs.mono=ev.target.checked; sim.book.set('mono',sim.prefs.mono); saveSimPrefs(); });
   [['simOne',true],['simTwo',false]].forEach(([id,one])=>$(id).addEventListener('click',()=>{ autoplay(false); sim.prefs.single=one; sim.book.set('single',one); saveSimPrefs(); }));
   $('simEdit').addEventListener('click',()=>editPage(sim.book.info().pages[0]));
-  $('simShare').addEventListener('click',async ev=>{ const b=ev.currentTarget; b.disabled=true; try{ await exportFlipbook({share:true}); }catch(e){ toast('The flipbook could not be made: '+escapeHtml(e&&e.message||String(e)),'err'); } b.disabled=false; });
+  initShare();
 }
 
 /* ================= THE PRESS: LAYING PAGES ON PAPER =================
@@ -7449,6 +7470,101 @@ var one=false,k=createFlipbook($("m"),{pages:P,ar:${ar.toFixed(5)},staple:${stap
 $("v").onclick=function(){one=!one;k.set("single",one)};$("p").onclick=k.prev;$("x").onclick=k.next;onkeydown=function(e){if(e.key==="ArrowRight")k.next();if(e.key==="ArrowLeft")k.prev()}})();<\/script></body></html>`;
 }
 
+/* ================= SHARE LINKS =================
+   Making a link uploads pictures of the pages to /api/share (functions/ in the repo). The key that can delete
+   a link is kept only in this browser. An editable copy is optional: it holds the layout, the text and
+   re-drawn photos, so no camera details or unused photos go with it. */
+const LINKS=/^https?:$/.test(location.protocol)&&!window.Capacitor, LINK_COPY=1000;
+let shJob=null, shFrom=null;
+const myLinks=()=>{ try{ const a=JSON.parse(store.get('mz_links')||'[]'); return Array.isArray(a)?a.filter(l=>l&&/^\w{8,20}$/.test(l.id)&&l.until>Date.now()):[]; }catch(e){ return []; } };
+const linkUrl=id=>location.origin+'/z/'+id;
+const SH_ERR={big:'This zine is too large for a link. Send it as a file.',busy:'No more links can be made from this connection today. Try again tomorrow, or send it as a file.',full:'There is no room for new links right now. Send it as a file.'};
+async function shApi(path,opt,tries){
+  for(;;){ let r,e; try{ r=await fetch('/api/share'+path,opt); }catch(x){ if(x&&x.name==='AbortError')throw x; e=new Error('Check your connection and try again.'); }
+    if(r&&r.ok)return r;
+    if(r){ const c=(await r.json().catch(()=>({}))).error; e=new Error(SH_ERR[c]||'Links are not working right now. Try again later, or send it as a file.'); e.code=c; }
+    if(!(tries-->0)||e.code&&e.code!=='off')throw e; await new Promise(k=>setTimeout(k,900)); } }
+const b64=async b=>(await blobToDataURL(b)).replace(/^[^,]*,/,'');
+/* what goes into an editable copy */
+async function buildCopy(st,tick){
+  const p=JSON.parse(JSON.stringify(st)), used=new Set(p.pages.flatMap(g=>g.elements.map(e=>e.asset).filter(Boolean))), data={}; let i=0;
+  for(const id of Object.keys(p.assets)){ const a=p.assets[id]; if(!used.has(id)){ delete p.assets[id]; continue; }
+    const rec=await assetStore.get(id); if(!rec||!rec.full)throw new Error('A photo is missing. Use File, Relink photos, then try again.');
+    const bmp=await decodeToBitmap(rec.full), c=a.graphic?drawScaledTransparent(bmp,1600):drawScaled(bmp,1800), b=await canvasBlob(c,.84,a.graphic?'image/png':'image/jpeg');
+    p.assets[id]={name:'Photo '+(++i),w:c.width,h:c.height,graphic:!!a.graphic}; data[id]={full:await blobToDataURL(b),preview:null}; c.width=c.height=1; tick(i/used.size); }
+  delete p.reference; delete p.manifest;
+  const z=new Blob([JSON.stringify(Object.assign(p,{ver:4,assetData:data}))]).stream().pipeThrough(new CompressionStream('gzip'));
+  return b64(await new Response(z).blob()); }
+async function makeLink(withCopy){
+  const st=state, f=fmt(), n=st.pages.length, job=shJob=new AbortController(), sig=job.signal, parts=[]; let made=null;
+  const say=(t,v)=>{ if(sig.aborted||state!==st)throw Object.assign(new Error('stopped'),{name:'AbortError'}); $('shBusy').firstElementChild.textContent=t; $('shBusy').lastElementChild.value=v; };
+  try{ say('Drawing the pages\u2026',0); await ensureFonts(); const dpi=(n>40?1000:1250)/Math.max(f.w,f.h);
+    for(let i=0;i<n;i++){ const c=await renderPageCanvas(i,{bleed:false,dpi}); parts.push([i,await b64(await canvasToJpeg(c,.8))]); c.width=c.height=1; say('Drawing the pages\u2026',(i+1)/n*.4); }
+    let copy=0; if(withCopy){ const s=await buildCopy(st,v=>say('Packing the photos\u2026',.4+v*.1)); for(let at=0;at<s.length;at+=9e5)parts.push([LINK_COPY+copy++,s.slice(at,at+9e5)]); }
+    const bytes=parts.reduce((a,p)=>a+p[1].length,0); if(bytes>16e6||n>120||copy>24)throw new Error(copy?'This zine is too large to share with a copy. Turn the copy off, or send it as a file.':SH_ERR.big);
+    say('Uploading\u2026',.5);
+    made=await (await shApi('',{method:'POST',signal:sig,body:JSON.stringify({title:st.meta.name||'Untitled project',pages:n,ar:f.w/f.h,staple:!f.imposition&&f.group==='Zines',copy,bytes})})).json();
+    let next=0, sent=0; const lane=async()=>{ while(next<parts.length){ const [k,body]=parts[next++]; await shApi(`/${made.id}/${k}`,{method:'PUT',signal:sig,headers:{'X-Key':made.key},body},3); say('Uploading\u2026',.5+(sent+=body.length)/bytes*.5); } };
+    await Promise.all([lane(),lane(),lane()]);
+    await shApi(`/${made.id}/done`,{method:'POST',signal:sig,headers:{'X-Key':made.key}},3);
+    const l={id:made.id,key:made.key,until:made.until,zine:st.id,name:st.meta.name||'Untitled project',copy:!!copy};
+    if(!store.set('mz_links',JSON.stringify([l,...myLinks()])))throw new Error('This browser could not remember the link, so it was not made.');
+    return l;
+  }catch(e){ job.abort(); if(made)fetch('/api/share/'+made.id,{method:'DELETE',headers:{'X-Key':made.key}}).catch(()=>{}); throw e; }
+  finally{ if(shJob===job)shJob=null; } }
+function renderShare(fresh){
+  const busy=!!shJob; $('shBusy').hidden=!busy; $('shNew').hidden=busy||!LINKS; $('shFoot').hidden=!LINKS; $('shGo').hidden=!LINKS; $('shGo').disabled=busy; $('shFile').textContent=busy?'Cancel':'Send as a file';
+  const box=$('shList'), all=busy?[]:myLinks().sort((a,b)=>(b.zine===state.id)-(a.zine===state.id)); box.textContent='';
+  all.forEach(l=>{ const d=document.createElement('div'), url=linkUrl(l.id); d.className='shL'+(l===all[0]&&fresh?' new':''); d.dataset.id=l.id;
+    d.innerHTML=`<div><b></b><span></span></div><input type="text" readonly aria-label="Link"><button type="button" class="btn g" data-a="copy">Copy</button><button type="button" class="btn g" data-a="send">Send</button><a class="btn g" target="_blank" rel="noopener">Open</a><button type="button" class="btn g ghost" data-a="del">Delete</button>`;
+    d.querySelector('b').textContent=l.name; d.querySelector('span').textContent='until '+new Date(l.until).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'})+(l.copy?', with a copy':''); d.querySelector('input').value=url; d.querySelector('a').href=url;
+    d.querySelector('input').onfocus=e=>e.target.select(); if(!navigator.share)d.querySelector('[data-a=send]').hidden=true;
+    d.onclick=ev=>{ const a=ev.target.dataset&&ev.target.dataset.a; if(a==='copy')copyLink(d); else if(a==='send')navigator.share({title:l.name,url}).catch(()=>{}); else if(a==='del')dropLink(l); }; box.appendChild(d); }); }
+async function copyLink(d){ const i=d.querySelector('input'); let ok=false; try{ await navigator.clipboard.writeText(i.value); ok=true; }catch(e){ i.focus(); i.select(); try{ ok=document.execCommand('copy'); }catch(x){} } toast(ok?'Link copied.':'Press and hold the link to copy it.',ok?'ok':''); }
+async function dropLink(l){
+  if(!await ask({title:'Delete this link?',body:`\u201C${l.name}\u201D stops opening for everyone who has the link. The zine in this browser is not touched.`,buttons:[['Cancel',null],['Delete link','ok','danger']]}))return;
+  try{ await shApi('/'+l.id,{method:'DELETE',headers:{'X-Key':l.key}},2); }catch(e){ if(e.code!=='gone'){ toast('The link was not deleted. '+escapeHtml(e.message),'err'); return; } }
+  store.set('mz_links',JSON.stringify(myLinks().filter(x=>x.id!==l.id))); renderShare(); toast('Link deleted.','ok'); }
+function openShare(){ shFrom=document.activeElement; renderShare(); $('shareBk').classList.add('show'); (LINKS?$('shGo'):$('shFile')).focus({preventScroll:true}); }
+function closeShare(){ if(shJob)shJob.abort(); $('shareBk').classList.remove('show'); if(shFrom&&shFrom.isConnected)shFrom.focus({preventScroll:true}); }
+function initShare(){
+  $('simShare').addEventListener('click',openShare); $('shClose').addEventListener('click',closeShare);
+  $('shareBk').addEventListener('pointerdown',ev=>{ if(ev.target===$('shareBk')&&!shJob)closeShare(); });
+  window.addEventListener('keydown',ev=>{ if(!$('shareBk').classList.contains('show')||$('askBk').classList.contains('show'))return; if(ev.key==='Escape'){ ev.preventDefault(); ev.stopImmediatePropagation(); closeShare(); } else if(!ev.metaKey&&!ev.ctrlKey)ev.stopPropagation(); },true);
+  if(typeof CompressionStream==='undefined')$('shCopy').closest('label').hidden=true;
+  $('shCopy').addEventListener('change',ev=>{ $('shCopyNote').hidden=!ev.target.checked; });
+  $('shFile').addEventListener('click',async ev=>{ if(shJob){ shJob.abort(); return; } const b=ev.currentTarget; b.disabled=true; try{ await exportFlipbook({share:true}); }catch(e){ toast('The flipbook could not be made: '+escapeHtml(e&&e.message||String(e)),'err'); } b.disabled=false; });
+  $('shGo').addEventListener('click',async()=>{ if(shJob)return; const run=makeLink($('shCopy').checked); renderShare(); let l=null;
+    try{ l=await run; }catch(e){ if(!e||e.name!=='AbortError')toast('No link was made. '+escapeHtml(e&&e.message||String(e)),'err'); }
+    renderShare(!!l); if(l){ const b=$('shList').querySelector('[data-a=copy]'); if(b)b.focus({preventScroll:true}); } });
+}
+/* A copy from a link was written by a stranger, so only plain values get through: known picture types, simple words and
+   finite numbers. Names and text are free, because they are always escaped. Every id is replaced, so nothing here is overwritten. */
+function cleanShared(p){
+  const FREE=new Set(['text','name','label','title']), IMG=/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/, ids=new Map();
+  const walk=(v,k,d)=>{ if(d>12)return undefined;
+    if(v===null||typeof v==='boolean')return v; if(typeof v==='number')return Number.isFinite(v)?v:undefined;
+    if(typeof v==='string'){ if(v.startsWith('data:'))return IMG.test(v)?v:undefined; if(FREE.has(k))return v.slice(0,20000); return v.length<300&&/^[\w .,:#%()+\-\/]*$/.test(v)?v:undefined; }
+    if(Array.isArray(v))return v.slice(0,5000).map(x=>walk(x,k,d+1)).filter(x=>x!==undefined);
+    if(typeof v!=='object')return undefined; const o={}; for(const q of Object.keys(v)){ if(!/^[\w-]{1,64}$/.test(q)||/^(__proto__|constructor|prototype)$/.test(q))continue; const x=walk(v[q],q,d+1); if(x!==undefined)o[q]=x; } return o; };
+  const out=walk(p,'',0); if(!out||typeof out!=='object'||!Array.isArray(out.pages))return null;
+  ['fonts','cover','reference','manifest','backedUp'].forEach(k=>delete out[k]);
+  if(!out.meta||typeof out.meta!=='object')out.meta={}; if(!out.settings||typeof out.settings!=='object')out.settings={};
+  const old=out.assets&&typeof out.assets==='object'?out.assets:{}, data=out.assetData&&typeof out.assetData==='object'?out.assetData:{}; out.assets={}; out.assetData={};
+  for(const k of Object.keys(old)){ const a=old[k], d=data[k]; if(!a||typeof a!=='object'||!d||typeof d.full!=='string'||!d.full.startsWith('data:'))continue; const n=uid(); ids.set(k,n);
+    out.assets[n]={name:String(a.name||'Photo'),w:+a.w||1,h:+a.h||1,graphic:!!a.graphic}; out.assetData[n]={full:d.full,preview:null}; }
+  for(const g of out.pages){ if(!g||!Array.isArray(g.elements))return null; if(g.id)g.id=uid(); for(const e of g.elements){ if(!e||typeof e!=='object')return null; e.id=uid(); if(e.asset){ e.asset=ids.get(e.asset)||null; } } }
+  out.id=uid(); return out; }
+async function openCopy(id){
+  try{ const z=await (await shApi('/'+id,{},2)).json(); if(!z.copy)throw new Error('The maker of this zine did not share a copy.');
+    if(!await ask({title:`Open a copy of \u201C${z.title}\u201D?`,body:'It is added to your zines as a new one. Changes you make are not sent to the person who shared it.',buttons:[['Cancel',null],['Open a copy','ok','primary']]}))return;
+    toast('Opening the copy\u2026'); let s=''; for(let i=0;i<z.copy;i++)s+=await (await shApi(`/${id}/${LINK_COPY+i}`,{},2)).text();
+    const rd=dataURLtoBlob('data:application/gzip;base64,'+s).stream().pipeThrough(new DecompressionStream('gzip')).getReader(), got=[]; let size=0;
+    for(;;){ const {done,value}=await rd.read(); if(done)break; if((size+=value.length)>80e6)throw new Error('The copy is too large.'); got.push(value); }
+    const p=cleanShared(JSON.parse(await new Blob(got).text())); if(!p)throw new Error('The copy could not be read.');
+    await restoreFiles([new File([JSON.stringify(p)],'copy.bak')]);
+  }catch(e){ toast(e&&e.code==='gone'?'That link does not work any more.':'The copy could not be opened. '+escapeHtml(e&&e.message||String(e)),'err'); } }
+
 /* ================= EXPORT PANEL ================= */
 let exp={kind:null,paper:null,dpi:'300'};
 function expKinds(){ const k=[];
@@ -7463,9 +7579,11 @@ function renderExport(){
   let h='';
   if(K==='jpg')h+=`<label class="fld"><span>What</span><select id="expWhat"><option value="pages">Every page (JPG)</option><option value="spreads">Every double page (JPG)</option><option value="png">This page (PNG)</option><option value="pngt">This page, transparent (PNG)</option></select></label>`;
   if(['pages','spreads'].includes(K))h+=`<label class="fld"><span>Quality</span><select id="expDpi"><option value="300">Print, 300 DPI</option><option value="150">Smaller file, 150 DPI</option></select></label>`;
+  if(K==='flip'&&LINKS)h+=`<button type="button" class="btn g" id="expLink">Share as a link</button>`;
   if(K==='pages')h+=chk('expBleed',`Add ${bleedMm()===5?'5':bleedMm()===3?'3':'3.2'} mm bleed for a print shop`,exp.bleed)+chk('expMarks','Add crop marks',exp.marks);
   h+=chk('pnPrintChk','Page numbers',state.settings.pageNumsPrint);
   o.innerHTML=h;
+  if($('expLink'))$('expLink').onclick=openShare;
   if($('expDpi')){ $('expDpi').value=exp.dpi; $('expDpi').onchange=e=>exp.dpi=e.target.value; }
   if($('expWhat')){ $('expWhat').value=exp.what||'pages'; $('expWhat').onchange=e=>exp.what=e.target.value; }
   if($('expBleed')){ const s=()=>{ $('expMarks').disabled=!exp.bleed; }; $('expBleed').onchange=e=>{ exp.bleed=e.target.checked; s(); }; $('expMarks').onchange=e=>exp.marks=e.target.checked; s(); }
@@ -7598,7 +7716,8 @@ function boot(){
   renderAll(); applyMobile(); dailyCheck(); setSaveState('saved',fromLS?'Saved':'Saves as you work');
   undoReset();
   // #flip and #print (and the older ?read links) open straight into that room
-  try{ const k=(/^#start=([\w-]+)$/.exec(location.hash)||[])[1]; if(k&&STARTERS[k]){ history.replaceState(history.state,'',location.pathname+location.search); openGallery('zines',k); } }catch(e){}   // a zine picked on GitHub or in a message
+  try{ const k=(/^#start=([\w-]+)$/.exec(location.hash)||[])[1]; if(k&&STARTERS[k]){ history.replaceState(history.state,'',location.pathname+location.search); openGallery('zines',k); }
+    const c=(/^#copy=(\w{8,20})$/.exec(location.hash)||[])[1]; if(c&&LINKS){ history.replaceState(history.state,'',location.pathname+location.search); openCopy(c); } }catch(e){}   // a zine picked on GitHub or in a message
   try{ const at=STATIONS[location.hash.slice(1)]||(/(^|[?&])read(=|&|$)/.test(location.search)?'flip':'make'); if(at!=='make')go(at,{quiet:true}); }catch(e){}
   window.__zineitReady=(async()=>{      // storage warm-up continues in the background
     await Promise.all([assetStore.open(),library.open(),fontStore.open()]); await loadMyFonts();

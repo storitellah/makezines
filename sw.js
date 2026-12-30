@@ -1,5 +1,5 @@
 /* MakeZines service worker: keeps the app working offline. Your photographs live in IndexedDB and are never touched by this worker. */
-const CACHE = 'makezines-8.5.0';
+const CACHE = 'makezines-8.6.0';
 const ASSETS = ['./', './manifest.webmanifest',
   './favicon.ico', './favicon.svg', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './install.js',
   ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => `./demo/${n}.jpg`)];
@@ -27,6 +27,7 @@ self.addEventListener('fetch', e => {
     })));
     return;
   }
+  if (/^\/(api|z)\//.test(url.pathname)) return;      // shared zines live online and are never stored here
   // Network first, so a deployed update is picked up; the stored copy answers when there is no network, or a very slow one.
   // Redirected answers are never stored: a browser refuses to open a page from one.
   const page = e.request.mode === 'navigate', doc = page && PAGES.find(p => new RegExp('/' + p + '(\\.html)?/?$').test(url.pathname)), key = doc ? './' + doc + '.html' : page ? './' : e.request;

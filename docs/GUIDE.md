@@ -148,3 +148,18 @@ Backups from ZineIt, the earlier name of this app, still open, and so do `.makez
 <img src="assets/style.webp" alt="The Fonts and colours panel changing the look of a recipe zine" width="100%">
 
 **Fonts and colours**, on the left of the Make page, sets the fonts for titles, text and captions, and four colours. Or pick one of 29 ready-made sets. The layouts stay as they are.
+
+## Share links
+
+`functions/` holds the Cloudflare Pages Functions behind `/api/share` and `/z/<id>`. They need a D1 database bound to the project as `DB`, set up with [`share.sql`](share.sql). Without it the app still works and says that links are not available.
+
+`viewer.js` is generated from `createFlipbook` in `index.html`. Run `npm run viewer` after changing it.
+
+To remove a shared zine someone has reported, open the database in the Cloudflare dashboard, go to **Console** and run this with the last part of the link:
+
+```sql
+PRAGMA foreign_keys = ON;
+DELETE FROM shares WHERE id = 'abc123';
+```
+
+Limits are at the top of `functions/api/share/[[path]].js`: 16 MB and 120 pages a zine, 10 links a day from one connection, 100 a day in all, and 420 MB stored at once.
