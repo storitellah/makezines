@@ -581,6 +581,16 @@ T('v8.3: About holds the maker, the project and the bug address, and the workspa
   click($('aboutClose')); ok(!b.classList.contains('show'), 'closes');
   ok(!document.querySelector('header .mission, #left .supBtn'), 'no support links around the page');
 });
+T('v8.9: Report a bug is a form that posts to /api/report', async () => {
+  const was = window.fetch, sent = []; window.fetch = async (u, o) => { sent.push([u, JSON.parse(o.body)]); return { ok: sent.length > 1, json: async () => ({ error: 'off' }) }; };
+  const wait = () => new Promise(r => setTimeout(r, 5)), go = () => $('bugForm').dispatchEvent(new window.Event('submit', { cancelable: true }));
+  window.eval('openBug()'); ok($('bugBk').classList.contains('show'), 'opens'); eq(document.activeElement, $('bugTx'));
+  go(); await wait(); eq(sent.length, 0, 'nothing empty is sent'); ok(/few words/.test($('bugMsg').textContent), 'says why');
+  $('bugTx').value = 'It broke'; go(); await wait(); ok(/hello@makezines\.com/.test($('bugMsg').textContent) && $('bugTx').value === 'It broke', 'a failure keeps the words and gives the address');
+  go(); await wait(); window.fetch = was;
+  eq(sent[1][0], '/api/report'); eq(sent[1][1].kind, 'bug'); eq(sent[1][1].text, 'It broke'); ok(sent[1][1].info.includes(Z.APP_VER), 'version goes along');
+  ok($('bugForm').hidden && !$('bugOk').hidden && $('bugTx').value === '', 'says sent'); click($('bugDone')); ok(!$('bugBk').classList.contains('show'), 'closes');
+});
 T('v8.3: the icon is a zine lying on a cutting mat', () => {
   const svg = fs.readFileSync(path.join(__dirname, '..', 'favicon.svg'), 'utf8').trim();
   ok(/aria-label="MakeZines: a zine on a cutting mat"/.test(svg) && !/<text/.test(svg), 'labelled, drawn as shapes');
