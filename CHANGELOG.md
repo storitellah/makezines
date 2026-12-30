@@ -1,5 +1,9 @@
 # Changelog
 
+## v8.9.0
+
+- **Report a bug** in About and support is a form. It sends the message to hello@makezines.com with the app version, zine size, device and browser.
+
 ## v8.8.0
 
 - Report on a shared zine is a form. It sends the message and the link to hello@makezines.com, with no email program involved.

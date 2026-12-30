@@ -1090,13 +1090,13 @@ label.small{font-size:12px;color:var(--s-text-2)}
 .btn.seg{border-radius:0} .segBtns{border-radius:var(--s-r);overflow:hidden;gap:1px;background:var(--s-divider)}
 .segBtns .btn:first-child{border-radius:var(--s-r) 0 0 var(--s-r)} .segBtns .btn:last-child{border-radius:0 var(--s-r) var(--s-r) 0}
 .row{gap:8px}
-select,input[type=text],input[type=number],input[type=search],textarea{min-height:var(--s-h);border-radius:var(--s-r);background-color:var(--s-field);
+select,input[type=text],input[type=email],input[type=number],input[type=search],textarea{min-height:var(--s-h);border-radius:var(--s-r);background-color:var(--s-field);
   border:1px solid var(--s-border);color:var(--s-text);font-size:13px;padding:5px 10px;box-shadow:none}
 textarea{padding:8px 10px}
 select{padding-right:30px;background-position:right 10px center;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23B3B3B3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-select:hover,input[type=text]:hover,input[type=number]:hover,textarea:hover{border-color:var(--s-border-h)}
-select:focus,input[type=text]:focus,input[type=number]:focus,textarea:focus{border-color:#8c8c8c;box-shadow:none}
+select:hover,input[type=text]:hover,input[type=email]:hover,input[type=number]:hover,textarea:hover{border-color:var(--s-border-h)}
+select:focus,input[type=text]:focus,input[type=email]:focus,input[type=number]:focus,textarea:focus{border-color:#8c8c8c;box-shadow:none}
 input[type=checkbox]{width:16px;height:16px;accent-color:var(--s-accent)}
 input[type=color]{border-radius:var(--s-r);border-color:var(--s-border);background:var(--s-field);height:var(--s-h)}
 .toggle{color:var(--s-text-2);font-size:12.5px}
@@ -1912,6 +1912,7 @@ html.lay-full .modal.styleM{position:fixed;left:calc(var(--styL,300px) + 12px);t
 </style>
 <style id="mz-share">
 .shareM{width:min(520px,94vw);gap:16px}.shareM p{font-size:14px;line-height:1.55}.shareM .styH{padding:0}
+#bugForm,#bugOk{display:flex;flex-direction:column;gap:6px}#bugForm label{font-size:14px}#bugForm textarea,#bugForm input{font-size:16px;width:100%;margin-bottom:10px}#bugForm input{min-height:44px}.shareM #bugMsg{color:#a3271c;margin:-6px 0 8px}#bugMsg:empty{display:none}#bugOk p{outline:none}
 #shNew{display:flex;flex-direction:column;gap:10px}.shareM .toggle{font-size:14px;min-height:32px}.shareM p.shNote{font-size:12.5px;color:var(--muted)}.shareM .shNote a{margin-right:8px;color:inherit}
 #shBusy{display:flex;flex-direction:column;gap:8px;font-size:14px}#shBusy progress{width:100%;accent-color:var(--accent)}#shNew[hidden],#shBusy[hidden],.shareM [hidden]{display:none!important}
 #shList:empty{display:none}#shList{display:flex;flex-direction:column;gap:18px;max-height:38vh;overflow-y:auto}
@@ -1931,7 +1932,7 @@ html.lay-full .modal.styleM{position:fixed;left:calc(var(--styL,300px) + 12px);t
         <div class="brandRow">
           <span class="mark">Make<span>Zines</span></span>
           <a class="byline" href="https://storitellah.com" target="_blank" rel="noopener">by Storitellah</a>
-          <span class="ver" id="verBadge">v8.8.0</span>
+          <span class="ver" id="verBadge">v8.9.0</span>
         </div>
       </div>
     </div>
@@ -2447,7 +2448,7 @@ html.lay-full .modal.styleM{position:fixed;left:calc(var(--styL,300px) + 12px);t
       <h2>Made by Brian Otieno</h2>
       <p><a href="https://www.storitellah.com/about" target="_blank" rel="noopener">Brian</a> is a documentary photographer and photojournalist in Nairobi. Brian grew up in Kibera and has photographed daily life there since 2013 for <a href="https://kiberastories.com/" target="_blank" rel="noopener">KiberaStories</a>.</p>
       <p>MakeZines is free and has no accounts. Your photos and zines stay on your device unless you share a link.</p>
-      <p class="abBug">Found a bug? Email <a id="feedbackLink" href="mailto:hello@makezines.com">hello@makezines.com</a></p>
+      <p class="abBug">Something not working? <a id="feedbackLink" href="mailto:hello@makezines.com">Report a bug</a></p>
       <p class="abLinks"><a href="faq.html" target="_blank" rel="noopener">FAQ</a><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Terms</a></p>
       <span class="abNo" id="aboutVer"></span>
     </section>
@@ -2460,6 +2461,18 @@ html.lay-full .modal.styleM{position:fixed;left:calc(var(--styL,300px) + 12px);t
     </section>
   </div>
   <button type="button" class="btn ico" id="aboutClose" aria-label="Close" data-ic="x"></button>
+</div></div>
+
+<div class="modalBk" id="bugBk"><div class="modal shareM" role="dialog" aria-modal="true" aria-labelledby="bugT">
+  <div class="styH"><h2 id="bugT">Report a bug</h2><button type="button" class="btn ico ghost" id="bugClose" data-ic="x" aria-label="Close" title="Close"></button></div>
+  <form id="bugForm" novalidate>
+    <label for="bugTx">What went wrong, and what were you doing?</label><textarea id="bugTx" rows="5" maxlength="2000" aria-describedby="bugMsg"></textarea>
+    <label for="bugEm">Your email, if you want an answer</label><input id="bugEm" type="email" maxlength="200" autocomplete="email" inputmode="email" aria-describedby="bugMsg">
+    <p id="bugMsg" role="status"></p>
+    <p class="shNote">The version of MakeZines, the size of your zine and the kind of device and browser you use are sent too. Your photos and words are not.</p>
+    <div class="btns"><button type="submit" class="btn primary" id="bugGo">Send</button></div>
+  </form>
+  <div id="bugOk" hidden><p tabindex="-1">Sent. Thank you.</p><div class="btns"><button type="button" class="btn" id="bugDone">Close</button></div></div>
 </div></div>
 
 <!-- SHORTCUTS -->
@@ -2614,7 +2627,7 @@ const FORMATS = {
   'book-3x2'   :{group:'Photobooks', name:'Photobook, 3:2 landscape (12 × 8 in)', w:12, h:8},
   'book-2x3'   :{group:'Photobooks', name:'Photobook, 2:3 portrait (8 × 12 in)',  w:8, h:12},
 };
-const APP_VER='8.8.0', FEEDBACK_EMAIL='hello@makezines.com';
+const APP_VER='8.9.0', FEEDBACK_EMAIL='hello@makezines.com';
 const GRID=0.125, MM=1/25.4;
 const FONTS = ['Inter','Manrope','Roboto','Open Sans','Lato','Montserrat','Poppins','Raleway','Work Sans','DM Sans','Nunito',
   'Rubik','Karla','Source Sans 3','Space Grotesk','Archivo','Archivo Black','IBM Plex Sans','Oswald','Bebas Neue','Anton',
@@ -7389,6 +7402,23 @@ function fileMenu(anchor){
 }
 let aboutFrom=null;
 function openAbout(){ aboutFrom=document.activeElement; $('aboutBk').classList.add('show'); $('aboutClose').focus(); }
+/* The bug form posts to /api/report, which emails it. Where there is no server (a saved file, another host) the link stays an email link. */
+let bugFrom=null;
+const bugInfo=()=>{ const d=detectDevice(); return 'MakeZines '+APP_VER+', '+state.format+', '+d.kind+'/'+d.os+'/'+d.layout+', '+(navigator.userAgent||''); };
+function openBug(){ bugFrom=document.activeElement; $('bugForm').hidden=false; $('bugOk').hidden=true; $('bugMsg').textContent=''; $('bugBk').classList.add('show'); $('bugTx').focus({preventScroll:true}); }
+function closeBug(){ $('bugBk').classList.remove('show'); if(bugFrom&&bugFrom.isConnected)bugFrom.focus({preventScroll:true}); }
+async function sendBug(ev){ ev.preventDefault(); const go=$('bugGo'), tx=$('bugTx'), em=$('bugEm'), stop=(t,f)=>{ $('bugMsg').textContent=t; if(f)f.focus(); }; if(go.disabled)return;
+  if(!tx.value.trim())return stop('Write a few words about what went wrong.',tx);
+  if(!em.checkValidity())return stop('Check the email address, or leave it empty.',em);
+  go.disabled=true; go.textContent='Sending'; stop(''); let bad='net';
+  try{ const r=await fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'bug',text:tx.value,from:em.value.trim(),info:bugInfo()})}); bad=r.ok?'':(await r.json().catch(()=>({}))).error||'off'; }catch(e){}
+  go.disabled=false; go.textContent='Send';
+  if(!bad){ tx.value=''; $('bugForm').hidden=true; $('bugOk').hidden=false; $('bugOk').firstElementChild.focus(); return; }
+  if(bad==='from')return stop('Check the email address, or leave it empty.',em);
+  stop(bad==='net'?'Not sent. Check your connection and try again.':(bad==='busy'?'Too many reports were sent today.':'Not sent.')+' Email '+FEEDBACK_EMAIL+' instead.'); }
+function initBug(){ $('bugForm').addEventListener('submit',sendBug); $('bugClose').addEventListener('click',closeBug); $('bugDone').addEventListener('click',closeBug);
+  $('feedbackLink').addEventListener('click',ev=>{ if(!LINKS)return; ev.preventDefault(); openBug(); }); if(LINKS)$('feedbackLink').setAttribute('role','button');
+  window.addEventListener('keydown',ev=>{ if(!$('bugBk').classList.contains('show'))return; if(ev.key==='Escape'){ ev.preventDefault(); ev.stopImmediatePropagation(); closeBug(); } else if(!ev.metaKey&&!ev.ctrlKey)ev.stopPropagation(); },true); }
 function closeAbout(){ $('aboutBk').classList.remove('show'); if(aboutFrom&&aboutFrom.isConnected)aboutFrom.focus(); }
 const MOD=/Mac|iP(hone|ad|od)/.test(navigator.platform||navigator.userAgent||'')?'\u2318':'Ctrl ';
 
@@ -7709,7 +7739,7 @@ function boot(){
     +'?subject='+encodeURIComponent('MakeZines v'+APP_VER+' bug or idea')
     +'&body='+encodeURIComponent('Hi Brian,\n\nWhat happened (or what I wish MakeZines did):\n\n\nHow to make it happen again (for a bug):\n1.\n2.\n\nMakeZines v'+APP_VER+', size: '+state.format+', device: '+(()=>{ const d=detectDevice(); return d.kind+'/'+d.os+'/'+d.layout; })()+', '+(navigator.userAgent||''));
   if(location.protocol==='file:')document.querySelectorAll('.hFoot a,.abLinks a').forEach(a=>{ a.href='https://makezines.com/'+a.getAttribute('href').replace('.html',''); });   // a saved single file has no pages beside it
-  $('feedbackLink').href=fb; $('feedbackLink').textContent=FEEDBACK_EMAIL; $('aboutVer').textContent='MakeZines '+APP_VER; $('aboutClose').addEventListener('click',closeAbout); document.querySelectorAll('[data-about]').forEach(b=>b.addEventListener('click',openAbout));
+  $('feedbackLink').href=fb; initBug(); $('aboutVer').textContent='MakeZines '+APP_VER; $('aboutClose').addEventListener('click',closeAbout); document.querySelectorAll('[data-about]').forEach(b=>b.addEventListener('click',openAbout));
   initToolbar(); initLayerBtns(); initWorkspace(); initPWA(); initRulers(); initCropEditor(); initMobile(); initCanvasPinch();
   docs=[{id:state.id,state}]; docIx=0; initStudio(); initRooms(); initPhone();
   renderAll(); applyMobile(); dailyCheck(); setSaveState('saved',fromLS?'Saved':'Saves as you work');
@@ -7873,7 +7903,7 @@ $('lbClose').addEventListener('click',closeLightbox);
 window.addEventListener('keydown',ev=>{ if(ev.key==='Escape'){ closeLightbox(); closeDrawers();
   if(askDone){ askDone(null); return; } const open=[...document.querySelectorAll('.modalBk.show')].filter(m=>m.id!=='cropBk').pop(); if(open)open.id==='aboutBk'?closeAbout():open.classList.remove('show'); else if(homeOpen()&&!$('homeClose').hidden)closeHome();
   if(document.body.classList.contains('fs'))toggleFS(false); }});
-document.querySelectorAll('.modalBk').forEach(m=>m.addEventListener('pointerdown',ev=>{ if(ev.target===m&&m.id!=='cropBk'){ if(m.id==='askBk'&&askDone)askDone(null); else if(m.id==='aboutBk')closeAbout(); else m.classList.remove('show'); } }));
+document.querySelectorAll('.modalBk').forEach(m=>m.addEventListener('pointerdown',ev=>{ if(ev.target===m&&m.id!=='cropBk'){ if(m.id==='askBk'&&askDone)askDone(null); else if(m.id==='aboutBk')closeAbout(); else if(m.id==='bugBk')closeBug(); else m.classList.remove('show'); } }));
 window.addEventListener('resize',()=>{ if(!state)return; const was=device&&(device.kind+device.layout); applyMobile();
   if(device&&device.kind==='tablet'&&was!==device.kind+device.layout) applyWs();   // iPad rotated: re-pick panel sizes
   if(view.tab==='layout')renderCanvas(); });
@@ -7887,8 +7917,8 @@ let lastErrToast=0;
 function reportError(msg){
   const now=Date.now(); if(now-lastErrToast<8000)return; lastErrToast=now;
   try{ toast('Something went wrong ('+escapeHtml(String(msg||'unknown').slice(0,90))
-    +'). Your work is autosaved. If this keeps happening, use “Email us” in the left panel and tell '
-    +FEEDBACK_EMAIL+' what you were doing.','err'); }catch(e){}
+    +'). Your work is autosaved. If this keeps happening, open “About and support” and choose “Report a bug”, or email '
+    +FEEDBACK_EMAIL+'.','err'); }catch(e){}
 }
 window.addEventListener('error',ev=>{ if(state)reportError(ev&&ev.message); });
 window.addEventListener('unhandledrejection',ev=>{ if(state)reportError(ev&&ev.reason&&(ev.reason.message||ev.reason)); });

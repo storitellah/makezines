@@ -1,4 +1,4 @@
-MakeZines v8.8.0 test run — 2026-12-30T11:56:52.706Z
+MakeZines v8.9.0 test run — 2026-12-30T12:37:35.036Z
 PASS  v8.6: viewer.js is up to date with the flipbook in index.html
 PASS  v8.6: a copy opened from a link cannot carry code or replace anything
 PASS  boots into a valid A4 mini-zine project — borderless by default
@@ -52,6 +52,7 @@ PASS  v6.1: cover template text roles appear in the role picker
 PASS  v6.1: modern layer — the centre column can never force horizontal overflow
 PASS  v6.2: DEVOTTE replaces Generation 1970 and never gets a synthetic bold
 PASS  v8.3: About holds the maker, the project and the bug address, and the workspace holds none of it
+PASS  v8.9: Report a bug is a form that posts to /api/report
 PASS  v8.3: the icon is a zine lying on a cutting mat
 PASS  timeline panel collapses/expands from the toolbar
 PASS  text editor tab toggles from the view bar (one control, not two)
@@ -285,4 +286,4 @@ PASS  v8.3: every zine goes into one .bak and all of them come back
 PASS  v8.3: a third zine and more: tabs are always there, and each can be opened or started from them
 PASS  v8.3: messages carry no em dashes or emoji ticks
 
-285 passed · 0 failed
+286 passed · 0 failed
