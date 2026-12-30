@@ -612,11 +612,11 @@ body.android select{background-image:none}
 .tplTypes button{font-size:10.5px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted)}
 /* ---- font picker with live previews ---- */
 #fontPickBtn{justify-content:space-between;font-size:14px}
-#fontPickBtn::after{content:"\25BE";font-family:var(--ui-font);font-size:10px;color:var(--muted)}
+#fontPickBtn::after{content:"\25BE";font-family:var(--sans);font-size:10px;color:var(--muted)}
 #fontMenuBk{position:fixed;inset:0;z-index:640;display:none}
 #fontMenuBk.show{display:block}
 #fontMenu{position:fixed;z-index:641;background:var(--panel);border:1px solid var(--line);border-radius:10px;
-  box-shadow:0 18px 60px rgba(0,0,0,.55);width:min(340px,92vw);max-height:min(480px,70vh);display:flex;flex-direction:column;overflow:hidden}
+  box-shadow:0 18px 60px rgba(0,0,0,.55);width:min(404px,94vw);height:min(620px,78vh);display:flex;flex-direction:column;overflow:hidden}
 #fontMenu .fmHead{padding:10px 12px;border-bottom:1px solid var(--line);flex:0 0 auto}
 #fontMenu .fmHead input{width:100%;font-size:13px}
 #fontMenu .fmList{flex:1;overflow-y:auto;padding:6px}
@@ -624,7 +624,19 @@ body.android select{background-image:none}
   padding:8px 10px;border:1px solid transparent;border-radius:7px;background:none;color:var(--text);cursor:pointer}
 .fmItem:hover{background:var(--panel-2)}
 .fmItem.on{border-color:var(--yellow);background:rgba(255,196,61,.10)}
-.fmItem .nm{font-size:16px;line-height:1.25}      /* rendered in the font itself */
+.fmItem .nm{font-size:19px;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}      /* rendered in the font itself */
+.fmItem{content-visibility:auto;contain-intrinsic-size:auto 43px}
+.fmKinds{display:flex;gap:1px;margin-inline:-5px;margin-top:8px;overflow-x:auto;scrollbar-width:none}.fmKinds::-webkit-scrollbar{display:none}
+.fmKinds button{flex:0 0 auto;border:0;background:none;color:var(--s-text-3);font:500 12.5px/1 var(--sans);padding:8px 7px;border-radius:6px;cursor:pointer}
+.fmKinds button:hover{background:var(--s-bg-1)}.fmKinds button[aria-pressed="true"]{background:rgba(13,107,79,.1);color:var(--s-text-1)}
+#fontMenu .fmItem{border-color:transparent;background:none;border-radius:6px}#fontMenu .fmItem:hover,#fontMenu .fmItem:focus-visible{background:var(--s-bg-1)}#fontMenu .fmItem.on{background:rgba(13,107,79,.1)}
+.fmCap{padding:14px 10px 6px;font:500 12px/1.2 var(--sans);color:var(--s-text-3)}.fmCap:first-child{padding-top:6px}
+.fmRow{display:flex;align-items:center}.fmRow .fmItem{flex:1;min-width:0}.fmDel{flex:0 0 34px;height:34px;border:0;background:none;color:var(--s-text-3);border-radius:6px;cursor:pointer;display:grid;place-items:center}.fmDel:hover{color:var(--s-neg);background:var(--s-bg-1)}.fmDel svg{width:15px;height:15px}
+.fmFoot{flex:0 0 auto;padding:10px 12px;border-top:1px solid var(--line)}.fmNone{padding:14px 10px}
+@media(pointer:coarse){.fmKinds button{padding:13px 11px}.fmDel{flex-basis:44px;height:44px}#fontMenu .fmHead input{font-size:16px}}
+.nudge{display:none}
+@media(pointer:coarse){.nudge{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.nudge .btn{min-height:46px;justify-content:center;font-size:19px;touch-action:none;user-select:none;-webkit-user-select:none}}
+.uguide.on{background:var(--yellow);box-shadow:0 0 0 1px var(--yellow)}
 .fmItem .sm{font-family:var(--caption-font);font-size:9.5px;color:var(--faint);flex:0 0 auto}
 /* ---- illustrated fold guide ---- */
 .foldSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -1864,7 +1876,7 @@ body.fs #docBar,#app.previewOnly #docBar{display:none}
         <div class="brandRow">
           <span class="mark">Make<span>Zines</span></span>
           <a class="byline" href="https://storitellah.com" target="_blank" rel="noopener">by Storitellah</a>
-          <span class="ver" id="verBadge">v8.3.0</span>
+          <span class="ver" id="verBadge">v8.4.0</span>
         </div>
       </div>
     </div>
@@ -2162,6 +2174,7 @@ body.fs #docBar,#app.previewOnly #docBar{display:none}
           <label><span>W</span><input type="number" id="posW" step="0.1"></label><label><span>H</span><input type="number" id="posH" step="0.1"></label>
           <button class="btn" id="posUnit" title="Switch between inches and millimetres">in</button>
         </div>
+        <div class="nudge" id="nudgePad" role="group" aria-label="Move by one pixel"><button type="button" class="btn" data-n="ArrowLeft" aria-label="Move left one pixel">&larr;</button><button type="button" class="btn" data-n="ArrowUp" aria-label="Move up one pixel">&uarr;</button><button type="button" class="btn" data-n="ArrowDown" aria-label="Move down one pixel">&darr;</button><button type="button" class="btn" data-n="ArrowRight" aria-label="Move right one pixel">&rarr;</button></div>
         <div class="row aligns" role="group" aria-label="Align on the page">
           <button class="btn" data-al="l" title="Align left" aria-label="Align left" data-ic="al"></button><button class="btn" data-al="c" title="Centre across" aria-label="Centre across" data-ic="ac"></button><button class="btn" data-al="r" title="Align right" aria-label="Align right" data-ic="ar"></button>
           <button class="btn" data-al="t" title="Align top" aria-label="Align top" data-ic="at"></button><button class="btn" data-al="m" title="Centre down" aria-label="Centre down" data-ic="am"></button><button class="btn" data-al="b" title="Align bottom" aria-label="Align bottom" data-ic="ab"></button>
@@ -2376,7 +2389,7 @@ body.fs #docBar,#app.previewOnly #docBar{display:none}
     <dt><kbd class="mod"></kbd><kbd>S</kbd></dt><dd>Save</dd><dt><kbd class="mod"></kbd><kbd>Shift</kbd><kbd>S</kbd></dt><dd>Save to a file</dd>
     <dt><kbd class="mod"></kbd><kbd>Z</kbd></dt><dd>Undo (add Shift to redo)</dd><dt><kbd class="mod"></kbd><kbd>C</kbd> <kbd>X</kbd> <kbd>V</kbd></dt><dd>Copy, cut and paste, also between zines</dd>
     <dt><kbd class="mod"></kbd><kbd>D</kbd></dt><dd>Duplicate</dd><dt><kbd>Delete</kbd></dt><dd>Remove what is selected</dd>
-    <dt><kbd>Arrows</kbd></dt><dd>Nudge, or turn pages when nothing is selected</dd><dt><kbd>Shift</kbd> drag</dt><dd>Move a photo inside its frame</dd>
+    <dt><kbd>Arrows</kbd></dt><dd>Move text, photos, shapes, QR codes and guides by one pixel. Turn pages when nothing is selected</dd><dt><kbd>Shift</kbd> <kbd>Arrows</kbd></dt><dd>Move by ten pixels</dd><dt><kbd>Alt</kbd> <kbd>Arrows</kbd></dt><dd>Move a photo inside its frame</dd><dt><kbd>Shift</kbd> drag</dt><dd>Move a photo inside its frame</dd>
     <dt><kbd>F</kbd> <kbd>Shift</kbd><kbd>F</kbd></dt><dd>Fit or fill the frame</dd><dt><kbd>C</kbd> <kbd>R</kbd> <kbd>Shift</kbd><kbd>R</kbd></dt><dd>Centre photo, reset crop, reset frame</dd>
     <dt><kbd>P</kbd></dt><dd>Preview</dd><dt><kbd>\</kbd></dt><dd>Hide or show the side panels</dd><dt><kbd>?</kbd></dt><dd>This list</dd>
   </dl><div class="btns"><button type="button" class="btn" id="keysClose">Close</button></div></div></div>
@@ -2522,7 +2535,7 @@ const FORMATS = {
   'book-3x2'   :{group:'Photobooks', name:'Photobook, 3:2 landscape (12 × 8 in)', w:12, h:8},
   'book-2x3'   :{group:'Photobooks', name:'Photobook, 2:3 portrait (8 × 12 in)',  w:8, h:12},
 };
-const APP_VER='8.3.0', FEEDBACK_EMAIL='hello@makezines.com';
+const APP_VER='8.4.0', FEEDBACK_EMAIL='hello@makezines.com';
 const GRID=0.125, MM=1/25.4;
 const FONTS = ['Inter','Manrope','Roboto','Open Sans','Lato','Montserrat','Poppins','Raleway','Work Sans','DM Sans','Nunito',
   'Rubik','Karla','Source Sans 3','Space Grotesk','Archivo','Archivo Black','IBM Plex Sans','Oswald','Bebas Neue','Anton',
@@ -2536,8 +2549,97 @@ const FONTS = ['Inter','Manrope','Roboto','Open Sans','Lato','Montserrat','Poppi
   'DEVOTTE','Syne','Unbounded','Bricolage Grotesque','Instrument Sans','Bungee','Righteous','Shrikhand','Alfa Slab One','VT323','Rock Salt'];
 /* the heaviest weight each family is loaded with, beyond Bold */
 const HEAVY=Object.assign({},...["Inter","DM Sans","Roboto","Lato","Montserrat","Poppins","Raleway","Work Sans","Nunito","Rubik","Source Sans 3","Archivo","Libre Franklin","Public Sans","Fraunces","Bitter","Barlow","Barlow Condensed","Outfit","Roboto Condensed","Roboto Slab","Alegreya","Merriweather","Playfair Display","Source Serif 4","Inconsolata","Unbounded"].map(f=>({[f]:900})),...["Manrope","Open Sans","Karla","Newsreader","Spectral","Sora","EB Garamond","JetBrains Mono","Syne","Bricolage Grotesque"].map(f=>({[f]:800})));
-const fontStack=f=> f? `'${f}',${/Mono|Inconsolata|Courier|VT323/.test(f)?'monospace':/Serif|Garamond|Baskerville|Playfair|Lora|Merriweather|Crimson|Abril|Fraunces|Newsreader|Spectral|Bitter|Zilla Slab|Slab|Alegreya|Fraunces|Instrument Serif|Spectral/.test(f)?'serif':'sans-serif'}`
+/* The Google Fonts library, by kind and weight: the letter is the kind, the digits are the weights in hundreds, i means real italics.
+   Only names live here. A family is fetched from Google the first time a zine uses it. */
+const GF_CATALOGUE={"s4i":"ABeeZee|Alumni Sans Collegiate One|Alumni Sans Pinstripe|Chau Philomene One|Geo|Ropa Sans","d4":"ADLaM Display|Aboreto|Abril Fatface|Agbalumo|Agu Display|Akaya Kanadaka|Akaya Telivigala|Akronim|Aladin|Alfa Slab One|Almendra Display|Amarante|Angkor|Asset|Atomic Age|Aubrey|Audiowide|Autour One|Averia Gruesa Libre|Badeen Display|Bagel Fat One|Bahiana|Bahianita|Bakbak One|Bangers|Barriecito|Barrio|Baumans|Bigelow Rules|Bigshot One|Black And White Picture|Black Ops One|Blaka|Blaka Hollow|Blaka Ink|Bokor|Boldonse|Boogaloo|Bowlby One|Bowlby One SC|Bruno Ace|Bruno Ace SC|Bubblegum Sans|Bungee|Bungee Hairline|Bungee Inline|Bungee Outline|Bungee Shade|Bungee Spice|Bungee Tint|Butcherman|Caesar Dressing|Calistoga|Caprasimo|Carter One|Castoro Titling|Ceviche One|Chango|Chela One|Chelsea Market|Cherry Bomb One|Cherry Cream Soda|Chewy|Chicle|Chokokutai|Chonburi|Climate Crisis|Codystar|Coiny|Combo|Concert One|Contrail One|Coral Pixels|Creepster|Croissant One|Crushed|Cute Font|Dangrek|Darumadrop One|Dela Gothic One|Diplomata|Diplomata SC|Dokdo|Dynalight|Eater|Emblema One|Emilys Candy|Erica One|Ewert|Exile|Farsan|Fascinate|Fascinate Inline|Faster One|Fasthand|Federant|Finger Paint|Flamenco|Flavors|Flow Block|Flow Circular|Flow Rounded|Fontdiner Swanky|Forum|Freckle Face|Fredericka the Great|Freehand|Freeman|Frijole|Fugaz One|Ga Maamli|Gajraj One|Galada|Galindo|Geostar|Geostar Fill|Germania One|Gideon Roman|Girassol|Glass Antiqua|Goblin One|Gravitas One|Griffy|Gugi|Hanalei|Hanalei Fill|Happy Monkey|Henny Penny|Honk|Iceberg|Iceland|Irish Grover|Jacquard 12|Jacquard 12 Charted|Jacquard 24|Jacquard 24 Charted|Jacquarda Bastarda 9|Jacquarda Bastarda 9 Charted|Jacques Francois Shadow|Jaini|Jaini Purva|Jersey 10|Jersey 10 Charted|Jersey 15|Jersey 15 Charted|Jersey 20|Jersey 20 Charted|Jersey 25|Jersey 25 Charted|Jolly Lodger|Jomhuria|Joti One|Kablammo|Katibeh|Kavoon|Keania One|Kelly Slab|Kenia|Kirang Haerang|Knewave|Konkhmer Sleokchher|Koulen|Kranky|Kumar One|Kumar One Outline|Lacquer|Lancelot|Langar|Lemon|Libertinus Keyboard|Libertinus Math|Libertinus Serif Display|Libre Barcode 128|Libre Barcode 128 Text|Libre Barcode 39|Libre Barcode 39 Extended|Libre Barcode 39 Extended Text|Libre Barcode 39 Text|Libre Barcode EAN13 Text|Lilita One|Lily Script One|Limelight|Lobster|Londrina Outline|Londrina Shadow|Londrina Sketch|Love Ya Like A Sister|Luckiest Guy|Luxurious Roman|Macondo|Macondo Swash Caps|Manufacturing Consent|Margarine|McLaren|MedievalSharp|Medula One|Megrim|Metal|Metal Mania|Metamorphous|Micro 5|Micro 5 Charted|Milonga|Miltonian|Miltonian Tattoo|Miniver|Modak|Modern Antiqua|Mogra|Moirai One|Monomakh|Monoton|Moo Lah Lah|Moul|Mystery Quest|Nabla|New Rocker|Nixie One|Nosifer|Nova Cut|Nova Flat|Nova Oval|Nova Round|Nova Script|Nova Slim|Nova Square|Odibee Sans|Offside|Oi|Oldenburg|Orelega One|Original Surfer|Overlock SC|Palette Mosaic|Paprika|Passero One|Patua One|Piedra|Pirata One|Plaster|Playball|Pochaevsk|Poetsen One|Poiret One|Poller One|Pompiere|Ponnala|Ponomar|Poor Story|Potta One|Press Start 2P|Prosto One|Protest Guerrilla|Protest Revolution|Protest Riot|Protest Strike|Purple Purse|Racing Sans One|Rakkas|Raleway Dots|Rammetto One|Rampart One|Ranchers|Ravi Prakash|Redacted|Reggae One|Revalia|Ribeye|Ribeye Marrow|Righteous|Risque|Road Rage|Rock 3D|Rubik 80s Fade|Rubik Beastly|Rubik Broken Fax|Rubik Bubbles|Rubik Burned|Rubik Dirt|Rubik Distressed|Rubik Doodle Shadow|Rubik Doodle Triangles|Rubik Gemstones|Rubik Glitch|Rubik Glitch Pop|Rubik Iso|Rubik Lines|Rubik Maps|Rubik Marker Hatch|Rubik Maze|Rubik Microbe|Rubik Moonrocks|Rubik Pixels|Rubik Puddles|Rubik Scribble|Rubik Spray Paint|Rubik Storm|Rubik Vinyl|Rubik Wet Paint|Ruslan Display|Rye|Sail|Saira Stencil One|Salsa|Sancreek|Sarina|Seaweed Script|Sekuya|Sevillana|Shafarik|Shizuru|Shojumaru|Shrikhand|Sigmar|Sigmar One|Sirin Stencil|Slackey|Smokum|Smythe|Snowburst One|Sofadi One|Sonsie One|Special Elite|Spicy Rice|Spirax|Squada One|Staatliches|Stalinist One|Supermercado One|Syne Tactile|Tagesschrift|Taprom|Tilt Neon|Tilt Prism|Tilt Warp|Titan One|Trade Winds|Train One|Triodion|Tulpen One|Uncial Antiqua|Underdog|Unica One|UnifrakturMaguntia|Unlock|Vampiro One|Viaoda Libre|Vibes|Vina Sans|Wallpoet|Warnes|Yarndings 12|Yarndings 12 Charted|Yarndings 20|Yarndings 20 Charted|Yatra One|Yeon Sung|Yeseva One|Zen Dots|Zen Tokyo Zoo","s47":"AR One Sans|Agdasima|Akshar|Alef|Amiko|Antonio|Anuphan|Arya|Athiti|BIZ UDGothic|BIZ UDPGothic|Belanosima|BenchNine|Cabin Condensed|Cossette Texte|Cossette Titre|Dongle|El Messiri|Farro|Fredoka|Gayathri|Gudea|Harmattan|Hind|Hind Guntur|Hind Madurai|Hind Mysuru|Hind Siliguri|Hind Vadodara|IBM Plex Sans Arabic|IBM Plex Sans Devanagari|IBM Plex Sans Hebrew|IBM Plex Sans JP|IBM Plex Sans KR|IBM Plex Sans Thai|IBM Plex Sans Thai Looped|Jaldi|Jura|Kanchenjunga|Khand|Libertinus Sans|Lunasima|M PLUS Code Latin|Magra|Manjari|Menbere|Mina|Miriam Libre|Mitr|Monda|Mozilla Headline|Mozilla Text|News Cycle|Noto Sans Adlam|Noto Sans Adlam Unjoined|Noto Sans Balinese|Noto Sans Bamum|Noto Sans Bassa Vah|Noto Sans Duployan|Noto Sans Gunjala Gondi|Noto Sans Hanifi Rohingya|Noto Sans Javanese|Noto Sans Kawi|Noto Sans Kayah Li|Noto Sans Lisu|Noto Sans Medefaidrin|Noto Sans NKo Unjoined|Noto Sans Nag Mundari|Noto Sans New Tai Lue|Noto Sans Ol Chiki|Noto Sans Sora Sompeng|Noto Sans Sundanese|Noto Sans Tai Tham|Noto Sans Tangsa|Noto Sans Vithkuqi|Noto Traditional Nushu|Oswald|Oxygen|PT Sans Caption|PT Sans Narrow|Padauk|Palanquin|Palanquin Dark|Play|Pontano Sans|Pragati Narrow|Quicksand|Rajdhani|Readex Pro|Reem Kufi|Reem Kufi Fun|Sarala|Signika|Signika Negative|Sintony|Space Grotesk|Special Gothic|Spline Sans|Stack Sans Headline|Stack Sans Notch|Stack Sans Text|Sulphur Point|Syncopate|Teko|Tsukimi Rounded|Varta|Yaldevi|Yanone Kaffeesatz","s4":"Abel|Aclonica|Acme|Actor|Alata|Alatsi|Aldrich|Allerta|Allerta Stencil|Anta|Antic|Anton|Anton SC|Archivo Black|Armata|Asimovian|Average Sans|BBH Bartle|BBH Bogle|BBH Hegarty|Basic|Bayon|Bebas Neue|Belleza|Black Han Sans|Braah One|Bubbler One|Bytesized|Cagliostro|Cal Sans|Candal|Cantora One|Capriola|Carme|Carrois Gothic|Carrois Gothic SC|Chocolate Classical Sans|Convergence|Days One|Denk One|Dhurjati|Didact Gothic|Do Hyeon|Doppio One|Dorsa|DotGothic16|Duru Sans|Electrolize|Englebert|Faculty Glyphic|Federo|Fjalla One|Francois One|Fresca|Gafata|Galdeano|Gasoek One|Gidole|Gidugu|Gotu|Gowun Dodum|Gruppo|Gurajada|Hammersmith One|Hedvig Letters Sans|Homenaje|Hubballi|Huninn|Imprima|Inder|Italiana|Jaro|Jockey One|Jua|Julius Sans One|Kdam Thmor Pro|Kite One|Kosugi|Kosugi Maru|Krona One|LXGW Marker Gothic|Lalezar|League Gothic|Liter|Madimi One|Mako|Mallanna|Mandali|Marmelad|Matemasie|Meera Inimai|Metrophobic|Michroma|Mingzat|Mochiy Pop One|Mochiy Pop P One|Molengo|Momo Signature|Momo Trust Display|Monomaniac One|Mooli|Moulpali|Mouse Memoirs|NTR|New Amsterdam|Notable|Noto Music|Noto Sans Anatolian Hieroglyphs|Noto Sans Avestan|Noto Sans Batak|Noto Sans Bhaiksuki|Noto Sans Brahmi|Noto Sans Buginese|Noto Sans Buhid|Noto Sans Carian|Noto Sans Caucasian Albanian|Noto Sans Chakma|Noto Sans Chorasmian|Noto Sans Coptic|Noto Sans Cuneiform|Noto Sans Cypriot|Noto Sans Cypro Minoan|Noto Sans Deseret|Noto Sans Egyptian Hieroglyphs|Noto Sans Elbasan|Noto Sans Elymaic|Noto Sans Glagolitic|Noto Sans Gothic|Noto Sans Grantha|Noto Sans Hanunoo|Noto Sans Hatran|Noto Sans Imperial Aramaic|Noto Sans Indic Siyaq Numbers|Noto Sans Inscriptional Pahlavi|Noto Sans Inscriptional Parthian|Noto Sans Kaithi|Noto Sans Kharoshthi|Noto Sans Khojki|Noto Sans Khudawadi|Noto Sans Lepcha|Noto Sans Limbu|Noto Sans Linear A|Noto Sans Linear B|Noto Sans Lydian|Noto Sans Mahajani|Noto Sans Mandaic|Noto Sans Manichaean|Noto Sans Marchen|Noto Sans Masaram Gondi|Noto Sans Math|Noto Sans Mayan Numerals|Noto Sans Mende Kikakui|Noto Sans Meroitic|Noto Sans Miao|Noto Sans Modi|Noto Sans Mongolian|Noto Sans Mro|Noto Sans Multani|Noto Sans NKo|Noto Sans Nabataean|Noto Sans Nandinagari|Noto Sans Newa|Noto Sans Nushu|Noto Sans Ogham|Noto Sans Old Hungarian|Noto Sans Old Italic|Noto Sans Old North Arabian|Noto Sans Old Permic|Noto Sans Old Persian|Noto Sans Old Sogdian|Noto Sans Old South Arabian|Noto Sans Old Turkic|Noto Sans Osage|Noto Sans Osmanya|Noto Sans Pahawh Hmong|Noto Sans Palmyrene|Noto Sans Pau Cin Hau|Noto Sans PhagsPa|Noto Sans Phoenician|Noto Sans Psalter Pahlavi|Noto Sans Rejang|Noto Sans Runic|Noto Sans Samaritan|Noto Sans Saurashtra|Noto Sans Sharada|Noto Sans Shavian|Noto Sans Siddham|Noto Sans SignWriting|Noto Sans Sogdian|Noto Sans Soyombo|Noto Sans Sunuwar|Noto Sans Syloti Nagri|Noto Sans Tagalog|Noto Sans Tagbanwa|Noto Sans Tai Le|Noto Sans Tai Viet|Noto Sans Takri|Noto Sans Tamil Supplement|Noto Sans Tifinagh|Noto Sans Tirhuta|Noto Sans Ugaritic|Noto Sans Vai|Noto Sans Wancho|Noto Sans Warang Citi|Noto Sans Yi|Noto Sans Zanabazar Square|Noto Znamenny Musical Notation|Numans|Nuosu SIL|Orbit|Orienta|Pathway Gothic One|Pattaya|Pavanam|Paytone One|Port Lligat Sans|Preahvihear|Qahiri|Questrial|Ramabhadra|Rationale|Reem Kufi Ink|Roboto Flex|RocknRoll One|Rubik Mono One|Ruluko|Rum Raisin|Russo One|Sankofa Display|Sawarabi Gothic|Secular One|Seymour One|Shanti|Share Tech|Shippori Antique|Shippori Antique B1|Sirivennela|Six Caps|Snippet|Special Gothic Condensed One|Special Gothic Expanded One|Spinnaker|Stick|Story Script|Strait|Tac One|Tauri|Telex|Tenali Ramakrishna|Tenor Sans|Text Me One|Timmana|Tiny5|Ubuntu Condensed|Varela|Varela Round|Viga|Voces|Voltaire|WDXL Lubrifont JP N|WDXL Lubrifont SC|WDXL Lubrifont TC|Wendy One|Wire One|Yusei Magic|ZCOOL KuaiLe|ZCOOL QingKe HuangYou|ZCOOL XiaoWei|Zen Kurenaido","r478":"Abhaya Libre|BioRhyme|BioRhyme Expanded|Eczar|Kaisei Tokumin|Lateef|Namdhinggo|Nanum Myeongjo|Neuton|Podkova|Shippori Mincho|Shippori Mincho B1|Solway","r4":"Abyssinica SIL|Adamina|Alice|Alike|Alike Angular|Alkalami|Almendra SC|Amethysta|Amiri Quran|Antic Didone|Antic Slab|Aoboshi One|Arbutus|Arbutus Slab|Artifika|Asar|Average|Bacasime Antique|Balthazar|Belgrano|Bellefair|Benne|Bentham|BhuTuka Expanded One|Bree Serif|Cactus Classical Serif|Cambo|Cantata One|Copse|Cutive|Danfo|Della Respira|Diphylleia|Donegal One|Esteban|Fauna One|Fenix|Fjord One|GFS Didot|Gabriela|Gilda Display|Gloock|Goudy Bookletter 1911|Graduate|Grandiflora One|Gulzar|Habibi|Headland One|Hedvig Letters Serif|Hina Mincho|Holtwood One SC|IM Fell DW Pica SC|IM Fell Double Pica SC|IM Fell English SC|IM Fell French Canon SC|IM Fell Great Primer SC|Jacques Francois|Joan|Jomolhari|Junge|Kiwi Maru|Kotta One|Kurale|Ledger|Libre Caslon Display|Lustria|Maiden Orange|Maname|Marcellus|Marcellus SC|Marko One|Mate SC|Montaga|New Tegomin|Noto Serif Ahom|Noto Serif Balinese|Noto Serif Dives Akuru|Noto Serif Dogra|Noto Serif Grantha|Noto Serif Khitan Small Script|Noto Serif Makasar|Noto Serif Old Uyghur|Noto Serif Ottoman Siyaq|Noto Serif Tangut|Noto Serif Todhri|Odor Mean Chey|Oranienbaum|Ovo|Padyakke Expanded One|Peddana|Peralta|Port Lligat Slab|Prata|Prociono|Quando|Ramaraja|Rhodium Libre|Rozha One|Sawarabi Mincho|Scope One|Sedan SC|Slabo 13px|Slabo 27px|Sree Krushnadevaraya|Stint Ultra Condensed|Stint Ultra Expanded|Stoke|Suez One|Suranna|Suravaram|Trocchi|Trykker|Uchen|Ultra|UoqMunThenKhung|Vast Shadow|Vidaloka|Wellfleet|Young Serif|Yuji Boku|Yuji Mai|Yuji Syuku|Zen Antique|Zen Antique Soft","s479i":"Advent Pro|Albert Sans|Alegreya Sans|Alegreya Sans SC|Alumni Sans|Alumni Sans SC|Ancizar Sans|Archivo|Asap|Asap Condensed|Barlow|Barlow Condensed|Barlow Semi Condensed|Be Vietnam Pro|Chiron Hei HK|Chivo|DM Sans|Elms Sans|Epilogue|Epunda Sans|Exo|Exo 2|Figtree|Fira Sans|Fira Sans Condensed|Fira Sans Extra Condensed|Gantari|Genos|Geom|Georama|Hanken Grotesk|Hubot Sans|Inter|Inter Tight|Jost|Kanit|Kufam|Lato|Libre Franklin|Livvic|Mona Sans|Montserrat|Montserrat Alternates|Montserrat Underline|Mulish|Noto Sans|Noto Sans Display|Nunito|Nunito Sans|Overpass|Pathway Extreme|Poppins|Prompt|Public Sans|REM|Raleway|Red Hat Display|Reddit Sans|Roboto|Roboto Condensed|Rubik|SUSE|Saira|Sansita|Savate|Schibsted Grotesk|Sofia Sans|Sofia Sans Condensed|Sofia Sans Extra Condensed|Sofia Sans Semi Condensed|Sour Gummy|Source Sans 3|Tomorrow|Urbanist|Winky Rough|Winky Sans|Work Sans|Ysabeau|Ysabeau Infant|Ysabeau Office|Zalando Sans|Zalando Sans Expanded|Zalando Sans SemiExpanded","s47i":"Afacad|Amaranth|Amarna|Andika|Archivo Narrow|Arimo|Arsenal|Arsenal SC|Atkinson Hyperlegible|B612|Bai Jamjuree|Cabin|Cambay|Cantarell|Carlito|Cascadia Code|Cascadia Mono|Chakra Petch|Cuprum|Economica|Fahkwang|Familjen Grotesk|Finlandica|GFS Neohellenic|Google Sans|IBM Plex Sans|IBM Plex Sans Condensed|Inclusive Sans|Inria Sans|Instrument Sans|Istok Web|Josefin Sans|Kantumruy Pro|KoHo|Kodchasan|Krub|Kulim Park|Marvel|Mohave|Niramit|Nobile|PT Sans|Philosopher|Puritan|Quantico|Quattrocento Sans|Radio Canada|Radio Canada Big|Rambla|Red Hat Text|Rosario|Sansation|Scada|Share|Thasadith|Tuffy|Ubuntu|Vend Sans","s479":"Afacad Flux|Akatab|Alan Sans|Alexandria|Beiruti|Biryani|Blinker|Cairo|Cairo Play|Catamaran|Chiron GoRound TC|Comme|Commissioner|Darker Grotesque|Doto|Encode Sans|Encode Sans Condensed|Encode Sans Expanded|Encode Sans SC|Encode Sans Semi Condensed|Encode Sans Semi Expanded|Geist|Geologica|Golos Text|Google Sans Flex|Gothic A1|Heebo|Kedebideri|Kumbh Sans|League Spartan|Lexend|Lexend Deca|Lexend Exa|Lexend Giga|Lexend Mega|Lexend Peta|Lexend Tera|Lexend Zetta|M PLUS 1|M PLUS 1p|M PLUS 2|M PLUS Rounded 1c|Mada|Martel Sans|Matangi|Maven Pro|Murecho|Nata Sans|Nokora|Noto Kufi Arabic|Noto Sans Arabic|Noto Sans Armenian|Noto Sans Bengali|Noto Sans Canadian Aboriginal|Noto Sans Cham|Noto Sans Cherokee|Noto Sans Devanagari|Noto Sans Ethiopic|Noto Sans Georgian|Noto Sans Gujarati|Noto Sans Gurmukhi|Noto Sans HK|Noto Sans Hebrew|Noto Sans JP|Noto Sans KR|Noto Sans Kannada|Noto Sans Khmer|Noto Sans Lao|Noto Sans Lao Looped|Noto Sans Malayalam|Noto Sans Meetei Mayek|Noto Sans Mono|Noto Sans Oriya|Noto Sans SC|Noto Sans Sinhala|Noto Sans Syriac|Noto Sans Syriac Eastern|Noto Sans Syriac Western|Noto Sans TC|Noto Sans Tamil|Noto Sans Telugu|Noto Sans Thaana|Noto Sans Thai|Noto Sans Thai Looped|Onest|Orbitron|Outfit|Recursive|Reddit Sans Condensed|Ruda|Saira Condensed|Saira Extra Condensed|Saira Semi Condensed|Sarpanch|Science Gothic|Smooch Sans|Tajawal|TikTok Sans|Tirra|Titillium Web|Truculenta|Unbounded|Vazirmatn|Yantramanav|Ysabeau SC|Zain|Zen Kaku Gothic Antique|Zen Kaku Gothic New|Zen Maru Gothic","h4":"Aguafina Script|Alex Brush|Allison|Allura|Annie Use Your Telescope|Architects Daughter|Are You Serious|Arizonia|Babylonica|Bad Script|Ballet|Beau Rivage|Berkshire Swash|Beth Ellen|Bilbo|Bilbo Swash Caps|Birthstone|Birthstone Bounce|Bonbon|Bonheur Royale|Borel|Butterfly Kids|Calligraffitti|Caramel|Carattere|Caveat Brush|Cedarville Cursive|Cherish|Chilanka|Clicker Script|Comforter|Comforter Brush|Coming Soon|Condiment|Cookie|Courgette|Covered By Your Grace|Crafty Girls|Damion|Dawning of a New Day|Dekko|Delicious Handrawn|Delius|Delius Swash Caps|Devonshire|Dr Sugiyama|Eagle Lake|East Sea Dokdo|Engagement|Ephesis|Estonia|Euphoria Script|Explora|Felipa|Festive|Fleur De Leah|Fuggles|Gamja Flower|Give You Glory|Gloria Hallelujah|Gochi Hand|Grand Hotel|Grape Nuts|Great Vibes|Grechen Fuemen|Grey Qo|Hachi Maru Pop|Handlee|Herr Von Muellerhoff|Hi Melody|Homemade Apple|Hurricane|Iansui|Imperial Script|Indie Flower|Ingrid Darling|Inspiration|Island Moments|Italianno|Itim|Jim Nightshade|Julee|Just Another Hand|Just Me Again Down Here|Kapakana|Kaushan Script|Kavivanar|Kings|Klee One|Kolker Brush|Kristi|La Belle Aurore|Lakki Reddy|Lavishly Yours|League Script|Leckerli One|Licorice|Liu Jian Mao Cao|Long Cang|Love Light|Loved by the King|Lovers Quarrel|Lugrasimo|Lumanosimo|Luxurious Script|Ma Shan Zheng|Mansalva|Marck Script|Mea Culpa|Meddon|Meie Script|Meow Script|Miss Fajardose|Monsieur La Doulaise|MonteCarlo|Montez|Moon Dance|Mr Bedfort|Mr Dafoe|Mr De Haviland|Mrs Saint Delafield|Mrs Sheppards|Ms Madi|My Soul|Mynerve|Nanum Brush Script|Nanum Pen Script|Neonderthaw|Nerko One|Neucha|Niconne|Norican|Nothing You Could Do|Ole|Oooh Baby|Over the Rainbow|Pacifico|Pangolin|Parisienne|Passions Conflict|Patrick Hand|Patrick Hand SC|Permanent Marker|Petemoss|Petit Formal Script|Pinyon Script|Playwrite AR|Playwrite AR Guides|Playwrite AU NSW|Playwrite AU NSW Guides|Playwrite AU QLD|Playwrite AU QLD Guides|Playwrite AU SA|Playwrite AU SA Guides|Playwrite AU TAS|Playwrite AU TAS Guides|Playwrite AU VIC|Playwrite AU VIC Guides|Playwrite BE VLG|Playwrite BE VLG Guides|Playwrite BE WAL|Playwrite BE WAL Guides|Playwrite BR|Playwrite BR Guides|Playwrite CA|Playwrite CA Guides|Playwrite CL|Playwrite CL Guides|Playwrite CO|Playwrite CO Guides|Playwrite CU|Playwrite CU Guides|Playwrite CZ|Playwrite CZ Guides|Playwrite DE Grund|Playwrite DE Grund Guides|Playwrite DE LA|Playwrite DE LA Guides|Playwrite DE SAS|Playwrite DE SAS Guides|Playwrite DE VA|Playwrite DE VA Guides|Playwrite DK Loopet|Playwrite DK Loopet Guides|Playwrite DK Uloopet|Playwrite DK Uloopet Guides|Playwrite ES|Playwrite ES Deco|Playwrite ES Deco Guides|Playwrite ES Guides|Playwrite FR Moderne|Playwrite FR Moderne Guides|Playwrite FR Trad|Playwrite FR Trad Guides|Playwrite HR|Playwrite HR Guides|Playwrite HR Lijeva|Playwrite HR Lijeva Guides|Playwrite HU|Playwrite HU Guides|Playwrite ID|Playwrite ID Guides|Playwrite IE|Playwrite IE Guides|Playwrite IN|Playwrite IN Guides|Playwrite IS|Playwrite IS Guides|Playwrite IT Moderna|Playwrite IT Moderna Guides|Playwrite IT Trad|Playwrite IT Trad Guides|Playwrite MX|Playwrite MX Guides|Playwrite NG Modern|Playwrite NG Modern Guides|Playwrite NL|Playwrite NL Guides|Playwrite NO|Playwrite NO Guides|Playwrite NZ|Playwrite NZ Guides|Playwrite PE|Playwrite PE Guides|Playwrite PL|Playwrite PL Guides|Playwrite PT|Playwrite PT Guides|Playwrite RO|Playwrite RO Guides|Playwrite SK|Playwrite SK Guides|Playwrite TZ|Playwrite TZ Guides|Playwrite US Modern|Playwrite US Modern Guides|Playwrite US Trad|Playwrite US Trad Guides|Playwrite VN|Playwrite VN Guides|Playwrite ZA|Playwrite ZA Guides|Praise|Princess Sofia|Puppies Play|Quintessential|Qwigley|Rancho|Redressed|Reenie Beanie|Rochester|Rock Salt|Romanesco|Rouge Script|Ruge Boogie|Ruthie|Sacramento|Sassy Frass|Satisfy|Schoolbell|Sedgwick Ave|Sedgwick Ave Display|Send Flowers|Shadows Into Light|Shadows Into Light Two|Shalimar|Short Stack|Slackside One|Smooch|Sofia|Solitreo|Splash|Square Peg|Sriracha|Stalemate|Style Script|Sue Ellen Francisco|Sunshiney|Swanky and Moo Moo|Tapestry|The Girl Next Door|Twinkle Star|Updock|Vibur|Vujahday Script|Waiting for the Sunrise|Walter Turncoat|Water Brush|Waterfall|Whisper|WindSong|Yellowtail|Yesteryear|Yomogi|Yuji Hentaigana Akari|Yuji Hentaigana Akebono|Zeyada|Zhi Mang Xing","r479i":"Alegreya|Alegreya SC|Aleo|Ancizar Serif|Besley|Bitter|Bodoni Moda|Bodoni Moda SC|Chiron Sung HK|Crimson Pro|Epunda Slab|Fraunces|Grenze|Labrada|Lisu Bosa|Literata|Merriweather|Noto Serif|Noto Serif Display|Noto Serif Tamil|Petrona|Piazzolla|Playfair|Playfair Display|Playfair Display SC|Roboto Serif|Rokkitt|Source Serif 4|Taviraj|Texturina|Trirong|Vollkorn|Wittgenstein","d47":"Alkatra|Allan|Arima|Astloch|Atma|Cabin Sketch|Cherry Swash|Comfortaa|Comic Relief|Corben|DynaPuff|Goldman|Gorditas|Kalnia Glaze|Karantina|Lemonada|Marhey|Mountains of Christmas|Oleo Script|Oleo Script Swash Caps|Pixelify Sans|Ranga|Red Rose|Redacted Script|Rowdies|Silkscreen|Skranji|Srisakdi|Stardos Stencil|Trochut|Unkempt","s478":"Almarai|Anaheim|Anek Bangla|Anek Devanagari|Anek Gujarati|Anek Gurmukhi|Anek Kannada|Anek Latin|Anek Malayalam|Anek Odia|Anek Tamil|Anek Telugu|Assistant|Asta Sans|Bricolage Grotesque|Changa|Chathura|Dosis|Fustat|Gemunu Libre|Khula|Manrope|Moderustic|Momo Trust Sans|Mukta|Mukta Mahee|Mukta Malar|Mukta Vaani|Nanum Gothic|Narnoor|National Park|Ojuju|Parkinsans|Sen|Sono|Sora|Stick No Bills|Syne|TASA Explorer|TASA Orbiter|Trispace|Wix Madefor Display","r47i":"Almendra|Amiri|Arvo|Baskervville|Brygada 1918|Caladea|Caudex|Charis SIL|Cormorant|Cormorant Garamond|Cormorant Infant|Crimson Text|Dai Banna SIL|Gelasio|Gentium Book Plus|Gentium Plus|IBM Plex Serif|Ibarra Real Nova|Inria Serif|Josefin Slab|Libertinus Serif|Libre Baskerville|Libre Bodoni|Lora|Noticia Text|PT Serif|Poltawski Nowy|Rasa|STIX Two Text|Tinos|Unna|Volkhov|Yrsa|Zilla Slab","d4i":"Alumni Sans Inline One|Changa One|Fruktur|Oregano|Zen Loop","h47":"Amatic SC|Amita|Caveat|Charm|Charmonman|Corinthia|Dancing Script|Delius Unicase|Edu AU VIC WA NT Arrows|Edu AU VIC WA NT Dots|Edu AU VIC WA NT Guides|Edu AU VIC WA NT Hand|Edu AU VIC WA NT Pre|Edu NSW ACT Cursive|Edu NSW ACT Foundation|Edu NSW ACT Hand Pre|Edu QLD Beginner|Edu QLD Hand|Edu SA Beginner|Edu SA Hand|Edu TAS Beginner|Edu VIC WA NT Beginner|Edu VIC WA NT Hand|Edu VIC WA NT Hand Pre|Fuzzy Bubbles|Gaegu|Gwendolyn|Kalam|LXGW WenKai TC|Nanum Gothic Coding|Qwitcher Grypen|Tangerine|The Nautigal","r478i":"Andada Pro|EB Garamond|Faustina|Manuale|Newsreader|Platypi|Spectral|Spectral SC","r47":"Annapurna SIL|Aref Ruqaa|Aref Ruqaa Ink|Asul|BIZ UDMincho|BIZ UDPMincho|Baskervville SC|Bona Nova|Bona Nova SC|Brawler|Buenard|Cardo|Cormorant SC|Cormorant Unicase|Cormorant Upright|David Libre|Domine|Enriqueta|Glegoo|Gowun Batang|Gupter|Halant|Inika|Judson|Kadwa|Kaisei Decol|Kaisei HarunoUmi|Kaisei Opti|Kalnia|Kameron|Karma|Kay Pho Du|Kreon|Laila|Libre Caslon Text|Lusitana|Maitree|Markazi Text|Mirza|Montagu Slab|Noto Naskh Arabic|Noto Nastaliq Urdu|Noto Serif Khojki|Noto Serif NP Hmong|Noto Serif Oriya|Noto Serif Toto|Noto Serif Vithkuqi|Noto Serif Yezidi|Old Standard TT|Parastoo|Pridi|Quattrocento|Rufina|Ruwudu|Sahitya|Scheherazade New|Sumana|Sura|Tai Heritage Pro|Zilla Slab Highlight","m47i":"Anonymous Pro|B612 Mono|Courier Prime|Cousine|IBM Plex Mono|Intel One Mono|Lilex|Red Hat Mono|Roboto Mono|Sometype Mono|Space Mono|Spline Sans Mono|Ubuntu Mono|Ubuntu Sans Mono|Victor Mono","d479i":"Anybody|Grandstander|MuseoModerno|Overlock|Tourney","r4i":"Arapey|Bevan|Castoro|Crete Round|DM Serif Display|DM Serif Text|Fanwood Text|IM Fell DW Pica|IM Fell Double Pica|IM Fell English|IM Fell French Canon|IM Fell Great Primer|Instrument Serif|Linden Hill|Mate|PT Serif Caption|Poly|Radley|Rosarivo|Sanchez|Sedan|Sorts Mill Goudy|Tiro Bangla|Tiro Devanagari Hindi|Tiro Devanagari Marathi|Tiro Devanagari Sanskrit|Tiro Gurmukhi|Tiro Kannada|Tiro Tamil|Tiro Telugu","s478i":"Atkinson Hyperlegible Mono|Atkinson Hyperlegible Next|Funnel Sans|Glory|Host Grotesk|K2D|Karla|Merriweather Sans|Open Sans|Plus Jakarta Sans|Proza Libre|Rethink Sans|SUSE Mono|Sarabun|Teachers|Ubuntu Sans|Wix Madefor Text","d47i":"Averia Libre|Averia Sans Libre|Averia Serif Libre|Balsamiq Sans|Bellota|Bellota Text|Expletus Sans|Lobster Two","m479i":"Azeret Mono|Chivo Mono|Source Code Pro","d478":"Baloo 2|Baloo Bhai 2|Baloo Bhaijaan 2|Baloo Bhaina 2|Baloo Chettan 2|Baloo Da 2|Baloo Paaji 2|Baloo Tamma 2|Baloo Tammudu 2|Baloo Thambi 2|Funnel Display|Life Savers|Oxanium|Tillana|Turret Road","d479":"Battambang|Big Shoulders|Big Shoulders Inline|Big Shoulders Stencil|Bitcount|Bitcount Grid Double|Bitcount Grid Double Ink|Bitcount Grid Single|Bitcount Grid Single Ink|Bitcount Ink|Bitcount Prop Double|Bitcount Prop Double Ink|Bitcount Prop Single|Bitcount Prop Single Ink|Bitcount Single|Bitcount Single Ink|Cinzel Decorative|Foldit|Gabarito|Gluten|Grenze Gotisch|Handjet|Linefont|Passion One|Phudu|Sansita Swashed|Tektur|Wavefont","d3":"Buda","h479":"Cause|Merienda","r479":"Cinzel|Frank Ruhl Libre|Hahmlet|Hanuman|Hepta Slab|Imbue|Inknut Antiqua|Koh Santepheap|Martel|Noto Rashi Hebrew|Noto Serif Armenian|Noto Serif Bengali|Noto Serif Devanagari|Noto Serif Ethiopic|Noto Serif Georgian|Noto Serif Gujarati|Noto Serif Gurmukhi|Noto Serif HK|Noto Serif Hebrew|Noto Serif Hentaigana|Noto Serif JP|Noto Serif KR|Noto Serif Kannada|Noto Serif Khmer|Noto Serif Lao|Noto Serif Malayalam|Noto Serif SC|Noto Serif Sinhala|Noto Serif TC|Noto Serif Telugu|Noto Serif Thai|Noto Serif Tibetan|Roboto Slab|Suwannaphum|Tienne|Vesper Libre|Vollkorn SC|Zen Old Mincho","d48":"Coda|Sniglet","h47i":"Comic Neue|Mali","r49":"Coustard","m4":"Cutive Mono|Libertinus Mono|Major Mono Display|Monofett|Nova Mono|Oxygen Mono|PT Mono|Share Tech Mono|Sixtyfour|Sixtyfour Convergence|Syne Mono|VT323|Workbench","m4i":"DM Mono|Fragment Mono|Xanh Mono","d49":"Elsie|Elsie Swash Caps|Londrina Solid","m47":"Fira Code|Fira Mono|Kode Mono|LXGW WenKai Mono TC|Lekton|M PLUS 1 Code|Overpass Mono","h4i":"Fondamento|Playwrite AT|Playwrite AT Guides|Playwrite GB J|Playwrite GB J Guides|Playwrite GB S|Playwrite GB S Guides","m479":"Geist Mono|Inconsolata|Reddit Mono","m478i":"Google Sans Code|JetBrains Mono","m478":"Martian Mono","h478":"Playpen Sans|Playpen Sans Arabic|Playpen Sans Deva|Playpen Sans Hebrew|Playpen Sans Thai","d478i":"Shantell Sans","d49i":"Simonetta","d7":"UnifrakturCook"};
+const GF_KIND={s:'sans',r:'serif',d:'display',h:'hand',m:'mono'}, GFONTS=new Map();
+Object.entries(GF_CATALOGUE).forEach(([k,l])=>{ const w=[...k.slice(1).replace('i','')].map(x=>x*100); l.split('|').forEach(n=>GFONTS.set(n,{kind:GF_KIND[k[0]],w,i:k.endsWith('i')})); });
+const CORE_FONTS=new Set(FONTS);                          // these arrive with the page
+const myFonts=new Map();                                  // the ones you added: family -> [{id,family,weight,italic,file,blob}]
+const fontKind=f=> myFonts.has(f)?'yours':GFONTS.has(f)?GFONTS.get(f).kind:f==='DEVOTTE'?'display':'sans';
+const cleanFont=s=>String(s||'').replace(/['"\\;<>{}|]+/g,'').replace(/\s+/g,' ').trim().slice(0,60);
+const fontStack=f=> f? `'${cleanFont(f)}',${({mono:'monospace',serif:'serif'})[fontKind(f)]||'sans-serif'}`
   : '-apple-system,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif';
+const allFonts=()=>[...new Set([...myFonts.keys(),...FONTS,...[...GFONTS.keys()].sort((a,b)=>a.localeCompare(b))])];
+const WEIGHT_NAMES={100:'Thin',200:'Extra light',300:'Light',400:'Regular',500:'Medium',600:'Semibold',700:'Bold',800:'Extra bold',900:'Black'};
+/* the weights the Weight menu offers for a family, as [value, name] */
+function weightsFor(f){
+  const mine=myFonts.get(f);
+  if(mine){ const set=new Set(); mine.forEach(r=>{ const [lo,hi]=String(r.weight).split(' ').map(Number); if(hi){ for(let w=Math.ceil(lo/100)*100;w<=hi;w+=100)set.add(w); } else set.add(lo); });
+    const l=[...set].sort((a,b)=>a-b); if(!l.some(w=>w>=600))l.push(700); return l.map(w=>[w,WEIGHT_NAMES[Math.min(9,Math.max(1,Math.round(w/100)))*100]]); }
+  const g=GFONTS.get(f), hv=CORE_FONTS.has(f)?HEAVY[f]:g&&g.w.find(w=>w>=800);
+  return [[400,'Regular'],[700,'Bold'],...(hv?[[hv,'Black']]:[])]; }
+const nearestWeight=(f,w)=>{ const l=weightsFor(f).map(x=>x[0]); w=+w||400; return String(l.includes(w)?w:l.reduce((p,c)=>Math.abs(c-w)<Math.abs(p-w)?c:p)); };
+const gfQuery=(f,g)=>'family='+encodeURIComponent(f).replace(/%20/g,'+')+(g.i?':ital,wght@'+[0,1].flatMap(i=>g.w.map(w=>i+','+w)).join(';'):g.w.length===1&&g.w[0]===400?'':':wght@'+g.w.join(';'));
+const fontJobs=new Map(), fontFailed=new Set();
+/* make sure a Google family is on its way; resolves to false when it could not be fetched */
+function wantFont(f){
+  if(!f||CORE_FONTS.has(f)||myFonts.has(f)||!GFONTS.has(f))return null;
+  if(fontJobs.has(f))return fontJobs.get(f);
+  const l=document.createElement('link'); l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?'+gfQuery(f,GFONTS.get(f))+'&display=swap';
+  const job=new Promise(res=>{ l.onload=()=>res(true); l.onerror=()=>res(false); }); fontJobs.set(f,job); document.head.appendChild(l);
+  job.then(ok=>{ if(ok){ fontFailed.delete(f); fontArrived(f); } else { fontFailed.add(f); l.remove(); setTimeout(()=>fontJobs.delete(f),15000); } });   // offline: try again later
+  return job; }
+function fontArrived(f){ if(!document.fonts||!document.fonts.load)return; Promise.all(weightsFor(f).map(([w])=>document.fonts.load(`${w} 24px "${f}"`).catch(()=>{}))).then(()=>{ if(!state||drag||nudgeT||document.querySelector('#page .editing'))return; renderCanvas(); if(typeof ws!=='undefined'&&ws.tab==='export')renderPreflight(); }); }
+const fontKnown=f=>!f||CORE_FONTS.has(f)||myFonts.has(f)||GFONTS.has(f);
+
+/* ---------- your own fonts ----------
+   Kept in their own small database in this browser, and packed into the .bak of every zine that uses them. */
+const FONT_EXT=/\.(ttf|otf|woff2?)$/i;
+const fontStore=(()=>{ let db=null; const mem=new Map();
+  const open=()=>new Promise(res=>{ let done=false; const fin=()=>{ if(!done){ done=true; res(); } };
+    try{ const r=indexedDB.open('makezines-fonts',1); r.onupgradeneeded=()=>r.result.createObjectStore('f'); r.onsuccess=()=>{ db=r.result; fin(); }; r.onerror=r.onblocked=fin; setTimeout(fin,3000); }catch(e){ fin(); } });
+  const tx=(mode,fn)=>new Promise((res,rej)=>{ const t=db.transaction('f',mode), q=fn(t.objectStore('f')); t.oncomplete=()=>res(q.result); t.onerror=t.onabort=()=>rej(t.error||q.error); });
+  return { open,
+    async put(r){ mem.set(r.id,r); if(!db)return false; try{ await tx('readwrite',s=>s.put(r,r.id)); return true; }catch(e){ return false; } },
+    async del(id){ mem.delete(id); if(db)try{ await tx('readwrite',s=>s.delete(id)); }catch(e){} },
+    async all(){ if(db)try{ return await tx('readonly',s=>s.getAll()); }catch(e){} return [...mem.values()]; } }; })();
+async function inflate(u8){ return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()); }
+const fontFromName=file=>{ const base=String(file||'').replace(/\.[^.]+$/,'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_-]+/g,' ').trim();
+  const W=[[/\b(thin|hairline)\b/i,100],[/\b(extra|ultra) ?light\b/i,200],[/\blight\b/i,300],[/\bmedium\b/i,500],[/\b(semi|demi) ?bold\b/i,600],[/\b(extra|ultra) ?bold\b/i,800],[/\b(black|heavy)\b/i,900],[/\bbold\b/i,700]], hit=W.find(([r])=>r.test(base));
+  const fam=base.replace(/\b(thin|hairline|((extra|ultra|semi|demi) ?)?(light|bold)|medium|black|heavy|regular|italic|oblique|variable ?font|web ?font)\b/gi,'').replace(/\s+/g,' ').trim();
+  return { family:fam||base||'My font', weight:hit?hit[1]:400, italic:/\b(italic|oblique)\b/i.test(base) }; };
+/* family, weight and style from inside the file; WOFF2 is compressed in a way a page cannot open, so its file name is used */
+async function fontInfo(buf,file){
+  const guess=fontFromName(file), out=Object.assign({},guess), d=new DataView(buf);
+  try{ const sig=d.getUint32(0), woff=sig===0x774F4646; if(sig===0x774F4632)return out;
+    const n=d.getUint16(woff?12:4), tab={};
+    for(let i=0;i<n;i++){ const o=(woff?44:12)+i*(woff?20:16), tag=String.fromCharCode(...new Uint8Array(buf,o,4)); tab[tag]=woff?[d.getUint32(o+4),d.getUint32(o+8),d.getUint32(o+12)]:[d.getUint32(o+8),d.getUint32(o+12)]; }
+    const get=async tag=>{ const x=tab[tag]; if(!x)return null; let u=new Uint8Array(buf,x[0],x[1]); if(woff&&x[1]<x[2])u=await inflate(u); return new DataView(u.buffer,u.byteOffset,u.byteLength); };
+    const nm=await get('name'); if(nm){ const c=nm.getUint16(2), at=nm.getUint16(4), found={};
+      for(let i=0;i<c;i++){ const o=6+i*12, plat=nm.getUint16(o), id=nm.getUint16(o+6), len=nm.getUint16(o+8), off=at+nm.getUint16(o+10); if(id!==1&&id!==16)continue; let s='';
+        if(plat===1)for(let k=0;k<len;k++)s+=String.fromCharCode(nm.getUint8(off+k)); else for(let k=0;k+1<len;k+=2)s+=String.fromCharCode(nm.getUint16(off+k));
+        if(!found[id]||plat===3&&nm.getUint16(o+4)===0x409)found[id]=s; }
+      const f=cleanFont(found[16]||found[1]); if(f)out.family=f; }
+    const os=await get('OS/2'); if(os){ let w=os.getUint16(4); if(w<10)w*=100; if(w>=1&&w<=1000)out.weight=w; out.italic=!!(os.getUint16(62)&1); }
+    const fv=await get('fvar'); if(fv){ const at=fv.getUint16(4), c=fv.getUint16(8), sz=fv.getUint16(10); for(let i=0;i<c;i++){ const o=at+i*sz; if(fv.getUint32(o)===0x77676874)out.weight=Math.round(fv.getInt32(o+4)/65536)+' '+Math.round(fv.getInt32(o+12)/65536); } }
+  }catch(e){}
+  return out; }
+async function registerFont(r,buf){                       // throws when the browser cannot use the file
+  const face=new FontFace(`"${r.family}"`,buf||await r.blob.arrayBuffer(),{weight:String(r.weight),style:r.italic?'italic':'normal',display:'swap'}); await face.load();
+  const list=myFonts.get(r.family)||[], old=list.find(x=>x.id===r.id); if(old&&old.face)document.fonts.delete(old.face); document.fonts.add(face); r.face=face;
+  myFonts.set(r.family,[...list.filter(x=>x.id!==r.id),r].sort((a,b)=>parseInt(a.weight)-parseInt(b.weight))); }
+const fontRec=(family,weight,italic,file,blob)=>({id:[family,weight,italic?'i':'n'].join('|'),family,weight:String(weight),italic:!!italic,file:String(file||''),blob});
+async function keepFont(r){ const {face,...rest}=r; return fontStore.put(rest); }
+async function addFontFiles(files){
+  const fams=[], bad=[]; let kept=true;
+  for(const f of files){ try{ if(!FONT_EXT.test(f.name)||f.size>40e6)throw 0;
+      const buf=await f.arrayBuffer(), i=await fontInfo(buf,f.name); let fam=cleanFont(i.family)||'My font'; if(CORE_FONTS.has(fam)||GFONTS.has(fam))fam+=' (yours)';
+      const r=fontRec(fam,i.weight,i.italic,f.name,new Blob([buf],{type:'application/octet-stream'})); await registerFont(r,buf); if(!await keepFont(r))kept=false; if(!fams.includes(fam))fams.push(fam); }
+    catch(e){ bad.push(f.name); } }
+  if(fams.length){ const e=el(); if(e&&e.type==='text'&&fams.length===1)pickFont(fams[0]); else if(state)renderCanvas(); if($('fontMenuBk')&&$('fontMenuBk').classList.contains('show'))renderFontList($('fmSearch').value); }
+  const names=fams.map(escapeHtml).join(', ');
+  toast((fams.length?`Added ${names}.`:'')+(bad.length?` ${escapeHtml(bad.join(', '))} could not be opened as a font. Use a TTF, OTF, WOFF or WOFF2 file.`:'')+(fams.length&&!kept?' This browser did not store it, so it will be gone when you close the page.':''),bad.length||!kept?'err':'ok');
+  return fams; }
+async function removeMyFont(f){
+  const used=docs.some(d=>{ const s=d.state||(d.id===state.id?state:null); return s&&s.pages.some(p=>p.elements.some(e=>e.type==='text'&&e.font===f)); });
+  const v=await ask({title:`Remove ${f}?`,body:used?'A zine you have open uses it. That text will change to a standard font until you add the file again.':'Zines that use it will show a standard font until you add the file again.',buttons:[['Cancel',null],['Remove font','x','danger']]}); if(!v)return false;
+  for(const r of myFonts.get(f)||[]){ if(r.face)document.fonts.delete(r.face); await fontStore.del(r.id); } myFonts.delete(f); renderCanvas(); renderInspector(); return true; }
+async function loadMyFonts(){ for(const r of await fontStore.all())try{ await registerFont(r); }catch(e){} if(myFonts.size&&state){ renderAll(); } }
+const fontsIn=st=>new Set(st.pages.flatMap(p=>p.elements.filter(e=>e.type==='text'&&e.font).map(e=>e.font)));
+async function packFonts(st){ const out=[]; for(const f of fontsIn(st))for(const r of myFonts.get(f)||[])out.push({family:r.family,weight:r.weight,italic:r.italic,file:r.file,data:await blobToDataURL(r.blob)}); return out; }
+async function unpackFonts(list){ for(const x of Array.isArray(list)?list:[])try{ const fam=cleanFont(x.family), w=/^\d{1,4}( \d{1,4})?$/.test(x.weight)?x.weight:'400'; if(!fam||CORE_FONTS.has(fam)||GFONTS.has(fam))continue;
+    const r=fontRec(fam,w,x.italic,x.file,dataURLtoBlob(x.data)); if((myFonts.get(fam)||[]).some(y=>y.id===r.id))continue; await registerFont(r); await keepFont(r); }catch(e){} }
 const ROLES=['title','page-title','cover-title','cover-byline','caption','quote','name','bio','reflection','note','credits','back-cover','copyright','page-number','custom'];
 const roleLabel=r=>r.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());   // 'cover-title' -> 'Cover title'
 const LS_KEY='zineit_autosave', LS_BAK='zineit_lastbak';
@@ -2620,7 +2722,7 @@ function toast(msg,kind){ const t=$('toast'); t.textContent=''; t.insertAdjacent
   t.className='show'+(kind?' '+kind:''); clearTimeout(toastT); toastT=setTimeout(()=>t.className='',4200); }
 function setSaveState(cls,txt){ $('saveState').className=cls; $('saveStateTxt').textContent=txt; }
 let saveT;
-function touch(){ state.meta.modified=new Date().toISOString(); state.touched=true; dirty=true; setSaveState('saving','Saving\u2026');
+function touch(){ clearTimeout(nudgeT); nudgeT=0; state.meta.modified=new Date().toISOString(); state.touched=true; dirty=true; setSaveState('saving','Saving\u2026');
   undoPush();
   clearTimeout(saveT); saveT=setTimeout(persist,700); }
 setInterval(()=>{ if(state&&dirty) persist(); },30000);
@@ -2790,7 +2892,7 @@ async function buildBakJson(st){
     if(!full) return {err:'could not read photo data'};
     assetData[id]={ full, preview: rec.preview?await blobToDataURL(rec.preview):null };
   }
-  return { json: JSON.stringify(Object.assign({},st,{ver:4,assetData,cover:coverCache[st.id]||null,backedUp:new Date().toISOString()})) };
+  return { json: JSON.stringify(Object.assign({},st,{ver:4,assetData,fonts:await packFonts(st),cover:coverCache[st.id]||null,backedUp:new Date().toISOString()})) };
 }
 /* ---------- file naming ----------
    Exports:  Project Title_Made with MakeZines_YYYY-MM-DD_HH-MM
@@ -2883,7 +2985,7 @@ async function restoreFiles(files){
     if(many)toast(`Restoring ${n+1} of ${jobs.length}\u2026`);
     let p; try{ p=JSON.parse(await readAs(blob,'Text')); }catch(e){ if(!many){ toast(NOT,'err'); return false; } bad.push('one file'); continue; }
     const err=validateProject(p); if(err){ if(!many){ toast('Could not restore it: '+escapeHtml(err)+'.','err'); return false; } bad.push((p.meta&&p.meta.name)||'one file'); continue; }
-    const data=p.assetData||{}, cover=p.cover, made=p.backedUp; ['assetData','reference','manifest','cover','backedUp'].forEach(k=>delete p[k]);
+    const data=p.assetData||{}, cover=p.cover, made=p.backedUp; await unpackFonts(p.fonts); ['fonts','assetData','reference','manifest','cover','backedUp'].forEach(k=>delete p[k]);
     const st=migrate(p); st.touched=true; if(!st.id)st.id=uid();
     let i=docs.findIndex(d=>d.id===st.id); if(i===docIx&&dirty)await persist();
     const old=await library.get(st.id).catch(()=>null), here=old||i>=0;
@@ -3081,7 +3183,7 @@ function placeAssetsOnPage(ids,pg,cx,cy,targetId){
    One definition for how text, shapes and photo looks appear, used by the page, the
    timeline, printing and every export. */
 const TEXT_LH=1.32;
-function textCss(e){ return { fontFamily:fontStack(e.font), fontWeight:e.weight||'400', color:e.color||INK, lineHeight:e.lh||TEXT_LH,
+function textCss(e){ wantFont(e.font); return { fontFamily:fontStack(e.font), fontWeight:e.weight||'400', color:e.color||INK, lineHeight:e.lh||TEXT_LH,
   letterSpacing:e.ls?(e.ls/1000)+'em':'normal', fontStyle:e.italic?'italic':'normal', textTransform:e.caps?'uppercase':'none' }; }
 function shapeCss(e,px){ const sw=(e.sw||0)/72*px; return { backgroundColor:e.fill&&e.fill!=='none'?e.fill:'transparent',
   borderRadius:e.shape==='ellipse'?'50%':((e.r||0)*px)+'px', border:sw>0?`${sw}px solid ${e.stroke||INK}`:'none', boxSizing:'border-box' }; }
@@ -3151,7 +3253,8 @@ function lookedImage(im,e,iw,ih){                          // the same matrix on
 /* the web fonts used in the zine must be loaded before a canvas can draw them */
 async function ensureFonts(){
   if(!document.fonts||!document.fonts.load)return;
-  const want=new Set();
+  const want=new Set(), far=[...fontsIn(state)].map(wantFont).filter(Boolean);
+  if(far.length)await Promise.race([Promise.all(far),new Promise(r=>setTimeout(r,10000))]);
   state.pages.forEach(p=>p.elements.forEach(e=>{ if(e.type==='text')want.add(`${e.italic?'italic ':''}${e.weight||400} 24px "${e.font||'Inter'}"`); }));
   await Promise.race([Promise.all([...want].map(f=>document.fonts.load(f).catch(()=>{}))), new Promise(r=>setTimeout(r,5000))]);
 }
@@ -4272,7 +4375,7 @@ function updateSelectionDom(){
     r.addEventListener('pointerdown',ev=>startDrag(ev,selPg,e.id,'rot')); d.appendChild(r);
   }
 }
-function select(pg,id,opt){ selPg=pg; selId=id; updateSelectionDom(); renderInspector(); syncSelectedTab(id!=null && !(opt&&opt.stay)); syncPhone(); }
+function select(pg,id,opt){ if(selGuide!=null&&id!=null){ selGuide=null; renderUserGuides(); } selPg=pg; selId=id; updateSelectionDom(); renderInspector(); syncSelectedTab(id!=null && !(opt&&opt.stay)); syncPhone(); }
 /* The "Selected" tab only appears when a photo or text is actually selected,
    so the tab row stays uncrowded. Clicking an element surfaces its Selection panel. */
 function syncSelectedTab(surface){
@@ -4430,7 +4533,7 @@ function renderUserGuides(){
   const f=fmt();
   (state.settings.userGuides||[]).forEach((g,i)=>{
     const d=document.createElement('div');
-    d.className='uguide '+g.axis;
+    d.className='uguide '+g.axis+(i===selGuide?' on':'');
     if(g.axis==='h'){ d.style.top=(g.pos*scale)+'px'; }
     else { d.style.left=(g.pos*scale)+'px'; }
     d.title=g.axis==='h'? `Horizontal guide · ${g.pos.toFixed(2)} in` : `Vertical guide · ${g.pos.toFixed(2)} in`;
@@ -4441,7 +4544,7 @@ function renderUserGuides(){
 let guideDrag=null;
 function startGuideDrag(ev,i){
   ev.preventDefault(); ev.stopPropagation();
-  guideDrag={i, host:$('pageHost').getBoundingClientRect()};
+  settleNudge(); leaveField(); if(selId!=null)select(selPg,null); selGuide=i; guideDrag={i, host:$('pageHost').getBoundingClientRect()};
   window.addEventListener('pointermove',moveGuide);
   window.addEventListener('pointerup',endGuideDrag,{once:true});
 }
@@ -4458,69 +4561,89 @@ function clampG(v,max){ return Math.max(0, Math.min(max, Math.round(v*100)/100))
 function endGuideDrag(){
   window.removeEventListener('pointermove',moveGuide);
   const g=state.settings.userGuides[guideDrag.i];
-  if(g&&g._off){ state.settings.userGuides.splice(guideDrag.i,1); toast('Guide removed.'); }
+  if(g&&g._off){ state.settings.userGuides.splice(guideDrag.i,1); selGuide=null; toast('Guide removed.'); }
   guideDrag=null; renderUserGuides(); touch();
 }
 function addGuideFromRuler(ev,axis){
   const r=$('pageHost').getBoundingClientRect();
   const pos = axis==='h' ? clampG((ev.clientY-r.top)/scale, canvasSize().h)
                          : clampG((ev.clientX-r.left)/scale, canvasSize().w);
-  state.settings.userGuides.push({axis,pos});
+  state.settings.userGuides.push({axis,pos}); if(selId!=null)select(selPg,null); selGuide=state.settings.userGuides.length-1;
   renderUserGuides(); touch();
-  toast(`${axis==='h'?'Horizontal':'Vertical'} guide added. Drag it off the page to remove it.`);
+  toast(`${axis==='h'?'Horizontal':'Vertical'} guide added. Arrow keys move it. Drag it off the page to remove it.`);
 }
 /* ================= FONT PICKER — every font previews as itself ================= */
-function fontCategory(f){
-  return /Mono|Inconsolata|Courier|VT323/.test(f)?'mono'
-    : /Serif|Garamond|Baskerville|Playfair|Lora|Merriweather|Crimson|Abril|Fraunces|Newsreader|Spectral|Bitter|Zilla Slab|Slab|Alegreya|Instrument Serif/.test(f)?'serif'
-    : /Amatic|Caveat|Shadows|Permanent|Special/.test(f)?'hand':'sans';
-}
+const FONT_KINDS=[['','All'],['sans','Sans'],['serif','Serif'],['display','Display'],['hand','Handwriting'],['mono','Mono'],['yours','Yours']], KIND_NAME={sans:'Sans',serif:'Serif',display:'Display',hand:'Handwriting',mono:'Mono',yours:'Yours'};
+const fontCategory=fontKind; let fmKind='';
 function buildFontMenu(){
   if($('fontMenuBk'))return;
   const bk=document.createElement('div'); bk.id='fontMenuBk';
-  const m=document.createElement('div'); m.id='fontMenu';
-  m.innerHTML='<div class="fmHead"><input type="search" id="fmSearch" placeholder="Search fonts…" autocomplete="off"></div><div class="fmList" id="fmList"></div>';
-  bk.appendChild(m); document.body.appendChild(bk);
+  const m=document.createElement('div'); m.id='fontMenu'; m.setAttribute('role','dialog'); m.setAttribute('aria-label','Fonts');
+  m.innerHTML=`<div class="fmHead"><input type="search" id="fmSearch" placeholder="Search ${(Math.floor(GFONTS.size/100)*100).toLocaleString('en')} fonts" aria-label="Search fonts" autocomplete="off"><div class="fmKinds" id="fmKinds" role="group" aria-label="Kind of font">${FONT_KINDS.map(([k,n])=>`<button type="button" class="fmK" data-k="${k}" aria-pressed="${!k}">${n}</button>`).join('')}</div></div><div class="fmList" id="fmList"></div>
+    <div class="fmFoot"><button type="button" class="btn wide" id="fmAdd" data-ic="plus">Add your own font</button><input type="file" id="fontInput" multiple hidden></div>`;
+  bk.appendChild(m); document.body.appendChild(bk); paintIcons(m);
   bk.addEventListener('pointerdown',ev=>{ if(ev.target===bk)closeFontMenu(); });
+  if(!IS_IOS&&!IS_ANDROID)$('fontInput').accept='.ttf,.otf,.woff,.woff2';        // phones grey out font files when a type is asked for
+  $('fmAdd').addEventListener('click',()=>$('fontInput').click());
+  $('fontInput').addEventListener('change',ev=>{ const l=[...ev.target.files]; ev.target.value=''; if(l.length)addFontFiles(l).then(f=>{ if(f.length===1&&el()&&el().type==='text')closeFontMenu(); }); });
   $('fmSearch').addEventListener('input',()=>renderFontList($('fmSearch').value));
-  window.addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&$('fontMenuBk').classList.contains('show'))closeFontMenu(); });
+  $('fmKinds').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b)return; fmKind=b.dataset.k; renderFontList($('fmSearch').value); });
+  $('fmList').addEventListener('click',ev=>{ const x=ev.target.closest('.fmDel'); if(x){ removeMyFont(x.dataset.f).then(ok=>{ if(ok)renderFontList($('fmSearch').value); }); return; }
+    const b=ev.target.closest('.fmItem'); if(b){ pickFont(b.dataset.f); closeFontMenu(); } });
+  m.addEventListener('keydown',ev=>{ const L=[...$('fmList').querySelectorAll('.fmItem')], i=L.indexOf(document.activeElement);
+    if(ev.key==='Enter'&&ev.target===$('fmSearch')&&L[0]){ ev.preventDefault(); L[0].click(); }
+    if((ev.key==='ArrowDown'||ev.key==='ArrowUp')&&(i>=0||ev.target===$('fmSearch')&&ev.key==='ArrowDown')){ ev.preventDefault(); ev.stopPropagation(); const n=ev.key==='ArrowDown'?L[i+1]:L[i-1]||$('fmSearch'); if(n)n.focus(); } });
+  window.addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&$('fontMenuBk').classList.contains('show')&&!$('askBk').classList.contains('show'))closeFontMenu(); });
 }
+/* Rows fetch a preview only when they scroll into view: just the letters of the font's own name, many fonts to a request */
+const fmSeen=new Set(); let fmEye=null, fmQueue=new Set(), fmT=0;
+const pvFace=f=>`'pv ${f}'`;
+async function fetchPreviews(){
+  const all=[...fmQueue]; fmQueue.clear();
+  for(let i=0;i<all.length;i+=16){ const L=all.slice(i,i+16);
+    fetch('https://fonts.googleapis.com/css2?'+L.map(f=>gfQuery(f,{w:[GFONTS.get(f).w[0]],i:false})).join('&')+'&text='+encodeURIComponent([...new Set(L.join(''))].join('')))
+      .then(r=>{ if(!r.ok)throw 0; return r.text(); }).then(css=>{ const s=document.createElement('style'); s.textContent=css.replace(/font-family: '/g,"font-family: 'pv "); document.head.appendChild(s);
+        L.forEach(f=>{ fmSeen.add(f); document.querySelectorAll('#fmList .fmItem').forEach(b=>{ if(b.dataset.f===f)b.firstElementChild.style.fontFamily=pvFace(f)+',var(--sans)'; }); }); }).catch(()=>{}); } }
+function watchPreviews(list){
+  if(fmEye)fmEye.disconnect(); if(typeof IntersectionObserver==='undefined')return;
+  fmEye=new IntersectionObserver(es=>{ es.forEach(x=>{ if(!x.isIntersecting){ fmQueue.delete(x.target.dataset.f); return; } if(!fmSeen.has(x.target.dataset.f))fmQueue.add(x.target.dataset.f); }); clearTimeout(fmT); fmT=setTimeout(fetchPreviews,120); },{root:list,rootMargin:'160px 0px'});
+  list.querySelectorAll('.fmItem[data-far]').forEach(b=>fmEye.observe(b)); }
 function renderFontList(filter){
-  const list=$('fmList'), cur=($('txtFont')&&$('txtFont').value)||'Inter';
-  const q=(filter||'').trim().toLowerCase();
-  list.innerHTML=FONTS.filter(f=>!q||f.toLowerCase().includes(q)).map(f=>
-    `<button class="fmItem${f===cur?' on':''}" data-f="${f}">
-       <span class="nm" style="font-family:${fontStack(f)}">${f}</span>
-       <span class="sm">${fontCategory(f)}</span></button>`).join('')
-    ||'<div class="hint" style="padding:10px">No fonts match.</div>';
-  [...list.querySelectorAll('.fmItem')].forEach(b=>b.addEventListener('click',()=>{
-    pickFont(b.dataset.f); closeFontMenu();
-  }));
+  const list=$('fmList'), cur=($('txtFont')&&$('txtFont').value)||'Inter', q=(filter||'').trim().toLowerCase(), used=state?fontsIn(state):new Set(), all=allFonts().filter(f=>(!q||f.toLowerCase().includes(q))&&(!fmKind||fontKind(f)===fmKind));
+  $('fmKinds').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===fmKind));
+  const row=f=>{ const far=GFONTS.has(f)&&!CORE_FONTS.has(f)&&!myFonts.has(f), mine=myFonts.has(f), odd=/Barcode|Redacted|^Flow /.test(f), face=odd?'var(--sans)':far&&!fmSeen.has(f)?'var(--sans)':far?pvFace(f)+',var(--sans)':fontStack(f), b=`<button type="button" class="fmItem${f===cur?' on':''}" data-f="${escapeHtml(f)}"${far&&!odd?' data-far':''}><span class="nm" style="font-family:${face}">${escapeHtml(f)}</span><span class="sm">${KIND_NAME[fontKind(f)]}</span></button>`;
+    return mine?`<div class="fmRow">${b}<button type="button" class="fmDel" data-f="${escapeHtml(f)}" title="Remove this font" aria-label="Remove ${escapeHtml(f)}">${icon('x')}</button></div>`:b; };
+  const left=new Set(all), take=(name,L)=>{ L=L.filter(f=>left.delete(f)); return L.length?`<div class="fmCap">${name}</div>`+L.map(row).join(''):''; };
+  list.innerHTML=(q?all.sort((a,b)=>b.toLowerCase().startsWith(q)-a.toLowerCase().startsWith(q)).map(row).join('')
+      :take('In this zine',all.filter(f=>used.has(f)))+take('Your fonts',all.filter(f=>myFonts.has(f)))+take('Good for zines',all.filter(f=>CORE_FONTS.has(f)))+take('Everything in Google Fonts',all))
+    ||`<div class="hint fmNone">${fmKind==='yours'&&!q?'Fonts you add appear here. They stay in this browser and travel inside your backups.':'No fonts match.'}</div>`;
+  watchPreviews(list);
 }
 function openFontMenu(){
   buildFontMenu();
   const bk=$('fontMenuBk'); bk.classList.add('show');
-  renderFontList('');
-  $('fmSearch').value='';
+  $('fmSearch').value=''; fmKind=''; renderFontList('');
   // position beside the button, clamped to the viewport (mobile: roughly centred)
   const m=$('fontMenu'), r=$('fontPickBtn').getBoundingClientRect();
-  const mw=Math.min(340,window.innerWidth*0.92), mh=Math.min(480,window.innerHeight*0.7);
+  const mw=Math.min(404,window.innerWidth*0.94), mh=Math.min(620,window.innerHeight*0.78);
   let x=Math.min(Math.max(8,r.left-mw+r.width), window.innerWidth-mw-8);
   let y=r.bottom+6; if(y+mh>window.innerHeight-8)y=Math.max(8,r.top-mh-6);
   m.style.left=x+'px'; m.style.top=y+'px';
   const on=m.querySelector('.fmItem.on'); if(on)on.scrollIntoView({block:'center'});
-  setTimeout(()=>{ try{$('fmSearch').focus({preventScroll:true})}catch(e){} },30);
+  if(!isMobile())setTimeout(()=>{ try{$('fmSearch').focus({preventScroll:true})}catch(e){} },30);     // on a phone the keyboard would cover the list
 }
 function closeFontMenu(){ const bk=$('fontMenuBk'); if(bk)bk.classList.remove('show'); }
 function pickFont(f){
-  const sel=$('txtFont'); sel.value=f;
+  const sel=setFontSel(f);
   sel.dispatchEvent(new Event('change',{bubbles:true}));   // one change path for select + picker
   syncFontBtn();
 }
+/* the hidden select only holds the fonts it has needed so far */
+function setFontSel(f){ const s=$('txtFont'); if(![...s.options].some(o=>o.value===f)){ const o=document.createElement('option'); o.value=o.textContent=f; s.appendChild(o); } s.value=f; return s; }
 function syncFontBtn(){
   const b=$('fontPickBtn'); if(!b)return;
   const f=($('txtFont')&&$('txtFont').value)||'Inter';
-  b.textContent=f; b.style.fontFamily=fontStack(f);
+  wantFont(f); b.textContent=f; b.style.fontFamily=fontStack(f); b.title=fontKnown(f)?'Choose a font':'This font is not in this browser';
 }
 
 function initRulers(){
@@ -4642,6 +4765,7 @@ function initCropEditor(){
     if(!crop||!$('cropBk').classList.contains('show'))return;
     if(ev.key==='Escape'){ ev.preventDefault(); closeCropEditor(); return; }
     if(ev.key==='Enter'){ ev.preventDefault(); applyCrop(); return; }
+    if(ARROWS[ev.key]&&document.activeElement.tagName!=='INPUT'){ ev.preventDefault(); const [x,y]=ARROWS[ev.key], s=(ev.shiftKey?10:1)/crop.px; cropSet(w=>{ w.ox+=x*s; w.oy+=y*s; }); return; }
     const k=ev.key.toLowerCase();
     if(k==='f'){ ev.preventDefault(); cropSet((w,e)=>{ if(ev.shiftKey){w.w=coverW(e);}else{w.w=containW(e);} w.ox=0; w.oy=0; }); }
     if(k==='c'){ ev.preventDefault(); cropSet(w=>{ w.ox=0; w.oy=0; }); }
@@ -4714,12 +4838,14 @@ function surfaceDx(pgIdx,e){ // where this element's x-origin sits on the curren
   if(fullSpread(sp)&&pgIdx===sp.right&&!(e&&e.spread)) return fmt().w;
   return 0;
 }
+/* a click on the page takes the keys away from whatever box was being typed in, so the arrows move things straight away */
+function leaveField(){ const a=document.activeElement; if(a&&['INPUT','TEXTAREA','SELECT'].includes(a.tagName))a.blur(); }
 function startDrag(ev,pgIdx,id,handle){
   ev.preventDefault();
   const pe=pageAt(pgIdx).elements.find(x=>x.id===id); if(!pe)return;
   if(pe.locked){ select(pgIdx,id); toast('That layer is locked. Unlock it in the Layers tab.'); return; }
   if(pe.spread&&view.mode!=='spread'){ select(pgIdx,id); toast('Switch to Spread view to edit a double-page photo.'); return; }
-  select(pgIdx,id);
+  settleNudge(); leaveField(); select(pgIdx,id);
   const pan=!handle && pe.type==='image' && pe.asset && (ev.shiftKey||ev.altKey||panMode);
   try{ if(ev.pointerId!=null&&ev.target.setPointerCapture)ev.target.setPointerCapture(ev.pointerId); }catch(e){}
   const g0=pe.type==='image'?ensureImg(pe):null;
@@ -4728,6 +4854,28 @@ function startDrag(ev,pgIdx,id,handle){
   window.addEventListener('pointermove',onDragMove);
   window.addEventListener('pointerup',endDrag,{once:true});
 }
+function keepOnSheet(e,pg){             // in spread view an item may cross the fold, so it is kept inside the two pages together
+  if(view.mode!=='spread'||e.spread||e.type==='shape'||!fullSpread(curSpread())){ clampEl(e); return; }
+  const f=fmt(), b=bleedAllow(), off=surfaceDx(pg,e);
+  e.x=Math.max(-b, Math.min(e.x+off, f.w*2+b-e.w))-off; e.h=Math.min(e.h,f.h+2*b); e.y=Math.max(-b, Math.min(e.y, f.h+b-e.h));
+}
+/* ---------- arrow keys: one screen pixel at a time, ten with Shift ----------
+   Moves the selected item, a photo inside its frame, or the chosen guide. A held key is one step in Undo. */
+let nudgeT=0, selGuide=null, edgeTold=0;
+function settleNudge(){ if(!nudgeT)return; clearTimeout(nudgeT); nudgeT=0; const e=el(); if(e)transferAcrossFold(e); renderCanvas(); renderTimeline(); renderInspector(); touch(); }
+function nudge(dx,dy,o){
+  o=o||{}; const px=(o.big?10:1)/scale, g=selGuide!=null&&(state.settings.userGuides||[])[selGuide], e=el(); dx*=px; dy*=px;
+  if(g){ const max=g.axis==='h'?canvasSize().h:canvasSize().w; g.pos=Math.max(0,Math.min(max,g.pos+(g.axis==='h'?dy:dx))); renderUserGuides(); }
+  else if(!e)return false;
+  else if(e.locked){ toast('That layer is locked. Unlock it in the Layers tab.'); return true; }
+  else if(e.spread&&view.mode!=='spread'){ toast('Switch to Spread view to move a double-page photo.'); return true; }
+  else if(e.type==='image'&&e.asset&&(o.inside||panMode)){ const m=ensureImg(e); m.ox+=dx; m.oy+=dy; const im=document.querySelector(`#page .el[data-id="${e.id}"] img`); if(im)im.style.cssText=imgStyle(e,scale); }
+  else { const x=e.x, y=e.y; e.x+=dx; e.y+=dy; keepOnSheet(e,selPg);
+    if(Math.abs(e.x-x)<1e-9&&Math.abs(e.y-y)<1e-9){ if(Date.now()-edgeTold>4000){ edgeTold=Date.now(); toast(dx&&e.type==='text'?'That is as far as this text box goes. Make the box narrower to move it further.':'That is the edge of the page.'); } return true; }
+    const d=document.querySelector(`#page .el[data-id="${e.id}"]`); if(d){ d.style.left=((e.x+surfaceDx(selPg,e))*scale)+'px'; d.style.top=(e.y*scale)+'px'; } if($('posX'))renderArrange(e); renderPageTag(); }
+  dirty=true; setSaveState('saving','Saving\u2026'); clearTimeout(nudgeT); nudgeT=setTimeout(settleNudge,350); return true;
+}
+const ARROWS={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
 function onDragMove(ev){
   if(!drag)return; const e=pageAt(drag.pgIdx).elements.find(x=>x.id===drag.id); if(!e)return;
   const dx=(ev.clientX-drag.sx)/scale, dy=(ev.clientY-drag.sy)/scale;
@@ -4764,13 +4912,7 @@ function onDragMove(ev){
     const sx=/[we]/.test(drag.handle), sy=/[ns]/.test(drag.handle);        // only the edges being dragged snap — a thin rule keeps its weight
     e.x=sx?snapV(x):x; e.y=sy?snapV(y):y; e.w=sx?(snapV(w)||w):w; e.h=sy?(snapV(h)||h):h; snapEdges(e);
   }
-  if(view.mode==='spread' && !e.spread && !drag.handle && e.type!=='shape' && fullSpread(curSpread())){
-    // while moving in spread view, allow crossing the fold: clamp in rendered spread space
-    const f=fmt(), b=bleedAllow(), off=surfaceDx(drag.pgIdx,e);
-    let rx=e.x+off; rx=Math.max(-b, Math.min(rx, f.w*2+b-e.w)); e.x=rx-off;
-    e.h=Math.min(e.h,f.h+2*b);
-    e.y=Math.max(-b, Math.min(e.y, f.h+b-e.h));
-  } else clampEl(e);
+  if(drag.handle)clampEl(e); else keepOnSheet(e,drag.pgIdx);
   const d=document.querySelector(`#page .el[data-id="${e.id}"]`);
   if(d){ const off=surfaceDx(drag.pgIdx,e);
     d.style.left=((e.x+off)*scale)+'px'; d.style.top=(e.y*scale)+'px';
@@ -4846,6 +4988,7 @@ window.addEventListener('keydown',ev=>{
     if(ws.noLeft&&ws.noRight){ ws.noLeft=false; ws.noRight=false; applyWs(); saveWs(); return; }
   }
   if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='s'&&!document.querySelector('.modalBk.show')){ ev.preventDefault(); ev.shiftKey?saveToFile():saveNow(); return; }   // works while typing too
+  if(ev.key==='Escape'&&$('right').contains(document.activeElement)&&['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){ leaveField(); return; }      // then the arrows move the item again
   if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)||document.activeElement.isContentEditable)return;
   if(document.querySelector('.modalBk.show')||homeOpen()||menuClose||view.tab!=='layout')return;     // keys belong to whatever is open
   if(!ev.ctrlKey&&!ev.metaKey&&!ev.altKey){
@@ -4853,6 +4996,9 @@ window.addEventListener('keydown',ev=>{
     if(ev.key==='\\'){ ev.preventDefault(); togglePanels(); return; }
     if(ev.key.toLowerCase()==='p'){ ev.preventDefault(); togglePreviewOnly(); return; }
   }
+  if(selGuide!=null&&(state.settings.userGuides||[])[selGuide]){
+    if(ev.key==='Escape'){ selGuide=null; renderUserGuides(); return; }
+    if(ev.key==='Delete'||ev.key==='Backspace'){ ev.preventDefault(); state.settings.userGuides.splice(selGuide,1); selGuide=null; renderUserGuides(); touch(); toast('Guide removed.'); return; } }
   const e=el();
   if((ev.key==='Delete'||ev.key==='Backspace')&&e){ ev.preventDefault(); deleteSel(); return; }
   if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='z'){ ev.preventDefault(); ev.shiftKey?redo():undo(); return; }
@@ -4866,10 +5012,7 @@ window.addEventListener('keydown',ev=>{
   }
   if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(ev.key)){
     ev.preventDefault();
-    if(e){ const step=ev.shiftKey?GRID:0.02;
-      if(ev.key==='ArrowLeft')e.x-=step; if(ev.key==='ArrowRight')e.x+=step;
-      if(ev.key==='ArrowUp')e.y-=step; if(ev.key==='ArrowDown')e.y+=step;
-      clampEl(e); renderCanvas(); renderTimeline(); touch();
+    if(nudge(...ARROWS[ev.key],{big:ev.shiftKey,inside:ev.altKey})){
     } else { // arrow navigation when nothing selected
       if(ev.key==='ArrowRight'||ev.key==='ArrowDown') view.mode==='spread'?stepSpread(1):stepPage(1);
       else view.mode==='spread'?stepSpread(-1):stepPage(-1);
@@ -4919,11 +5062,13 @@ deskEl.addEventListener('drop',ev=>{
   if(aid&&ev.target===deskEl){ ev.preventDefault(); addImageEl(aid,null,null,curPage); return; }   // library photo dropped beside the page
   if(!isFileDrag(ev))return; ev.preventDefault(); clearFileOver();
   if(ev.dataTransfer.files&&ev.dataTransfer.files.length) importFilesToPage(ev.dataTransfer.files, curPage, null, null, null); });
+/* font files can be dropped anywhere */
+window.addEventListener('drop',ev=>{ const l=ev.dataTransfer?[...ev.dataTransfer.files||[]]:[]; if(l.length&&l.every(f=>FONT_EXT.test(f.name||''))){ ev.preventDefault(); ev.stopPropagation(); clearFileOver(); addFontFiles(l); } },true);
 /* a file dropped anywhere else must never make the browser navigate away from your work */
 window.addEventListener('dragover',ev=>{ if(isFileDrag(ev)) ev.preventDefault(); });
 window.addEventListener('drop',ev=>{ if(isFileDrag(ev)&&!ev.defaultPrevented){ ev.preventDefault(); clearFileOver();
   if(ev.dataTransfer.files&&ev.dataTransfer.files.length) importFiles(ev.dataTransfer.files); } });
-pageEl.addEventListener('pointerdown',ev=>{ if(ev.target===pageEl||ev.target.classList.contains('guide')){ selId=null; updateSelectionDom(); renderInspector(); renderPageTag(); syncSelectedTab(false); }});
+pageEl.addEventListener('pointerdown',ev=>{ if(ev.target===pageEl||ev.target.classList.contains('guide')){ settleNudge(); leaveField(); if(selGuide!=null){ selGuide=null; renderUserGuides(); } selId=null; updateSelectionDom(); renderInspector(); renderPageTag(); syncSelectedTab(false); }});
 
 
 
@@ -5233,9 +5378,9 @@ function undoApply(snap){
   if(selId && !pageAt(selPg).elements.find(x=>x.id===selId)) selId=null;
   undoLast=snap; renderAll(); persist(); undoBusy=false; syncUndoBtns();
 }
-function undo(){ if(!undoPast.length){ toast('Nothing to undo.'); return; }
+function undo(){ settleNudge(); if(!undoPast.length){ toast('Nothing to undo.'); return; }
   undoFuture.push(undoLast); undoApply(undoPast.pop()); toast('Undone.'); }
-function redo(){ if(!undoFuture.length){ toast('Nothing to redo.'); return; }
+function redo(){ settleNudge(); if(!undoFuture.length){ toast('Nothing to redo.'); return; }
   undoPast.push(undoLast); undoApply(undoFuture.pop()); toast('Redone.'); }
 function syncUndoBtns(){
   const u=$('tbUndo'), r=$('tbRedo');
@@ -5463,10 +5608,10 @@ function renderInspector(){
     renderPanoPanel();
   }
   if(e.type==='text'){ if(document.activeElement!==$('txtContent'))$('txtContent').value=e.text;
-    const hv=HEAVY[e.font]; $('txtWeight').innerHTML='<option value="400">Regular</option><option value="700">Bold</option>'+(hv?`<option value="${hv}">Black</option>`:'');
+    $('txtWeight').innerHTML=weightsFor(e.font).map(([w,n])=>`<option value="${w}">${n}</option>`).join('');
     if(document.activeElement!==$('txtLh'))$('txtLh').value=e.lh||TEXT_LH; if(document.activeElement!==$('txtLs'))$('txtLs').value=e.ls||0; $('txtItalic').classList.toggle('on',!!e.italic); $('txtCaps').classList.toggle('on',!!e.caps);
     if(document.activeElement!==$('txtSize'))$('txtSize').value=e.size; $('txtAlign').value=e.align;
-    $('txtWeight').value=+e.weight>=800?String(hv||700):String(e.weight||400); $('txtFont').value=e.font||'Inter'; $('txtRole').value=e.role||'custom'; syncFontBtn(); }
+    $('txtWeight').value=nearestWeight(e.font,e.weight); setFontSel(e.font||'Inter'); $('txtRole').value=e.role||'custom'; syncFontBtn(); }
 }
 
 /* ---------- text editor tab ---------- */
@@ -6000,7 +6145,7 @@ function textLines(ctx,e,px){
   });
   return {lines:out, width:s=>Math.max(0,width(s)-(tr>0?tr:0)), tr};
 }
-function textFont(e,px){ return `${e.italic?'italic ':''}${e.weight||400} ${e.size/72*px}px ${fontStack(e.font).replace(/'/g,'"')}`; }
+function textFont(e,px){ wantFont(e.font); return `${e.italic?'italic ':''}${e.weight||400} ${e.size/72*px}px ${fontStack(e.font).replace(/'/g,'"')}`; }
 function drawTextEl(ctx,e,px,dx){
   ctx.save();
   if(Number.isFinite(e.op)) ctx.globalAlpha=e.op;
@@ -6903,7 +7048,7 @@ function openElsewhere(id){ return new Promise(res=>{ if(!chan)return res(false)
 /* ---------- open projects ---------- */
 function curDoc(){ return docs[docIx]; }
 function syncDoc(){ if(!docs.length)docs=[{id:state.id}]; const d=curDoc(); if(d.id!==state.id){ d.id=state.id; d.handle=null; } d.name=state.meta.name; }
-function stashDoc(){ syncDoc(); if(dirty)persist(); Object.assign(curDoc(),{state,curPage,undoPast,undoFuture,undoLast,mode:view.mode}); }
+function stashDoc(){ settleNudge(); selGuide=null; syncDoc(); if(dirty)persist(); Object.assign(curDoc(),{state,curPage,undoPast,undoFuture,undoLast,mode:view.mode}); }
 function adoptDoc(i){ const d=docs[i]; docIx=i; state=d.state; curPage=Math.min(d.curPage||0,state.pages.length-1); selPg=curPage; selId=null;
   if(d.undoPast){ undoPast=d.undoPast; undoFuture=d.undoFuture; undoLast=d.undoLast; } else { undoPast=[]; undoFuture=[]; undoLast=snapNow(); }
   if(d.mode)view.mode=d.mode; dirty=false; try{ if($('cropBk').classList.contains('show'))closeCropEditor(); }catch(e){}
@@ -7184,8 +7329,10 @@ async function runExport(){
 /* ================= CHECK BEFORE PRINTING ================= */
 function preflight(){
   const out=[], f=fmt(), add=(level,pi,id,msg)=>out.push({level,pi,id,msg});
+  const told=new Set();
   state.pages.forEach((p,pi)=>{
     p.elements.forEach(e=>{ if(e.hidden)return;
+      if(e.type==='text'&&!told.has(e.font)&&(!fontKnown(e.font)||fontFailed.has(e.font))){ told.add(e.font); add('stop',pi,e.id,fontKnown(e.font)?`${e.font} has not loaded, so a standard font will print. Connect to the internet and try again.`:`${e.font} is not in this browser, so a standard font will print. Add the font file from the font list.`); }
       if(e.type==='image'){
         if(!e.asset){ add('warn',pi,e.id,'Empty photo frame. It will not print.'); return; }
         const a=state.assets[e.asset], g=ensureImg(e); if(a&&a.w>8&&!e.graphic){ const d=Math.round(a.w/g.w); if(d<120)add('stop',pi,e.id,`Photo will look soft: ${d} DPI at this size. Make it smaller or use a larger file.`); else if(d<180)add('warn',pi,e.id,`Photo is ${d} DPI at this size. 200 or more prints sharply.`); }
@@ -7247,6 +7394,9 @@ function initStudio(){
   $('addShapeBtn').addEventListener('click',ev=>popMenu(ev.currentTarget,[['Rectangle',()=>addShapeEl('rect'),{icon:'rect'}],['Circle',()=>addShapeEl('circle'),{icon:'circle'}],['Line',()=>addShapeEl('line'),{icon:'line'}]]));
   $('addTextBtn').addEventListener('click',ev=>popMenu(ev.currentTarget,TEXT_STYLES.map(([n],i)=>[n,()=>addStyledText(i),{}])));
   $('addQrBtn').addEventListener('click',addQrCode);
+  $('nudgePad').querySelectorAll('button').forEach(b=>{ let t=0, held=false; const go=()=>nudge(...ARROWS[b.dataset.n]), stop=()=>{ clearTimeout(t); clearInterval(t); t=0; };      // hold to keep moving
+    b.addEventListener('pointerdown',()=>{ held=true; go(); t=setTimeout(()=>{ t=setInterval(go,45); },380); }); ['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,stop));
+    b.addEventListener('click',()=>{ if(!held)go(); held=false; }); b.addEventListener('contextmenu',ev=>ev.preventDefault()); });
   document.querySelectorAll('[data-al]').forEach(b=>b.addEventListener('click',()=>alignSel(b.dataset.al)));
   [['posX','x'],['posY','y'],['posW','w'],['posH','h']].forEach(([id,k])=>$(id).addEventListener('change',ev=>{ const e=el(), v=parseFloat(ev.target.value); if(!e||!Number.isFinite(v))return; e[k]=uIn(v); clampEl(e); if(e.type==='image'&&e.asset&&(k==='w'||k==='h'))imgFill(e); renderCanvas(); renderTimeline(); renderInspector(); touch(); }));
   $('posUnit').addEventListener('click',()=>{ ws.unit=isMm()?'in':'mm'; saveWs(); renderFormatInfo(); renderPageTag(); renderInspector(); });
@@ -7280,7 +7430,7 @@ function boot(){
   const fb='mailto:'+FEEDBACK_EMAIL
     +'?subject='+encodeURIComponent('MakeZines v'+APP_VER+' bug or idea')
     +'&body='+encodeURIComponent('Hi Brian,\n\nWhat happened (or what I wish MakeZines did):\n\n\nHow to make it happen again (for a bug):\n1.\n2.\n\nMakeZines v'+APP_VER+', size: '+state.format+', device: '+(()=>{ const d=detectDevice(); return d.kind+'/'+d.os+'/'+d.layout; })()+', '+(navigator.userAgent||''));
-  $('feedbackLink').href=fb; $('aboutVer').textContent='MakeZines '+APP_VER; $('aboutClose').addEventListener('click',closeAbout); document.querySelectorAll('[data-about]').forEach(b=>b.addEventListener('click',openAbout));
+  $('feedbackLink').href=fb; $('feedbackLink').textContent=FEEDBACK_EMAIL; $('aboutVer').textContent='MakeZines '+APP_VER; $('aboutClose').addEventListener('click',closeAbout); document.querySelectorAll('[data-about]').forEach(b=>b.addEventListener('click',openAbout));
   initToolbar(); initLayerBtns(); initWorkspace(); initPWA(); initRulers(); initCropEditor(); initMobile(); initCanvasPinch();
   docs=[{id:state.id,state}]; docIx=0; initStudio(); initRooms(); initPhone();
   renderAll(); applyMobile(); dailyCheck(); setSaveState('saved',fromLS?'Saved':'Saves as you work');
@@ -7288,7 +7438,7 @@ function boot(){
   // #flip and #print (and the older ?read links) open straight into that room
   try{ const at=STATIONS[location.hash.slice(1)]||(/(^|[?&])read(=|&|$)/.test(location.search)?'flip':'make'); if(at!=='make')go(at,{quiet:true}); }catch(e){}
   window.__zineitReady=(async()=>{      // storage warm-up continues in the background
-    await Promise.all([assetStore.open(),library.open()]);
+    await Promise.all([assetStore.open(),library.open(),fontStore.open()]); await loadMyFonts();
     await openLibrary(fromLS&&!isPristine(state)||fromLS&&state.pages.some(p=>p.elements.length));
     const legacy=await ingestLegacy();
     sweepOrphans();
@@ -7576,7 +7726,7 @@ window.__zineit={
     if(a.graphic)state.assets[id].graphic=true;
     try{ const b=dataURLtoBlob(src); assetStore.put(id,{full:b,preview:b}); }catch(e){} },
   alphaCapable, bitmapHasAlpha,
-  impMode, PAPERS, openFontMenu, closeFontMenu, pickFont, syncFontBtn, renderFontList, buildFontMenu, fontCategory, fontStack, FONTS, openTextInEditor,
+  impMode, PAPERS, openFontMenu, closeFontMenu, pickFont, syncFontBtn, renderFontList, buildFontMenu, fontCategory, fontStack, FONTS, GFONTS, allFonts, weightsFor, fontInfo, fontFromName, packFonts, unpackFonts, addFontFiles, myFonts, nudge, settleNudge, openTextInEditor,
   buildImagePdf, exportCurrentPagePng,
   convertProjectFormat, convertGuard,
   isPanorama, isEquirect, panoClass, assetAspect, gutterIn, gutterBand, panoAcrossSpread, panoSplit,

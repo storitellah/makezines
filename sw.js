@@ -1,5 +1,5 @@
 /* MakeZines service worker: keeps the app working offline. Your photographs live in IndexedDB and are never touched by this worker. */
-const CACHE = 'makezines-8.3.0';
+const CACHE = 'makezines-8.4.0';
 const ASSETS = ['./', './manifest.webmanifest',
   './favicon.ico', './favicon.svg', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './install.js',
   ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => `./demo/${n}.jpg`)];
@@ -19,6 +19,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   if (url.origin !== self.location.origin) {
     if (!RUNTIME_HOSTS.includes(url.hostname)) return;
+    if (url.searchParams.has('text') || url.pathname === '/l/font') return;      // previews in the font list are not worth keeping
     e.respondWith(caches.open(CACHE).then(c => c.match(e.request).then(hit => {
       const net = fetch(e.request).then(r => { if (r.ok || r.type === 'opaque') c.put(e.request, r.clone()); return r; }).catch(() => hit);
       return hit || net;

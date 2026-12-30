@@ -1,5 +1,22 @@
 # Changelog
 
+## v8.4.0 (2026-12-30)
+### Added
+- 1,888 Google Fonts. The font list shows each name in its own typeface and can be searched or narrowed to sans, serif, display, handwriting or mono.
+- **Add your own font**, at the foot of the font list, takes TTF, OTF, WOFF and WOFF2 files. They can also be dropped on the page. Backups include the fonts a zine uses.
+- The print check says when a font is missing or has not loaded.
+- Arrow keys move a selected guide, and the photo in the crop window. **Alt** and arrow keys move a photo inside its frame.
+- Arrow buttons under Position on phones and tablets.
+
+### Changed
+- Arrow keys move the selected item by one pixel on the screen, or ten with **Shift**. A held key is one step in Undo.
+- Clicking an item, or pressing Esc in a setting, gives the arrow keys back to the page.
+- New README, with a [list of every font](docs/FONTS.md).
+
+### Fixed
+- Arrow keys moved locked items.
+- The address for bug reports in About shows offline too.
+
 ## v8.3.0 (2026-12-30)
 ### Added
 - `.bak` backups. **File > Back up this zine** saves one file with the photos inside. **Back up all your zines** saves every zine in one `.bak`.
