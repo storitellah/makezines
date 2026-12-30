@@ -113,7 +113,9 @@ It then opens in its own window and works without a connection.
 
 ## Where your work lives
 
-MakeZines is one HTML file. There is no server behind it, no sign-up and no tracking. Photos and zines are stored in your browser, on your device.
+MakeZines is one HTML file. There is no sign-up. Photos and zines are stored in your browser, on your device.
+
+makezines.com counts visits and measures page loading with Cloudflare Web Analytics, which does not use cookies. Your photos and zines are not sent to it.
 
 That also means nobody else has a copy. Clearing your browser's site data removes your zines, so back up the ones you care about. MakeZines reminds you once a week.
 
