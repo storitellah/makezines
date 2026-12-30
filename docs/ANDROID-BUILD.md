@@ -115,8 +115,9 @@ listing. Not before.
 
 The Android app is the same local-first tool as the web build. Photographs are decoded
 in the WebView, stored in IndexedDB inside the app's private sandbox, and never
-uploaded. There is no analytics, no crash reporter, no network call at all. If the
-device is in aeroplane mode, everything still works.
+uploaded. There is no analytics and no crash reporter. The only network calls download
+fonts from Google Fonts and the HEIC decoder the first time they are needed. In aeroplane
+mode everything else works.
 
 ## Testing on real hardware — please actually do this
 

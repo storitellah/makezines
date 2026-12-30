@@ -2053,7 +2053,8 @@ T('the font picker previews every font in its own typeface', () => {
   Z.buildFontMenu();
   Z.renderFontList('');
   const items = [...document.querySelectorAll('#fmList .fmItem .nm')];
-  eq(items.length, Z.FONTS.length, 'every font is listed');
+  eq(items.length, Z.allFonts().length, 'every font is listed');
+  ok(items.length > 1800, 'the whole Google Fonts library is there');
   const bebas = items.find(n => n.textContent === 'Bebas Neue');
   ok(bebas && /Bebas Neue/.test(bebas.style.fontFamily), 'each name is styled in its own font');
   Z.renderFontList('mono');
@@ -2070,6 +2071,22 @@ T('picking a font routes through the one change path and updates the button', ()
   const btn = $('fontPickBtn');
   eq(btn.textContent, 'Playfair Display', 'button shows the font name');
   ok(/Playfair Display/.test(btn.style.fontFamily), 'button previews the face itself');
+});
+T('arrow keys move the selected item one screen pixel, ten with Shift, as one undo step', () => {
+  Z.newProject('a5');
+  const e = Z.addTextEl('Move me', 14, 'title'); e.w = 2; e.x = 1; e.y = 1; Z.renderAll(); Z.select(Z.curPage, e.id); Z.undoReset();
+  const key = (k, o) => window.dispatchEvent(new window.KeyboardEvent('keydown', Object.assign({ key: k, bubbles: true, cancelable: true }, o)));
+  const px = 1 / Z.scale;
+  key('ArrowRight'); approx(e.x, 1 + px, 1e-9, 'one pixel right'); key('ArrowDown'); approx(e.y, 1 + px, 1e-9, 'one pixel down');
+  key('ArrowLeft', { shiftKey: true }); approx(e.x, 1 - 9 * px, 1e-9, 'ten pixels left');
+  e.locked = true; const x = e.x; key('ArrowRight'); eq(e.x, x, 'a locked item stays put'); delete e.locked;
+  Z.settleNudge(); Z.undo(); const b = Z.state.pages[Z.curPage].elements.find(q => q.id === e.id); approx(b.x, 1, 1e-9, 'one undo takes the whole move back');
+});
+T('fonts: weights, names from files, and unknown families', () => {
+  eq(JSON.stringify(Z.weightsFor('Buda').map(w => w[0])), '[400,700]'); ok(Z.GFONTS.get('Lobster').kind === 'display', 'kinds come from the catalogue');
+  const g = Z.fontFromName('MyHand-SemiBoldItalic.woff2'); eq(g.family, 'My Hand'); eq(g.weight, 600); eq(g.italic, true);
+  Z.newProject('a5'); const e = Z.addTextEl('Hi', 12); e.font = 'Nobody Has This'; ok(Z.preflight().some(x => /Nobody Has This is not in this browser/.test(x.msg)), 'a missing font is reported before printing');
+  ok(!/url\(|</.test(Z.fontStack("x';}</style>url(")) || !/[;<>{}]/.test(Z.fontStack("x';}</style>")), 'a font name cannot break out of its quotes');
 });
 T('A3 paper exists and the imposition accepts it', () => {
   ok(Z.PAPERS.a3 && Math.abs(Z.PAPERS.a3.w - 16.54) < 0.01, 'A3 is a known paper');
