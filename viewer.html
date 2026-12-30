@@ -12,7 +12,14 @@
 <body>
 <header><b id="t"></b><a id="copy" hidden>Open a copy</a><a class="mk" href="/">Make your own</a></header>
 <main id="m"><p id="s" role="status">Opening the zine…</p></main>
-<footer><button id="p" type="button" disabled>Back</button><span id="n" aria-live="polite"></span><button id="x" type="button" disabled>Next</button><button id="v" type="button" hidden></button><a id="r" hidden>Report</a></footer>
+<footer><button id="p" type="button" disabled>Back</button><span id="n" aria-live="polite"></span><button id="x" type="button" disabled>Next</button><button id="v" type="button" hidden></button><button id="r" type="button" hidden>Report</button></footer>
+<dialog id="rd" aria-labelledby="rt">
+<h1 id="rt">Report this zine</h1>
+<p>Send this link to the email address below and say what is wrong with the zine.</p>
+<label for="re">Email</label><div><input id="re" type="text" readonly value="hello@makezines.com"><button type="button">Copy</button></div>
+<label for="rl">Link</label><div><input id="rl" type="text" readonly><button type="button">Copy</button></div>
+<p class="end"><a id="ra">Open email app</a><button id="rc" type="button">Close</button></p>
+</dialog>
 <script src="/viewer.js"></script>
 </body>
 </html>

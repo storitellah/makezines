@@ -10,12 +10,18 @@ const boot = `(function () {
   get('', 2).then(function (r) { return r.json(); }).then(function (z) {
     $('t').textContent = z.title; say('');
     if (z.copy) { $('copy').href = '/#copy=' + id; $('copy').hidden = false; }
-    $('r').href = 'mailto:hello@makezines.com?subject=' + encodeURIComponent('Report a shared zine') + '&body=' + encodeURIComponent(location.origin + '/z/' + id + '\\n\\nWhat is wrong with it?\\n'); $('r').hidden = false;
+    $('rl').value = location.origin + '/z/' + id; $('r').hidden = false;
+    $('ra').href = 'mailto:' + $('re').value + '?subject=' + encodeURIComponent('Report a shared zine') + '&body=' + encodeURIComponent($('rl').value + '\\n\\nWhat is wrong with it?\\n');
+    $('r').onclick = function () { $('rd').showModal(); }; $('rc').onclick = function () { $('rd').close(); };
+    $('rd').onclick = function (e) { var b = e.target, f = b.previousElementSibling; if (b === $('rd')) return b.close(); if (!f || f.tagName !== 'INPUT') return;
+      function mark(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy'; }, 1600); }
+      function old() { f.focus(); f.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (x) {} mark(ok ? 'Copied' : 'Selected'); }
+      if (navigator.clipboard) navigator.clipboard.writeText(f.value).then(function () { mark('Copied'); }, old); else old(); };
     book = createFlipbook($('m'), { pages: new Array(z.pages).fill(null), ar: z.ar, staple: z.staple, sound: true, pad: Math.min(22, innerWidth / 30), pinch: true, onChange: function (i) {
       one = i.single; $('v').hidden = false; $('v').textContent = one ? 'Two pages' : 'One page';
       $('n').textContent = (i.pages.length > 1 ? (i.pages[0] + 1) + '\\u2013' + (i.pages[1] + 1) : i.pages.length ? i.pages[0] + 1 : '\\u2013') + ' of ' + i.total; $('p').disabled = i.first; $('x').disabled = i.last; } });
     $('v').onclick = function () { book.set('single', !one); }; $('p').onclick = book.prev; $('x').onclick = book.next;
-    onkeydown = function (e) { if (e.key === 'ArrowRight') book.next(); if (e.key === 'ArrowLeft') book.prev(); };
+    onkeydown = function (e) { if ($('rd').open) return; if (e.key === 'ArrowRight') book.next(); if (e.key === 'ArrowLeft') book.prev(); };
     var next = 0, bad = null; function lane() { if (next >= z.pages) return; var n = next++; return get('/' + n, 2).then(function (r) { return r.blob(); }).then(function (b) { book.setPage(n, URL.createObjectURL(b)); }).catch(function (e) { bad = e; }).then(lane); }
     return Promise.all([lane(), lane(), lane(), lane()]).then(function () { if (bad) { book.destroy(); $('m').querySelectorAll('.fb').forEach(function (x) { x.remove(); }); fail(bad); } });
   }).catch(fail);
